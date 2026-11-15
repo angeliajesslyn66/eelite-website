@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarin HSK 1 - Pertemuan 3</title>
+    <style>
+        :root {
+            --primary: #8E44AD;
+            --secondary: #27AE60;
+            --accent: #F1C40F;
+            --dark: #2C3E50;
+            --bg: #F8F9F9;
+            --white: #FFFFFF;
+            --danger: #E74C3C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: var(--primary);
+            padding: 10px 15px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        button.nav-link {
+            background-color: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        button.nav-link:hover, button.nav-link.active {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        /* Konten Laman */
+        .page {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--primary); font-size: 2.5em; text-align: center; margin-bottom: 30px; text-transform: uppercase; }
+        h2 { color: var(--secondary); font-size: 1.8em; border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 5px; margin-top: 0; }
+
+        .card {
+            background-color: var(--white); border-radius: 15px; padding: 25px; margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 8px solid var(--primary);
+        }
+        .card.accent { border-left-color: var(--secondary); }
+        .card.highlight { background-color: #FEF9E7; border-left-color: var(--accent); }
+
+        /* Review Section */
+        .review-box { display: flex; flex-wrap: wrap; gap: 20px; }
+        .review-item { flex: 1; min-width: 300px; background: var(--bg); padding: 15px; border-radius: 10px; border: 2px solid var(--secondary); }
+
+        /* Grid Kosakata */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .flashcard {
+            background-color: var(--white); border: 2px solid var(--primary); border-radius: 15px;
+            padding: 15px; text-align: center; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .flashcard:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        .hanzi { font-size: 2.5em; color: var(--primary); font-weight: bold; margin: 0; white-space: nowrap; }
+        .pinyin { font-size: 1.2em; color: var(--dark); margin: 5px 0; font-family: monospace; }
+        .arti { font-size: 1.1em; font-weight: bold; color: var(--secondary); margin-bottom: 10px; }
+        .contoh-kalimat { font-size: 0.95em; background: var(--bg); padding: 10px; border-radius: 8px; text-align: left; border-left: 4px solid var(--accent); margin-top: 10px; }
+
+        /* Money Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: var(--white); }
+        th, td { border: 2px solid var(--bg); padding: 12px; text-align: left; font-size: 1.1em; }
+        th { background-color: var(--primary); color: var(--white); }
+        
+        .rupiah-table th { background-color: var(--secondary); text-align: center; }
+        .rupiah-table td { text-align: center; vertical-align: middle; }
+        .rupiah-table .nominal { font-size: 1.2em; font-weight: bold; color: var(--dark); }
+        .rupiah-table .hanzi-uang { font-size: 1.5em; color: var(--primary); font-weight: bold; }
+        .rupiah-table .highlight-wan { color: var(--danger); font-weight: bold; }
+
+        /* Drawing Board */
+        #drawingBoardContainer { border: 3px solid var(--dark); border-radius: 10px; background-color: #fff; margin: 20px 0; position: relative; }
+        #drawingBoard { width: 100%; height: 400px; cursor: crosshair; display: block; }
+        .btn-clear { background: var(--danger); color: white; border: none; padding: 10px 20px; font-size: 1.1em; border-radius: 8px; cursor: pointer; font-weight: bold; display: block; margin: 0 auto; }
+
+        /* Matching Game Styles */
+        .match-container { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; }
+        .match-column { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+        .match-btn {
+            background-color: var(--white); border: 3px solid var(--primary); padding: 15px; border-radius: 10px;
+            font-size: 1.2em; cursor: pointer; font-weight: bold; transition: all 0.2s; text-align: center;
+        }
+        .match-btn:hover { background-color: #E8DAEF; }
+        .match-btn.selected { background-color: var(--accent); border-color: var(--dark); transform: scale(1.05); }
+        .match-btn.matched { background-color: var(--secondary); color: white; border-color: #1E8449; cursor: not-allowed; opacity: 0.8; transform: scale(1); }
+        .match-btn.wrong { background-color: var(--danger); color: white; border-color: #922B21; animation: shake 0.4s; }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .writing-rules li { margin-bottom: 10px; font-size: 1.1em; background: var(--white); padding: 10px; border-radius: 8px; border-left: 4px solid var(--secondary); }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <button class="nav-link active" onclick="openPage(event, 'page1')">1. Review P1 & P2</button>
+        <button class="nav-link" onclick="openPage(event, 'page2')">2. Mata Uang</button>
+        <button class="nav-link" onclick="openPage(event, 'page3')">3. Kosakata Utama</button>
+        <button class="nav-link" onclick="openPage(event, 'page4')">4. Tata Bahasa</button>
+        <button class="nav-link" onclick="openPage(event, 'page5')">5. Reading</button>
+        <button class="nav-link" onclick="openPage(event, 'page6')">6. Simulasi Pasar</button>
+        <button class="nav-link" onclick="openPage(event, 'page7')">7. Menulis Hanzi</button>
+        <button class="nav-link" onclick="openPage(event, 'page8')">8. Game Interaktif</button>
+    </nav>
+
+    <!-- Laman 1: Review P1 & P2 -->
+    <div id="page1" class="page active">
+        <h1>Pertemuan 3: Belanja dan Bertransaksi (买东西)</h1>
+        <div class="card">
+            <h2>Penyegaran Memori (Review) 🧠</h2>
+            <p>Bagi teman-teman yang mungkin absen sebelumnya atau butuh penyegaran, mari ingat kembali materi fondasi kita:</p>
+            
+            <div class="review-box">
+                <div class="review-item">
+                    <h3 style="color: var(--primary); margin-top: 0;">📚 Pertemuan 1: Saya & Keluarga</h3>
+                    <ul>
+                        <li><strong>Kata Ganti:</strong> 我 (Saya), 你 (Kamu), 他 (Dia), 我们 (Kami).</li>
+                        <li><strong>Kepemilikan (的):</strong> 我的电脑 (Komputer saya), 老师的学生 (Murid guru).</li>
+                        <li><strong>Kalimat "Adalah" (是):</strong> 他是我的爸爸 (Dia adalah ayahku).</li>
+                    </ul>
+                </div>
+                <div class="review-item">
+                    <h3 style="color: var(--secondary); margin-top: 0;">⏰ Pertemuan 2: Angka & Waktu</h3>
+                    <ul>
+                        <li><strong>Angka Dasar:</strong> 零 (0) sampai 十 (10) dan 百 (100).</li>
+                        <li><strong>Hari & Tanggal:</strong> 星期一, 2024年 2月 12号 (Senin, 12 Feb 2024).</li>
+                        <li><strong>Jam (Waktu):</strong> 早上八点半 (Jam 8.30 pagi).</li>
+                        <li><strong>Struktur Waktu:</strong> Subjek + Waktu + Predikat ➔ 我明天上班 (Saya besok masuk kerja).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="card highlight">
+            <h2>🎯 Target Pertemuan 3:</h2>
+            <p>Hari ini kita akan belajar bagaimana melakukan transaksi. Anda akan mampu bertanya harga, menyebutkan nominal uang, dan melakukan negosiasi / menawar harga dengan rekan kerja atau klien.</p>
+        </div>
+    </div>
+
+    <!-- Laman 2: Mata Uang -->
+    <div id="page2" class="page">
+        <h1>Mata Uang & Angka Besar (钱)</h1>
+        
+        <div class="card">
+            <h2>RMB vs Rupiah (人民币 vs 印尼盾)</h2>
+            <p>Dalam dunia bisnis, Anda harus tahu nama mata uang. Mandarin untuk mata uang Tiongkok adalah <strong>人民币 (Rénmínbì)</strong>, sedangkan Rupiah Indonesia adalah <strong>印尼盾 (Yìnnídùn)</strong>.</p>
+            <table>
+                <tr>
+                    <th>Mata Uang</th>
+                    <th>Hanzi & Pinyin</th>
+                    <th>Satuan Sehari-hari (Lisan)</th>
+                </tr>
+                <tr>
+                    <td>Renminbi (China)</td>
+                    <td>人民币 (Rénmínbì)</td>
+                    <td><strong>块 (Kuài)</strong> - Cth: 十块 (10 Kuai RMB)</td>
+                </tr>
+                <tr>
+                    <td>Rupiah (Indonesia)</td>
+                    <td>印尼盾 (Yìnnídùn)</td>
+                    <td><strong>块 (Kuài)</strong> - Cth: 一万块 (10 ribu Perak/Rupiah)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card accent">
+            <h2>Perbedaan Titik Nol (3 vs 4) ⚠️</h2>
+            <p>Ini adalah bagian terpenting! Di Indonesia, kita menghitung titik setiap <strong>3 angka nol</strong> (Ribuan / 千 - qiān). Di Tiongkok, hitungan besar bergeser ke setiap <strong>4 angka nol</strong> (Puluh Ribuan / <span class="highlight-wan">万 - wàn</span>).</p>
+            <ul>
+                <li><strong>1.000 (Seribu):</strong> 一千 (yī qiān) ➔ <em>Sama dengan kita (3 nol).</em></li>
+                <li><strong>10.000 (Sepuluh Ribu):</strong> Dalam Mandarin <strong>BUKAN</strong> "sepuluh ribu" (shí qiān), melainkan bergeser menjadi 1 unit 4 nol yaitu <strong class="highlight-wan">一万 (yí wàn)</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="card highlight">
+            <h2>Latihan Membaca Nominal Uang Rupiah</h2>
+            <p>Mari kita praktikkan cara membaca pecahan uang kertas Rupiah ke dalam bahasa Mandarin. Perhatikan transisi dari <strong>千 (qiān / ribu)</strong> menjadi <strong>万 (wàn / puluh-ribu)</strong>.</p>
+            
+            <table class="rupiah-table">
+                <tr>
+                    <th>Nominal (Rp)</th>
+                    <th>Hanzi (Mandarin)</th>
+                    <th>Pinyin</th>
+                </tr>
+                <tr>
+                    <td class="nominal">1.000</td>
+                    <td class="hanzi-uang">一千</td>
+                    <td>yī qiān</td>
+                </tr>
+                <tr>
+                    <td class="nominal">2.000</td>
+                    <td class="hanzi-uang">两千</td>
+                    <td>liǎng qiān <br><span style="font-size: 0.6em; color: var(--dark); font-weight: normal;">(Gunakan liǎng, bukan èr)</span></td>
+                </tr>
+                <tr>
+                    <td class="nominal">5.000</td>
+                    <td class="hanzi-uang">五千</td>
+                    <td>wǔ qiān</td>
+                </tr>
+                <tr style="background-color: #FDEDEC;">
+                    <td class="nominal">10.000</td>
+                    <td class="hanzi-uang highlight-wan">一万</td>
+                    <td class="highlight-wan">yí wàn <br><span style="font-size: 0.6em; color: var(--dark); font-weight: normal;">(Titik 4 nol dimulai di sini!)</span></td>
+                </tr>
+                <tr style="background-color: #FDEDEC;">
+                    <td class="nominal">20.000</td>
+                    <td class="hanzi-uang highlight-wan">两万</td>
+                    <td class="highlight-wan">liǎng wàn</td>
+                </tr>
+                <tr style="background-color: #FDEDEC;">
+                    <td class="nominal">50.000</td>
+                    <td class="hanzi-uang highlight-wan">五万</td>
+                    <td class="highlight-wan">wǔ wàn</td>
+                </tr>
+                <tr style="background-color: #FDEDEC;">
+                    <td class="nominal">100.000</td>
+                    <td class="hanzi-uang highlight-wan">十万</td>
+                    <td class="highlight-wan">shí wàn <br><span style="font-size: 0.6em; color: var(--dark); font-weight: normal;">(10 buah "wan" / 10 x 10.000)</span></td>
+                </tr>
+            </table>
+            <p style="text-align: center; font-size: 0.9em; margin-top: 15px; color: var(--dark);"><em>*Tambahkan kata "印尼盾 (Yìnnídùn)" di belakang angka jika konteksnya mengharuskan penyebutan mata uang secara formal.</em></p>
+        </div>
+    </div>
+
+    <!-- Laman 3: Kosakata Utama -->
+    <div id="page3" class="page">
+        <h1>Kosakata Utama (生词)</h1>
+        <p>Mari pelajari kosakata yang berhubungan dengan transaksi dan perlengkapan kantor.</p>
+        <div class="vocab-grid">
+            <div class="flashcard">
+                <p class="hanzi">钱</p><p class="pinyin">qián</p><p class="arti">Uang</p>
+                <div class="contoh-kalimat">Contoh: 我没有钱。(Wǒ méiyǒu qián) - Saya tidak punya uang.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">买 / 卖</p><p class="pinyin">mǎi / mài</p><p class="arti">Beli / Jual</p>
+                <div class="contoh-kalimat">Contoh: 老师买电脑。(Lǎoshī mǎi diànnǎo) - Guru membeli komputer.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">多少</p><p class="pinyin">duōshao</p><p class="arti">Berapa (jumlah &gt; 10)</p>
+                <div class="contoh-kalimat">Contoh: 这个多少钱？(Zhège duōshao qián?) - Ini berapa harganya?</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">贵 / 便宜</p><p class="pinyin">guì / piányi</p><p class="arti">Mahal / Murah</p>
+                <div class="contoh-kalimat">Contoh: 苹果很便宜。(Píngguǒ hěn piányi) - Apel sangat murah.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">块</p><p class="pinyin">kuài</p><p class="arti">Satuan Uang / Potong</p>
+                <div class="contoh-kalimat">Contoh: 八十块 (Bā shí kuài) - 80 blok/rupiah/RMB.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">水果 / 苹果</p><p class="pinyin">shuǐguǒ / píngguǒ</p><p class="arti">Buah / Apel</p>
+                <div class="contoh-kalimat">Contoh: 公司买水果。(Gōngsī mǎi shuǐguǒ) - Perusahaan beli buah.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">手机</p><p class="pinyin">shǒujī</p><p class="arti">Handphone (HP)</p>
+                <div class="contoh-kalimat">Contoh: 我的手机很贵。(Wǒ de shǒujī hěn guì) - HP saya sangat mahal.</div>
+            </div>
+            <div class="flashcard">
+                <p class="hanzi">桌子 / 椅子</p><p class="pinyin">zhuōzi / yǐzi</p><p class="arti">Meja / Kursi</p>
+                <div class="contoh-kalimat">Contoh: 我们买桌子。(Wǒmen mǎi zhuōzi) - Kami beli meja.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Laman 4: Tata Bahasa -->
+    <div id="page4" class="page">
+        <h1>Tata Bahasa (Bertanya Harga & Menawar)</h1>
+        
+        <div class="card">
+            <h2>1. Kata Ukur (Classifier): 个 (gè)</h2>
+            <p>Dalam bahasa Mandarin, Anda tidak bisa langsung menyebut "Satu Apel" (一苹果). Harus ada kata ukur di tengahnya. <strong>个 (gè)</strong> adalah kata ukur paling umum (seperti "buah/biji/orang").</p>
+            <h3 style="text-align: center; color: var(--primary);">Angka + 个 (gè) + Kata Benda</h3>
+            <ul>
+                <li>Satu buah apel = <strong>一个苹果</strong> (Yí gè píngguǒ).</li>
+                <li>Tiga buah meja = <strong>三个桌子</strong> (Sān gè zhuōzi).</li>
+            </ul>
+        </div>
+
+        <div class="card accent">
+            <h2>2. Menanyakan Harga (多少钱)</h2>
+            <p>Gunakan rumus ini untuk menanyakan harga barang saat berbelanja untuk kantor atau pribadi.</p>
+            <h3 style="text-align: center; background: #FEF9E7; padding: 15px; border-radius: 10px;">Subjek/Benda + 多少钱 (duōshao qián)?</h3>
+            <ul>
+                <li>HP ini harganya berapa? = 这个手机多少钱？ (Zhège shǒujī duōshao qián?)</li>
+                <li>Apel berapa harganya? = 苹果多少钱？ (Píngguǒ duōshao qián?)</li>
+            </ul>
+        </div>
+
+        <div class="card highlight">
+            <h2>3. Menawar Barang (Negosiasi)</h2>
+            <p>Sebagai pembeli, Anda pasti ingin harga terbaik. Gunakan dua ungkapan wajib ini:</p>
+            <ul>
+                <li><strong style="color: var(--danger); font-size:1.2em;">太贵了！(Tài guì le!)</strong> = Terlalu mahal!</li>
+                <li><strong style="color: var(--secondary); font-size:1.2em;">能便宜一点吗？(Néng piányi yìdiǎn ma?)</strong> = Bisa lebih murah sedikit kah?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Laman 5: Keterampilan Berbahasa -->
+    <div id="page5" class="page">
+        <h1>Keterampilan (Reading)</h1>
+        
+        <div class="card">
+            <h2>📖 Reading (Membaca Teks Kantor)</h2>
+            <p>Bacalah skenario di bawah ini dengan lafal yang tepat:</p>
+            <p style="font-size: 1.5em; line-height: 2;">今天早上，老板叫我买东西。我买了一个电脑和两个桌子。电脑很贵，八千块。桌子不贵，很便宜。下午我也买了苹果，苹果十块。</p>
+            <p style="color: #666; font-family: monospace;">(Jīntiān zǎoshang, lǎobǎn jiào wǒ mǎi dōngxi. Wǒ mǎi le yí gè diànnǎo hé liǎng gè zhuōzi. Diànnǎo hěn guì, bā qiān kuài. Zhuōzi bú guì, hěn piányi. Xiàwǔ wǒ yě mǎi le píngguǒ, píngguǒ shí kuài.)</p>
+            <p><strong>Artinya:</strong> Pagi ini, bos menyuruh saya membeli barang. Saya membeli satu buah komputer dan dua buah meja. Komputer sangat mahal, 8.000 Kuai. Meja tidak mahal, sangat murah. Sore harinya saya juga membeli apel, apel harganya 10 Kuai.</p>
+        </div>
+    </div>
+
+    <!-- Laman 6: Simulasi Pasar -->
+    <div id="page6" class="page">
+        <h1>Speaking & Simulasi Pasar (买卖游戏)</h1>
+        
+        <div class="card">
+            <h2>🗣️ Speaking Conversation (Dialog Rekan Kerja)</h2>
+            <p>Praktikkan dialog ini secara berpasangan. Bayangkan kalian sedang berbelanja perlengkapan untuk kantor.</p>
+            <ul style="list-style-type: none; padding-left: 0; font-size: 1.2em; line-height: 2;">
+                <li><strong>A:</strong> 你好！这个手机多少钱？<br><span style="font-size:0.8em; color:#666;">(Nǐ hǎo! Zhège shǒujī duōshao qián? - Halo! HP ini berapa harganya?)</span></li>
+                <li><strong>B:</strong> 这个手机六千块。<br><span style="font-size:0.8em; color:#666;">(Zhège shǒujī liù qiān kuài. - HP ini 6.000 Kuai.)</span></li>
+                <li><strong>A:</strong> 哎呀，太贵了！能便宜一点吗？<br><span style="font-size:0.8em; color:#666;">(Āiyā, tài guì le! Néng piányi yìdiǎn ma? - Aduh, terlalu mahal! Bisa lebih murah sedikit?)</span></li>
+                <li><strong>B:</strong> 可以，五千五百块。买吗？<br><span style="font-size:0.8em; color:#666;">(Kěyǐ, wǔ qiān wǔ bǎi kuài. Mǎi ma? - Bisa, 5.500 Kuai. Beli kah?)</span></li>
+                <li><strong>A:</strong> 好，我买一个。<br><span style="font-size:0.8em; color:#666;">(Hǎo, wǒ mǎi yí gè. - Oke, saya beli satu.)</span></li>
+            </ul>
+        </div>
+
+        <div class="card highlight">
+            <h2>🛒 Aktivitas Utama: Pasar Tradisional (Simulasi)</h2>
+            <p><strong>Persiapan:</strong> Guru membagikan lembaran "Uang Mainan" (Ada pecahan Rupiah dan pecahan RMB Yuan) kepada setiap murid. Setengah kelas menjadi <strong>Penjual (卖)</strong> dan setengahnya menjadi <strong>Pembeli (买)</strong>.</p>
+            <ol>
+                <li>Penjual diberikan gambar barang (Apel, HP, Meja, dll) dengan harga rahasia.</li>
+                <li>Pembeli harus berkeliling, menanyakan harga dengan <strong>"多少钱"</strong>, dan WAJIB menawar menggunakan <strong>"太贵了，能便宜一点吗"</strong>.</li>
+                <li>Lakukan transaksi! Kumpulkan barang sebanyak mungkin dengan uang yang Anda miliki. Pastikan Anda bayar pakai uang yang sesuai (RMB / Rupiah)!</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Laman 7: Menulis Hanzi -->
+    <div id="page7" class="page">
+        <h1>Panduan Menulis & Drawing Board 🖍️</h1>
+        
+        <div class="card">
+            <h2>📝 Ingat Kembali: 8 Aturan Emas Menulis Hanzi</h2>
+            <ul class="writing-rules" style="column-count: 2; column-gap: 20px;">
+                <li><strong>Dari atas ke bawah.</strong> (Contoh: <span class="hanzi-inline">三</span>)</li>
+                <li><strong>Dari kiri ke kanan.</strong> (Contoh: <span class="hanzi-inline">他</span>)</li>
+                <li><strong>Garis horizontal dulu, baru vertikal.</strong> (Contoh: <span class="hanzi-inline">十</span>)</li>
+                <li><strong>Miring kiri (piě) dulu, baru kanan (nà).</strong> (Contoh: <span class="hanzi-inline">人</span>)</li>
+                <li><strong>Bagian luar dulu, lalu dalam.</strong> (Contoh: <span class="hanzi-inline">月</span>)</li>
+                <li><strong>Luar & dalam dulu, tutup di akhir.</strong> (Contoh: <span class="hanzi-inline">国</span>)</li>
+                <li><strong>Tengah dulu, lalu kiri dan kanan.</strong> (Contoh: <span class="hanzi-inline">小</span>)</li>
+                <li><strong>Titik atas/kiri dulu, titik kanan paling akhir.</strong></li>
+            </ul>
+        </div>
+
+        <div class="card accent">
+            <h2>Papan Tulis Digital (Demonstrasi Guru)</h2>
+            <p><em>Hari ini kita berlatih menulis: <strong>钱 (Uang), 买 (Beli), 卖 (Jual)</strong>. Perhatikan urutan yang digambar guru!</em></p>
+            <div id="drawingBoardContainer">
+                <canvas id="drawingBoard" width="800" height="400"></canvas>
+            </div>
+            <button class="btn-clear" onclick="clearCanvas()">Hapus Papan</button>
+        </div>
+    </div>
+
+    <!-- Laman 8: Game Interaktif (Mencocokkan Pasangan) -->
+    <div id="page8" class="page">
+        <h1>Latihan Interaktif: Cocokkan Pasangan! 🎮</h1>
+        <p>Klik satu kotak Hanzi di sebelah kiri, lalu temukan Pinyin/Artinya di sebelah kanan. Pasangan yang benar akan berwarna hijau!</p>
+        
+        <div class="card">
+            <div class="match-container" id="match-game">
+                <!-- Kolom Kiri: Hanzi -->
+                <div class="match-column" id="col-left">
+                    <button class="match-btn left-btn" data-id="1">钱</button>
+                    <button class="match-btn left-btn" data-id="2">多少</button>
+                    <button class="match-btn left-btn" data-id="3">便宜</button>
+                    <button class="match-btn left-btn" data-id="4">贵</button>
+                    <button class="match-btn left-btn" data-id="5">手机</button>
+                    <button class="match-btn left-btn" data-id="6">买</button>
+                </div>
+                <!-- Kolom Kanan: Pinyin & Arti -->
+                <div class="match-column" id="col-right">
+                    <button class="match-btn right-btn" data-id="5">shǒujī (Handphone)</button>
+                    <button class="match-btn right-btn" data-id="3">piányi (Murah)</button>
+                    <button class="match-btn right-btn" data-id="1">qián (Uang)</button>
+                    <button class="match-btn right-btn" data-id="6">mǎi (Beli)</button>
+                    <button class="match-btn right-btn" data-id="4">guì (Mahal)</button>
+                    <button class="match-btn right-btn" data-id="2">duōshao (Berapa)</button>
+                </div>
+            </div>
+            <div id="game-status" style="text-align: center; font-size: 1.5em; font-weight: bold; margin-top: 20px; color: var(--primary); height: 30px;"></div>
+            <button class="btn-clear" style="margin-top: 20px; background-color: var(--secondary);" onclick="resetGame()">Ulangi Game 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // --- NAVIGASI SPA ---
+        function openPage(evt, pageId) {
+            var i, pages, navLinks;
+            pages = document.getElementsByClassName("page");
+            for (i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+                pages[i].className = pages[i].className.replace(" active", "");
+            }
+            navLinks = document.getElementsByClassName("nav-link");
+            for (i = 0; i < navLinks.length; i++) {
+                navLinks[i].className = navLinks[i].className.replace(" active", "");
+            }
+            document.getElementById(pageId).style.display = "block";
+            document.getElementById(pageId).className += " active";
+            evt.currentTarget.className += " active";
+
+            if(pageId === 'page7'){
+                resizeCanvas();
+            }
+        }
+
+        // --- DRAWING BOARD LOGIC ---
+        const canvas = document.getElementById('drawingBoard');
+        const ctx = canvas.getContext('2d');
+        let painting = false;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 400; 
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function startPosition(e) { painting = true; draw(e); }
+        function endPosition() { painting = false; ctx.beginPath(); }
+        function draw(e) {
+            if (!painting) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            let clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#2C3E50';
+
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        canvas.addEventListener('mousedown', startPosition);
+        canvas.addEventListener('mouseup', endPosition);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseout', endPosition);
+        canvas.addEventListener('touchstart', startPosition, {passive: false});
+        canvas.addEventListener('touchend', endPosition);
+        canvas.addEventListener('touchmove', draw, {passive: false});
+
+        function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+        // --- MATCHING GAME LOGIC ---
+        let selectedLeft = null;
+        let selectedRight = null;
+        let pairsMatched = 0;
+        const totalPairs = 6;
+
+        const leftBtns = document.querySelectorAll('.left-btn');
+        const rightBtns = document.querySelectorAll('.right-btn');
+        const statusMsg = document.getElementById('game-status');
+
+        function handleBtnClick(e, isLeft) {
+            const btn = e.target;
+            
+            // Ignore if already matched
+            if(btn.classList.contains('matched')) return;
+
+            // Deselect logic if clicking the same button
+            if(btn.classList.contains('selected')) {
+                btn.classList.remove('selected');
+                if(isLeft) selectedLeft = null;
+                else selectedRight = null;
+                return;
+            }
+
+            // Remove selection from others in the same column
+            if(isLeft) {
+                leftBtns.forEach(b => b.classList.remove('selected'));
+                selectedLeft = btn;
+            } else {
+                rightBtns.forEach(b => b.classList.remove('selected'));
+                selectedRight = btn;
+            }
+
+            btn.classList.add('selected');
+
+            // Check match if both selected
+            if(selectedLeft && selectedRight) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const idLeft = selectedLeft.getAttribute('data-id');
+            const idRight = selectedRight.getAttribute('data-id');
+
+            if(idLeft === idRight) {
+                // MATCHED!
+                selectedLeft.classList.remove('selected');
+                selectedRight.classList.remove('selected');
+                
+                selectedLeft.classList.add('matched');
+                selectedRight.classList.add('matched');
+                
+                selectedLeft = null;
+                selectedRight = null;
+                pairsMatched++;
+
+                if(pairsMatched === totalPairs) {
+                    statusMsg.innerText = "🎉 Luar Biasa! Semua Berhasil Dicocokkan! 🎉";
+                    statusMsg.style.color = "var(--secondary)";
+                } else {
+                    statusMsg.innerText = "Benar! 👍";
+                    statusMsg.style.color = "var(--secondary)";
+                    setTimeout(() => statusMsg.innerText = "", 1000);
+                }
+            } else {
+                // WRONG!
+                selectedLeft.classList.add('wrong');
+                selectedRight.classList.add('wrong');
+                statusMsg.innerText = "Coba lagi! ❌";
+                statusMsg.style.color = "var(--danger)";
+
+                setTimeout(() => {
+                    if(selectedLeft) { selectedLeft.classList.remove('wrong', 'selected'); selectedLeft = null; }
+                    if(selectedRight) { selectedRight.classList.remove('wrong', 'selected'); selectedRight = null; }
+                    statusMsg.innerText = "";
+                }, 600);
+            }
+        }
+
+        leftBtns.forEach(btn => btn.addEventListener('click', (e) => handleBtnClick(e, true)));
+        rightBtns.forEach(btn => btn.addEventListener('click', (e) => handleBtnClick(e, false)));
+
+        function resetGame() {
+            // Suffle the right side visually
+            const rightContainer = document.getElementById('col-right');
+            let rightArr = Array.from(rightBtns);
+            // Basic shuffle algorithm
+            for (let i = rightArr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                rightContainer.appendChild(rightArr[j]); 
+            }
+
+            // Reset classes & vars
+            leftBtns.forEach(b => b.className = 'match-btn left-btn');
+            rightBtns.forEach(b => b.className = 'match-btn right-btn');
+            selectedLeft = null;
+            selectedRight = null;
+            pairsMatched = 0;
+            statusMsg.innerText = "";
+        }
+        
+        // Initial shuffle for game
+        window.onload = resetGame;
+
+    </script>
+</body>
+</html>
