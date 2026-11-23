@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Fun - Meeting 26 (Family & Parenting)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1E3A8A; /* Navy Blue */
+            --secondary: #F59E0B; /* Amber Gold */
+            --accent: #0D9488; /* Deep Teal */
+            --danger: #E11D48; /* Rose Red */
+            --success: #16A34A; /* Green */
+            --dark: #0F172A;
+            --bg: #F8FAFC;
+            --text-dark: #1E293B;
+            --font-head: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text-dark); margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; line-height: 1.6; }
+
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; width: 100%; text-align: center; padding: 28px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 5px solid var(--secondary); box-sizing: border-box; }
+        header h1 { margin: 0; font-family: var(--font-head); font-size: 2.2em; letter-spacing: 1.5px; color: var(--secondary); }
+        header p { margin: 5px 0 0; font-size: 1.05em; opacity: 0.9; }
+
+        nav { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; justify-content: center; width: 95%; max-width: 1200px; }
+        button.nav-btn { background-color: white; border: 2px solid var(--primary); color: var(--primary); padding: 9px 14px; border-radius: 8px; font-size: 0.9em; cursor: pointer; transition: all 0.25s; font-weight: bold; font-family: var(--font-body); }
+        button.nav-btn:hover, button.nav-btn.active { background-color: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(30, 58, 138, 0.25); }
+
+        .page { display: none; width: 95%; max-width: 1000px; background: white; border-radius: 15px; padding: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.07); margin-bottom: 50px; border-top: 8px solid var(--secondary); animation: fadeIn 0.35s ease-out; box-sizing: border-box; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary); text-align: center; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; font-family: var(--font-head); font-size: 1.8em; margin-top: 0; text-transform: uppercase; }
+        h3 { color: var(--accent); margin-top: 28px; font-family: var(--font-head); font-size: 1.35em; }
+
+        .btn-submit { background: var(--secondary); color: var(--dark); border: none; padding: 12px 32px; border-radius: 8px; font-size: 1.05em; cursor: pointer; display: block; margin: 22px auto; font-weight: bold; font-family: var(--font-body); transition: 0.2s; box-shadow: 0 4px 6px rgba(245, 158, 11, 0.35); text-transform: uppercase; }
+        .btn-submit:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        .text-input { width: 100%; padding: 12px; border: 2px solid #CBD5E1; border-radius: 8px; font-family: var(--font-body); font-size: 1.02em; box-sizing: border-box; margin-bottom: 12px; transition: 0.25s; }
+        .text-input:focus { border-color: var(--primary); outline: none; background: #F8FAFC; }
+        select.q-drop { font-family: var(--font-body); padding: 7px 10px; border: 2px solid var(--primary); border-radius: 6px; font-weight: bold; outline: none; cursor: pointer; background: white; }
+
+        .q-row { background: #F8FAFC; padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 12px; }
+        .box-container { background: #FFFBEB; padding: 22px; border-radius: 12px; border-left: 5px solid var(--secondary); font-size: 1.05em; margin-bottom: 22px; }
+        .box-blue { background: #EFF6FF; border-left-color: var(--primary); }
+        .box-teal { background: #F0FDFA; border-left-color: var(--accent); }
+
+        .btn-correct { background-color: var(--success) !important; color: white !important; border-color: var(--success) !important; opacity: 1 !important; }
+        .btn-wrong { background-color: var(--danger) !important; color: white !important; border-color: var(--danger) !important; opacity: 1 !important; }
+        .opt-btn { padding: 9px 16px; margin: 4px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; font-family: var(--font-body); }
+        .opt-btn:hover:not(:disabled) { background: #EFF6FF; }
+
+        /* Floating Score */
+        .floating-score { position: fixed; top: 18px; right: 18px; background: var(--secondary); color: var(--dark); padding: 10px 18px; border-radius: 25px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 1.05em; }
+
+        /* P1: Game 1 - Bowling */
+        .bowling-game { background: #0D9488; padding: 25px; border-radius: 15px; text-align: center; border: 5px solid #14B8A6; color: white; }
+        .pins { display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+        .pin { background: white; color: var(--dark); border: 3px solid var(--danger); width: 150px; padding: 16px 10px; border-radius: 40px 40px 10px 10px; font-weight: bold; cursor: pointer; transition: 0.25s; font-size: 1.05em; }
+        .pin:hover { transform: scale(1.07); }
+
+        /* P1: Game 2 - Cupcake Tower */
+        .cupcake-game { background: #FEF3C7; padding: 25px; border-radius: 15px; text-align: center; border: 5px solid var(--secondary); margin-top: 25px; }
+        .cc-opts { display: flex; justify-content: center; gap: 15px; margin-bottom: 18px; flex-wrap: wrap; }
+        .cc-btn { background: white; border: 3px solid var(--primary); color: var(--primary); padding: 10px 22px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 1.05em; }
+        .cc-btn:hover { background: var(--primary); color: white; }
+        .tower-box { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; min-height: 55px; align-items: center; font-size: 2em; margin-top: 10px; }
+
+        /* P2: Grammar Table */
+        table.gram-table { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; border-radius: 8px; overflow: hidden; }
+        table.gram-table th { background: var(--primary); color: white; padding: 10px; text-align: left; }
+        table.gram-table td { padding: 10px; border-bottom: 1px solid #E2E8F0; }
+
+        /* P3: Vocab Grid */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 15px; }
+        .vocab-card { background: white; border: 2px solid var(--primary); border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: 0.25s; font-size: 1.02em; font-weight: bold; color: var(--primary); }
+        .vocab-card:hover { background: #EFF6FF; transform: translateY(-4px); }
+        .vocab-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.5); font-size: 0.88em; font-weight: normal; }
+        .vocab-card.revealed { background: var(--primary); color: white; }
+        .vocab-card.revealed .vocab-back { display: block; animation: fadeIn 0.25s; color: white; }
+
+        /* P5: Mystery Roleplay Cards */
+        .case-container { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+        .briefcase { background: var(--primary); color: var(--secondary); width: 115px; height: 95px; border-radius: 12px; border: 4px solid var(--secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.8em; cursor: pointer; transition: 0.25s; font-weight: bold; }
+        .briefcase span { font-size: 0.45em; color: white; margin-top: 4px; }
+        .briefcase:hover { transform: scale(1.08); background: var(--accent); }
+
+        /* P7: Maze & Jukebox */
+        .maze-game { background: var(--dark); padding: 25px; border-radius: 15px; text-align: center; color: white; border: 5px solid var(--secondary); }
+        .path-container { display: flex; justify-content: center; gap: 25px; margin-top: 18px; }
+        .path-btn { background: #334155; color: white; border: 2px solid var(--secondary); padding: 16px; border-radius: 10px; font-weight: bold; font-size: 1.1em; cursor: pointer; transition: 0.2s; width: 42%; }
+        .path-btn:hover { background: var(--secondary); color: var(--dark); }
+
+        .jukebox-game { background: #BE123C; padding: 25px; border-radius: 15px; text-align: center; border: 5px solid #9F1239; color: white; }
+        .jb-btn { background: var(--secondary); color: var(--dark); border: none; font-weight: bold; padding: 12px 20px; border-radius: 20px; cursor: pointer; margin: 6px; font-size: 1em; transition: 0.2s; }
+        .jb-btn:hover { transform: scale(1.05); }
+
+        /* P8: Catch Naughty Grammar */
+        .catch-game { background: #E2E8F0; height: 290px; border-radius: 15px; position: relative; overflow: hidden; border: 4px solid var(--primary); }
+        .runner { position: absolute; font-size: 2.8em; cursor: pointer; user-select: none; z-index: 10; }
+        .runner-word { font-size: 0.36em; background: white; color: var(--dark); padding: 5px 10px; border-radius: 8px; position: absolute; top: -28px; left: -20px; border: 2px solid var(--danger); white-space: nowrap; font-weight: bold; }
+
+        /* P9: Timer Games */
+        .timer-container { text-align: center; background: white; padding: 25px; border-radius: 12px; border: 3px solid var(--primary); margin-bottom: 25px; }
+        .timer-bar-bg { width: 100%; background: #E2E8F0; height: 18px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .timer-bar-fill { width: 100%; background: var(--secondary); height: 100%; transition: width 0.1s linear; }
+        .t-btn { padding: 12px 24px; font-size: 1.05em; border-radius: 8px; border: 2px solid var(--primary); cursor: pointer; font-weight: bold; background: white; color: var(--primary); margin: 5px; }
+        .road-track { height: 14px; background: #334155; margin-top: 40px; position: relative; border-bottom: 3px dashed var(--secondary); }
+        .school-bus { font-size: 2.6em; position: absolute; bottom: 0; left: 0; transition: left 0.3s; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-score" id="float-score">Points: 0 / 100</div>
+
+    <header>
+        <h1>👨‍👩‍👧‍👦 EELITE ENGLISH - MEETING 26 👨‍👩‍👧‍👦</h1>
+        <p>Unit 04-06: Family, Possessive Adjectives, Apostrophe 's &amp; Parenting Review (90 Mins)</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showPage('page1')">1. Warm Up (2 Games) 🎳</button>
+        <button class="nav-btn" onclick="showPage('page2')">2. Grammar Core 📘</button>
+        <button class="nav-btn" onclick="showPage('page3')">3. 20 Vocab Cards 🃏</button>
+        <button class="nav-btn" onclick="showPage('page4')">4. Reading 📖</button>
+        <button class="nav-btn" onclick="showPage('page5')">5. Convo &amp; Roleplay 🗣️</button>
+        <button class="nav-btn" onclick="showPage('page6')">6. Fix &amp; Transform 🔧</button>
+        <button class="nav-btn" onclick="showPage('page7')">7. 40 Mega Qs 🚀</button>
+        <button class="nav-btn" onclick="showPage('page8')">8. Catch Game &amp; Write 🏃</button>
+        <button class="nav-btn" onclick="showPage('page9')">9. Speed Rush (2 Games) ⏱️</button>
+        <button class="nav-btn" onclick="showPage('page10')" style="background: var(--dark); color: var(--secondary);">10. Final Score 🏆</button>
+    </nav>
+
+    <!-- PAGE 1: 2 WARM UP GAMES (20 PTS) -->
+    <div id="page1" class="page active">
+        <h2>Warm Up: Review M25 &amp; Family Intro 🧠</h2>
+        <p style="text-align:center;">Pemanasan sebelum masuk materi baru! Selesaikan 2 game ini (total 20 poin).</p>
+
+        <!-- Game 1 -->
+        <div class="bowling-game">
+            <h3 style="color: var(--secondary); margin-top:0;">Game 1: Bowling Strike - Review M25 (10 Qs)</h3>
+            <div style="font-size: 1.2em; font-weight: bold; margin-bottom: 12px;">Strike: <span id="bwl-score">0</span> / 10</div>
+            <div id="bwl-q" style="background: white; color: var(--dark); padding: 14px; border-radius: 10px; font-size: 1.25em; font-weight: bold;">Loading...</div>
+            <div class="pins">
+                <div class="pin" onclick="strikePin(0)" id="pin-0">Opt 1</div>
+                <div class="pin" onclick="strikePin(1)" id="pin-1">Opt 2</div>
+            </div>
+            <div id="bwl-msg" style="height: 28px; font-weight: bold; font-size: 1.15em; margin-top: 12px;"></div>
+        </div>
+
+        <!-- Game 2 -->
+        <div class="cupcake-game">
+            <h3 style="color: var(--primary); margin-top:0;">Game 2: Cupcake Party - Family &amp; Possessives (10 Qs)</h3>
+            <div style="font-size: 1.2em; font-weight: bold; color: var(--dark); margin-bottom: 12px;">Cupcakes: <span id="cc-score">0</span> / 10</div>
+            <div id="cc-q" style="background: white; color: var(--dark); padding: 14px; border-radius: 10px; font-size: 1.25em; font-weight: bold; margin-bottom: 16px; border: 2px solid var(--secondary);">Loading...</div>
+            <div class="cc-opts">
+                <button class="cc-btn" onclick="addCupcake(0)" id="ccbtn-0">Opt 1</button>
+                <button class="cc-btn" onclick="addCupcake(1)" id="ccbtn-1">Opt 2</button>
+            </div>
+            <div class="tower-box" id="cc-tower"></div>
+            <div id="cc-msg" style="height: 28px; font-weight: bold; font-size: 1.15em; margin-top: 8px;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: GRAMMAR CORE (UNIT 05-06) + 5 PTS QUICK CHECK -->
+    <div id="page2" class="page">
+        <h2>Grammar Core: Possessives &amp; Apostrophes 📘</h2>
+
+        <div class="box-container box-blue">
+            <h3 style="margin-top:0; color: var(--primary);">1. Possessive Adjectives (Unit 05)</h3>
+            <p>Digunakan <b>sebelum kata benda (noun)</b> untuk menyatakan kepemilikan.</p>
+            <table class="gram-table">
+                <tr><th>Subjek</th><th>Possessive Adjective</th><th>Contoh Kalimat (Parenting &amp; Family)</th></tr>
+                <tr><td><b>I</b></td><td><b>My</b> (milikku)</td><td><b>My</b> son is very well-behaved.</td></tr>
+                <tr><td><b>You</b></td><td><b>Your</b> (milikmu)</td><td>Is that <b>your</b> daughter?</td></tr>
+                <tr><td><b>He</b></td><td><b>His</b> (miliknya - laki2)</td><td><b>His</b> homework is finished.</td></tr>
+                <tr><td><b>She</b></td><td><b>Her</b> (miliknya - perempuan)</td><td><b>Her</b> progress in Math is great!</td></tr>
+                <tr><td><b>It</b></td><td><b>Its</b> (miliknya - benda/hewan)</td><td>The cat plays with <b>its</b> ball.</td></tr>
+                <tr><td><b>We</b></td><td><b>Our</b> (milik kami)</td><td><b>Our</b> family lives in Batam.</td></tr>
+                <tr><td><b>They</b></td><td><b>Their</b> (milik mereka)</td><td><b>Their</b> teacher is very strict.</td></tr>
+            </table>
+            <p><b>Bonus (This vs That):</b> Gunakan <b>This</b> untuk 1 benda dekat (<i>This is my son</i>), dan <b>That</b> untuk 1 benda jauh (<i>That is his school</i>).</p>
+        </div>
+
+        <div class="box-container box-teal">
+            <h3 style="margin-top:0; color: var(--accent);">2. Possessive Apostrophe 's vs s' (Unit 06)</h3>
+            <p>Jangan katakan <i>"The progress of my son"</i> (terlalu kaku). Gunakan <b>'s</b> agar terdengar natural!</p>
+            <ul>
+                <li><b>Singular (1 orang):</b> Tambah <b>'s</b> &rarr; <i>My <b>son's</b> progress is good.</i> / <i><b>Lina's</b> daughter is smart.</i></li>
+                <li><b>Plural berakhiran -s (lebih dari 1):</b> Tambah <b>'</b> saja (tanpa s) &rarr; <i>My <b>parents'</b> house.</i> / <i>My <b>cousins'</b> rabbit.</i></li>
+                <li><b>Plural tidak berakhiran -s (children):</b> Tetap tambah <b>'s</b> &rarr; <i>My <b>children's</b> homework.</i></li>
+                <li><b>Milik 2 orang bersama:</b> Taruh <b>'s</b> di nama terakhir &rarr; <i>Budi and <b>Ani's</b> dog.</i></li>
+            </ul>
+        </div>
+
+        <h3>Quick Check: Uji Pemahaman Cepat (5 Points) ⚡</h3>
+        <div id="p2-quick-container"></div>
+    </div>
+
+    <!-- PAGE 3: 20 VOCAB FLASHCARDS -->
+    <div id="page3" class="page">
+        <h2>20 Vocabulary Flashcards (Klik Kartu!) 🃏</h2>
+        <p style="text-align:center;">Gabungan kosakata <b>Unit 04 (Family &amp; Pets)</b> dan review <b>Pertemuan 7 (Parenting &amp; School Life)</b>.</p>
+
+        <h3>Part 1: Family &amp; Pets (Unit 04)</h3>
+        <div class="vocab-grid" id="vocab-family"></div>
+
+        <h3>Part 2: Parenting &amp; School Life (Review M7)</h3>
+        <div class="vocab-grid" id="vocab-parenting"></div>
+    </div>
+
+    <!-- PAGE 4: READING & COMPREHENSION (5 PTS T/F + OPEN ENDED) -->
+    <div id="page4" class="page">
+        <h2>Reading: The Parent-Teacher Meeting 📖</h2>
+        <div class="box-container" style="background: white; border-left-color: var(--primary);">
+            <p>Yesterday was a busy day for Mrs. Lina. She went to her children's school for the <b>parent-teacher meeting</b>. Lina has two children: a son named Kevin in <b>Elementary School</b>, and a daughter named Chloe in <b>Kindergarten</b>.</p>
+            <p>First, Lina met Kevin's teacher, Mr. Hendra. He is a bit <b>strict</b>, so Lina was nervous. "Good morning, Mrs. Lina. Let's talk about <b>your son's progress</b>," Mr. Hendra said. "Kevin is very smart in Science, and he always finishes <b>his homework</b> on time. However, sometimes he is a little <b>naughty</b> and talks too much in class. Also, he needs extra <b>tutoring</b> for his English."</p>
+            <p>Next, Lina visited <b>Chloe's classroom</b>. Her teacher smiled and said, "<b>Your daughter's behavior</b> is wonderful! She is very <b>well-behaved</b> and helps <b>her friends</b> every day." Lina felt very proud of <b>her children's</b> achievements. After the meeting, she drove to <b>her parents' house</b> to tell them the good news.</p>
+        </div>
+
+        <h3>Part A: True or False (5 Points) ✅❌</h3>
+        <div id="p4-tf-container"></div>
+
+        <h3>Part B: Open-Ended Questions (Diskusi dengan Guru) ✍️</h3>
+        <p>1. How is Kevin's progress in Science and English?</p>
+        <textarea class="text-input" rows="2" placeholder="Kevin's progress in Science is..."></textarea>
+        <p>2. Why was Lina proud of her daughter, Chloe?</p>
+        <textarea class="text-input" rows="2" placeholder="Because Chloe is..."></textarea>
+        <p>3. Where did Lina go after the parent-teacher meeting?</p>
+        <textarea class="text-input" rows="1" placeholder="She went to..."></textarea>
+        <p>4. <b>(Personal)</b> In your opinion, is it good if a teacher is strict? Why?</p>
+        <textarea class="text-input" rows="2" placeholder="In my opinion..."></textarea>
+        <button class="btn-submit" onclick="alert('Jawaban tersimpan! Yuk bahas bareng guru.')">Simpan Jawaban Reading</button>
+    </div>
+
+    <!-- PAGE 5: CONVERSATION & ROLEPLAY -->
+    <div id="page5" class="page">
+        <h2>Conversation &amp; Speaking Roleplay 🗣️</h2>
+        <div class="box-container box-blue">
+            <p><b style="color:var(--primary);">Teacher:</b> Good morning, Mrs. Lina! Welcome to our <b>parent-teacher meeting</b>.</p>
+            <p><b style="color:var(--accent);">Lina:</b> Good morning, Miss. How is <b>my son's progress</b> this semester?</p>
+            <p><b style="color:var(--primary);">Teacher:</b> Overall, <b>his progress</b> is very good! He is polite and <b>well-behaved</b>.</p>
+            <p><b style="color:var(--accent);">Lina:</b> Really? At home, he is sometimes a bit <b>naughty</b> and forgets <b>his homework</b>!</p>
+            <p><b style="color:var(--primary);">Teacher:</b> Haha, that's normal. How about <b>your daughter</b>? Is she in <b>Junior High School</b> now?</p>
+            <p><b style="color:var(--accent);">Lina:</b> Yes, she is. <b>Her</b> favorite subject is Math, and she doesn't need extra <b>tutoring</b>.</p>
+            <p><b style="color:var(--primary);">Teacher:</b> That is amazing! You must be proud of <b>your children's</b> hard work.</p>
+        </div>
+
+        <h3>Speaking Missions: Klik Koper Rahasia! 💼</h3>
+        <p style="text-align:center;">Klik setiap koper di bawah ini dan praktikkan percakapannya secara lisan bersama guru (gunakan <i>his/her/their</i> dan <i>'s</i>).</p>
+        <div class="case-container">
+            <div class="briefcase" onclick="openCase(0)">💼<span>Misi 1</span></div>
+            <div class="briefcase" onclick="openCase(1)">💼<span>Misi 2</span></div>
+            <div class="briefcase" onclick="openCase(2)">💼<span>Misi 3</span></div>
+            <div class="briefcase" onclick="openCase(3)">💼<span>Misi 4</span></div>
+        </div>
+        <div id="case-text" style="display:none; margin-top:20px; padding:18px; background:#FFFBEB; border:3px dashed var(--secondary); border-radius:12px; font-size:1.2em; font-weight:bold; text-align:center; color:var(--primary);"></div>
+    </div>
+
+    <!-- PAGE 6: FIX & TRANSFORM (WRITING DRILL) -->
+    <div id="page6" class="page">
+        <h2>Sentence Builder: Transform &amp; Fix Errors 🔧</h2>
+
+        <h3>Part A: Ubah menggunakan Apostrophe ('s / s')!</h3>
+        <p>Contoh: <i>The progress of my son</i> &rarr; <b>My son's progress</b></p>
+        <div class="q-row">1. The homework of my daughter &rarr; <input type="text" class="text-input" placeholder="My daughter's..." style="margin-top:6px;"></div>
+        <div class="q-row">2. The house of my parents (jamak) &rarr; <input type="text" class="text-input" placeholder="My parents'..." style="margin-top:6px;"></div>
+        <div class="q-row">3. The teacher of my children &rarr; <input type="text" class="text-input" placeholder="My children's..." style="margin-top:6px;"></div>
+        <div class="q-row">4. The dog of Kevin and Chloe &rarr; <input type="text" class="text-input" placeholder="Kevin and..." style="margin-top:6px;"></div>
+        <div class="q-row">5. The car of my brother-in-law &rarr; <input type="text" class="text-input" style="margin-top:6px;"></div>
+
+        <h3>Part B: Temukan &amp; Perbaiki Kesalahan Grammar!</h3>
+        <p>Contoh: <i>She name is Chloe.</i> &rarr; <b>Her name is Chloe.</b></p>
+        <div class="q-row">6. My son progress is very good. <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">7. He is my nephew. She name is Leo. <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">8. This is my parents's house. <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">9. They love they children very much. <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">10. That are my daughter's books. <input type="text" class="text-input" style="margin-top:6px;"></div>
+
+        <button class="btn-submit" onclick="alert('Keren! Tunjukkan hasil tulisanmu ke guru untuk dicek ya!')">Cek Bersama Guru</button>
+    </div>
+
+    <!-- PAGE 7: 40 MEGA QUESTIONS (40 PTS) -->
+    <div id="page7" class="page">
+        <h2>The 40 Mega Questions Drill 🚀</h2>
+        <p style="text-align:center;">Latihan intensif 4 bagian (Total 40 Poin). Jawab dengan teliti!</p>
+
+        <h3 style="background: var(--primary); color: white; padding: 10px 15px; border-radius: 8px;">Part A: 10 Multiple Choice - Possessive Adjectives (10 Pts)</h3>
+        <div id="p7-abcd-container"></div>
+
+        <h3 style="background: var(--accent); color: white; padding: 10px 15px; border-radius: 8px; margin-top: 30px;">Part B: 10 Dropdowns - Apostrophe 's &amp; This/That (10 Pts)</h3>
+        <div id="p7-drop-container"></div>
+
+        <h3 style="background: var(--dark); color: var(--secondary); padding: 10px 15px; border-radius: 8px; margin-top: 30px;">Part C: Maze Escape - True or False (10 Pts)</h3>
+        <div class="maze-game">
+            <div style="font-size: 1.15em; font-weight: bold; color: var(--secondary); margin-bottom: 12px;">Langkah Benar: <span id="mz-score">0</span> / 10</div>
+            <div id="mz-q" style="font-size: 1.35em; font-weight: bold; margin-bottom: 16px;">Loading...</div>
+            <div class="path-container">
+                <button class="path-btn" id="mz-btn0" onclick="choosePath(0)">✅ TRUE</button>
+                <button class="path-btn" id="mz-btn1" onclick="choosePath(1)">❌ FALSE</button>
+            </div>
+            <div id="mz-msg" style="height: 28px; font-weight: bold; margin-top: 12px; font-size: 1.15em;"></div>
+        </div>
+
+        <h3 style="background: #BE123C; color: white; padding: 10px 15px; border-radius: 8px; margin-top: 30px;">Part D: Jukebox Hits - Pilih Kalimat yang Benar! (10 Pts)</h3>
+        <div class="jukebox-game">
+            <div style="font-size: 1.15em; font-weight: bold; margin-bottom: 12px;">Lagu Benar: <span id="jb-score">0</span> / 10</div>
+            <div id="jb-q" style="font-size: 1.25em; font-weight: bold; margin-bottom: 16px;">Loading...</div>
+            <div id="jb-opts">
+                <button class="jb-btn" onclick="playJukebox(0)" id="jbtn-0">Track 1</button>
+                <button class="jb-btn" onclick="playJukebox(1)" id="jbtn-1">Track 2</button>
+            </div>
+            <div id="jb-msg" style="height: 28px; font-weight: bold; margin-top: 12px; font-size: 1.15em;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 8: CATCH THE NAUGHTY GRAMMAR + WRITING -->
+    <div id="page8" class="page">
+        <h2>Catch the Naughty Grammar! 🏃‍♂️💨</h2>
+        <p style="text-align:center;">Klik anak nakal yang membawa kalimat <b>SALAH (Grammar Error)</b>! Biarkan anak baik yang membawa kalimat benar lewat. (Bonus Game!)</p>
+
+        <div class="catch-game" id="catch-container">
+            <div style="position: absolute; top: 10px; left: 12px; font-weight: bold; background: white; padding: 5px 12px; border-radius: 10px; z-index: 10; border: 2px solid var(--primary);">Tertangkap: <span id="cg-score">0</span></div>
+            <button id="btn-start-cg" class="btn-submit" style="position:absolute; top:40%; left:50%; transform:translate(-50%,-50%); margin:0; z-index:20;" onclick="startCatchGame()">Mulai Game!</button>
+            <div class="runner" id="runner-obj" style="display:none;" onclick="catchRunner()">👦<div class="runner-word" id="runner-word">Text</div></div>
+        </div>
+        <div id="cg-msg" style="text-align:center; font-size:1.3em; font-weight:bold; height:30px; margin-top:12px;"></div>
+
+        <h3 style="margin-top: 35px;">Writing Challenge: Ceritakan Anak-Anakmu! ✍️</h3>
+        <div class="box-container box-teal">
+            <p style="margin:0;">Tulis 1 paragraf (minimal 6 kalimat) tentang sifat anak-anakmu dan perkembangan sekolah mereka. Wajib pakai:</p>
+            <ul style="margin-bottom:0;">
+                <li>Minimal 2 <b>Possessive Adjectives</b> (<i>my, his, her, their</i>).</li>
+                <li>Minimal 2 <b>Apostrophe 's</b> (<i>My son's progress..., My daughter's teacher...</i>).</li>
+                <li>Minimal 3 kosakata Parenting (<i>well-behaved, naughty, homework, strict, tutoring, progress</i>).</li>
+            </ul>
+        </div>
+        <textarea class="text-input" rows="7" placeholder="I have two wonderful children. My son's name is..."></textarea>
+        <button class="btn-submit" onclick="alert('Tulisan luar biasa! Sekarang coba bacakan keras-keras di depan guru!')">Simpan Paragraf</button>
+    </div>
+
+    <!-- PAGE 9: SPEED RUSH TIMER GAMES (30 PTS) -->
+    <div id="page9" class="page">
+        <h2>Speed Rush: Uji Refleks! ⏱️</h2>
+        <p style="text-align:center;">Jawab cepat sebelum waktu habis! Total 30 poin di laman ini.</p>
+
+        <!-- Timer 1: 15 Qs -->
+        <div class="timer-container" style="background: #EFF6FF;">
+            <h3 style="color: var(--primary); margin-top:0;">Game A: Report Card Rush (15 Qs - 6 Detik)</h3>
+            <p>Tentukan <b>TRUE</b> atau <b>FALSE</b> dengan cepat!</p>
+            <button id="btn-start-t1" class="btn-submit" onclick="startTimer1()">Mulai Game A!</button>
+            <div id="t1-ui" style="display:none;">
+                <div style="font-size:1.15em; font-weight:bold;">Soal: <span id="t1-count">1</span>/15 | Poin: <span id="t1-score">0</span></div>
+                <div class="timer-bar-bg"><div id="t1-bar" class="timer-bar-fill" style="background: var(--primary);"></div></div>
+                <div id="t1-q" style="font-size:1.35em; font-weight:bold; margin: 18px 0; min-height: 55px;">Loading...</div>
+                <div id="t1-opts"></div>
+            </div>
+        </div>
+
+        <!-- Timer 2: 15 Qs -->
+        <div class="timer-container" style="background: #FFFBEB;">
+            <h3 style="color: var(--accent); margin-top:0;">Game B: School Bus Dash (15 Qs - 7 Detik)</h3>
+            <p>Pilih jawaban yang tepat sebelum bus sekolah melaju!</p>
+            <button id="btn-start-t2" class="btn-submit" style="background: var(--accent); color: white;" onclick="startTimer2()">Mulai Game B!</button>
+            <div id="t2-ui" style="display:none;">
+                <div style="font-size:1.15em; font-weight:bold;">Soal: <span id="t2-count">1</span>/15 | Poin: <span id="t2-score">0</span></div>
+                <div class="road-track"><div class="school-bus" id="school-bus">🚌</div></div>
+                <div class="timer-bar-bg"><div id="t2-bar" class="timer-bar-fill" style="background: var(--accent);"></div></div>
+                <div id="t2-q" style="font-size:1.35em; font-weight:bold; margin: 18px 0; min-height: 55px;">Loading...</div>
+                <div id="t2-opts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 10: FINAL SCORE -->
+    <div id="page10" class="page" style="text-align:center;">
+        <h2>🏆 Meeting 26 Final Score 🏆</h2>
+        <p style="font-size: 1.2em;">Selamat! Kamu sudah menyelesaikan seluruh materi, latihan, dan games hari ini!</p>
+
+        <div style="background: var(--dark); color: var(--secondary); padding: 40px; border-radius: 20px; margin: 25px 0; border: 5px solid var(--secondary);">
+            <div style="font-size: 1.3em; text-transform: uppercase; letter-spacing: 2px;">Total Skor Pertemuan 26</div>
+            <div style="font-size: 4.5em; font-weight: bold; font-family: var(--font-head); margin: 15px 0;" id="final-score-display">0 / 100</div>
+            <div id="graduation-msg" style="font-size: 1.35em; color: white;">Klik tombol di bawah untuk melihat hasilmu!</div>
+        </div>
+
+        <button class="btn-submit" style="font-size: 1.3em; padding: 16px 40px;" onclick="calculateFinalScore()">🎉 REVEAL MY SCORE! 🎉</button>
+    </div>
+
+    <script>
+        // --- GLOBAL SCORE ---
+        window.globalScore = 0;
+        function addScore(pts) {
+            window.globalScore += pts;
+            document.getElementById("float-score").innerText = `Points: ${window.globalScore} / 100`;
+        }
+
+        // --- NAVIGATION ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(pageId)) btn.classList.add('active');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // --- PAGE 1: GAME 1 BOWLING (10 PTS) ---
+        const bwlData = [
+            {q: "I ___ 38 years old.", o: ["am", "have"], a: 0},
+            {q: "Every morning, I ___ the floor.", o: ["am sweep", "sweep"], a: 1},
+            {q: "My name ___ Lina.", o: ["is", "are"], a: 0},
+            {q: "I ___ breakfast at 6 AM.", o: ["prepare", "am prepare"], a: 0},
+            {q: "They ___ from Batam.", o: ["is", "are"], a: 1},
+            {q: "I ___ the laundry on Sunday.", o: ["do", "make"], a: 0},
+            {q: "She ___ my neighbor.", o: ["am", "is"], a: 1},
+            {q: "I ___ the kids off at school.", o: ["drop", "pick"], a: 0},
+            {q: "We ___ a rest at noon.", o: ["take", "give"], a: 0},
+            {q: "He ___ 10 years old.", o: ["has", "is"], a: 1}
+        ];
+        let bwlIdx = 0, bwlScore = 0;
+        function loadBowling() {
+            if(bwlIdx >= bwlData.length) {
+                document.getElementById("bwl-q").innerText = "Bowling Selesai! 🎳";
+                document.querySelector(".pins").style.display = "none";
+                return;
+            }
+            document.getElementById("bwl-q").innerText = `${bwlIdx+1}. ${bwlData[bwlIdx].q}`;
+            document.getElementById("pin-0").innerText = bwlData[bwlIdx].o[0];
+            document.getElementById("pin-1").innerText = bwlData[bwlIdx].o[1];
+            document.getElementById("pin-0").style.transform = "rotate(0deg)";
+            document.getElementById("pin-1").style.transform = "rotate(0deg)";
+            document.getElementById("bwl-msg").innerText = "";
+        }
+        function strikePin(choice) {
+            if(choice === bwlData[bwlIdx].a) {
+                bwlScore++; addScore(1);
+                document.getElementById("bwl-score").innerText = bwlScore;
+                document.getElementById(`pin-${choice}`).style.transform = "rotate(80deg)";
+                document.getElementById("bwl-msg").innerText = "STRIKE! 🎳✅";
+            } else {
+                document.getElementById("bwl-msg").innerText = "Meleset! ❌";
+            }
+            bwlIdx++; setTimeout(loadBowling, 850);
+        }
+        loadBowling();
+
+        // --- PAGE 1: GAME 2 CUPCAKE (10 PTS) ---
+        const ccData = [
+            {q: "I have a son. ___ name is Kevin.", o: ["His", "Her"], a: 0},
+            {q: "She has a daughter. ___ name is Chloe.", o: ["His", "Her"], a: 1},
+            {q: "We have a house. ___ house is big.", o: ["Our", "Their"], a: 0},
+            {q: "They have a dog. ___ dog is cute.", o: ["Our", "Their"], a: 1},
+            {q: "The cat loves ___ ball.", o: ["its", "his"], a: 0},
+            {q: "My sister's son is my ___.", o: ["nephew", "niece"], a: 0},
+            {q: "My brother's daughter is my ___.", o: ["nephew", "niece"], a: 1},
+            {q: "My mother's sister is my ___.", o: ["uncle", "aunt"], a: 1},
+            {q: "___ is my bag (dekat).", o: ["This", "That"], a: 0},
+            {q: "___ is his school (jauh).", o: ["This", "That"], a: 1}
+        ];
+        let ccIdx = 0, ccScore = 0;
+        function loadCupcake() {
+            if(ccIdx >= ccData.length) {
+                document.getElementById("cc-q").innerText = "Cupcake Party Selesai! 🧁";
+                document.querySelector(".cc-opts").style.display = "none";
+                return;
+            }
+            document.getElementById("cc-q").innerText = `${ccIdx+1}. ${ccData[ccIdx].q}`;
+            document.getElementById("ccbtn-0").innerText = ccData[ccIdx].o[0];
+            document.getElementById("ccbtn-1").innerText = ccData[ccIdx].o[1];
+            document.getElementById("cc-msg").innerText = "";
+        }
+        function addCupcake(choice) {
+            if(choice === ccData[ccIdx].a) {
+                ccScore++; addScore(1);
+                document.getElementById("cc-score").innerText = ccScore;
+                document.getElementById("cc-tower").innerHTML += "🧁";
+                document.getElementById("cc-msg").innerText = "Yummy! ✅";
+                document.getElementById("cc-msg").style.color = "var(--success)";
+            } else {
+                document.getElementById("cc-msg").innerText = "Ups, salah! ❌";
+                document.getElementById("cc-msg").style.color = "var(--danger)";
+            }
+            ccIdx++; setTimeout(loadCupcake, 850);
+        }
+        loadCupcake();
+
+        // --- PAGE 2: QUICK CHECK (5 PTS) ---
+        const p2Quick = [
+            {t: "1. This is ", o: ["Lina's", "Lina"], a: "Lina's", t2: " daughter."},
+            {t: "2. Kevin always does ", o: ["his", "her"], a: "his", t2: " homework."},
+            {t: "3. We visited my ", o: ["parents'", "parents's"], a: "parents'", t2: " house."},
+            {t: "4. My ", o: ["children's", "childrens'"], a: "children's", t2: " school is near here."},
+            {t: "5. Chloe is smart. ", o: ["Her", "She"], a: "Her", t2: " progress is great!"}
+        ];
+        const p2Cont = document.getElementById("p2-quick-container");
+        p2Quick.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            p2Cont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select> ${item.t2}</div>`;
+        });
+        function checkDropScore(sel, ans) {
+            sel.disabled = true;
+            if(sel.value === ans) { sel.classList.add("btn-correct"); addScore(1); }
+            else {
+                sel.classList.add("btn-wrong");
+                setTimeout(() => { sel.value = ans; sel.classList.remove("btn-wrong"); sel.classList.add("btn-correct"); }, 900);
+            }
+        }
+
+        // --- PAGE 3: 20 VOCAB FLASHCARDS ---
+        const famVocab = [
+            ["Husband & Wife", "Suami & Istri", "My husband works in Batam."],
+            ["Son & Daughter", "Anak laki-laki & Perempuan", "My daughter is 6 years old."],
+            ["Parents", "Orang tua", "This is my parents' house."],
+            ["Grandparents", "Kakek & Nenek", "The kids love their grandparents."],
+            ["Aunt & Uncle", "Bibi & Paman", "My aunt's cake is delicious."],
+            ["Cousin", "Sepupu", "That is my cousin's rabbit."],
+            ["Nephew", "Keponakan laki-laki", "My nephew is very tall."],
+            ["Niece", "Keponakan perempuan", "Her niece is well-behaved."],
+            ["Sister-in-law", "Saudara ipar perempuan", "My sister-in-law lives in Jakarta."],
+            ["Pet", "Hewan peliharaan", "Our family's pet is a cat."]
+        ];
+        const parVocab = [
+            ["Well-behaved", "Berkelakuan baik", "Chloe is a well-behaved girl."],
+            ["Naughty", "Nakal", "Sometimes my son is a bit naughty."],
+            ["Progress", "Kemajuan / Perkembangan", "His progress in Math is amazing."],
+            ["Homework", "PR (Pekerjaan Rumah)", "He finishes his homework on time."],
+            ["Parent-teacher meeting", "Pertemuan ortu & guru / Ambil rapor", "I went to the parent-teacher meeting."],
+            ["Tutoring", "Les tambahan", "He needs extra tutoring for English."],
+            ["Strict", "Tegas / Galak", "My son's teacher is strict."],
+            ["Kindergarten", "TK (Taman Kanak-kanak)", "Her daughter is in Kindergarten."],
+            ["Elementary School", "SD (Sekolah Dasar)", "My son is in Elementary School."],
+            ["Proud", "Bangga", "I am very proud of my children."]
+        ];
+        function renderVocab(list, targetId) {
+            const el = document.getElementById(targetId);
+            list.forEach(v => {
+                el.innerHTML += `<div class="vocab-card" onclick="this.classList.toggle('revealed')">${v[0]}<div class="vocab-back"><b>Arti:</b> ${v[1]}<br><i>"${v[2]}"</i></div></div>`;
+            });
+        }
+        renderVocab(famVocab, "vocab-family");
+        renderVocab(parVocab, "vocab-parenting");
+
+        // --- PAGE 4: READING TRUE/FALSE (5 PTS) ---
+        const p4Tf = [
+            {q: "1. Kevin is in Kindergarten.", a: false},
+            {q: "2. Mr. Hendra is a strict teacher.", a: true},
+            {q: "3. Kevin needs extra tutoring for Science.", a: false},
+            {q: "4. Chloe is well-behaved and helps her friends.", a: true},
+            {q: "5. Lina visited her parents' house after the meeting.", a: true}
+        ];
+        const p4Cont = document.getElementById("p4-tf-container");
+        p4Tf.forEach((item, idx) => {
+            p4Cont.innerHTML += `<div class="q-row"><b>${item.q}</b><br>
+                <button class="opt-btn" id="p4_${idx}_t" onclick="checkP4(${idx}, true, ${item.a})">✅ TRUE</button>
+                <button class="opt-btn" id="p4_${idx}_f" onclick="checkP4(${idx}, false, ${item.a})">❌ FALSE</button>
+            </div>`;
+        });
+        function checkP4(idx, guess, ans) {
+            let bt = document.getElementById(`p4_${idx}_t`), bf = document.getElementById(`p4_${idx}_f`);
+            bt.disabled = true; bf.disabled = true;
+            if(guess === ans) { (guess ? bt : bf).classList.add("btn-correct"); addScore(1); }
+            else { (guess ? bt : bf).classList.add("btn-wrong"); (ans ? bt : bf).classList.add("btn-correct"); }
+        }
+
+        // --- PAGE 5: ROLEPLAY CASES ---
+        const cases = [
+            "Misi 1: Kamu bertemu wali kelas anak laki-lakimu. Tanyakan perkembangan (progress) Bahasa Inggrisnya dan jelaskan bahwa di rumah dia kadang lupa mengerjakan PR (his homework).",
+            "Misi 2: Tetangga baru bertanya tentang keluargamu. Perkenalkan suami dan anak-anakmu, sebutkan sekolah mereka (Elementary/Junior High), dan sifat masing-masing (well-behaved / naughty).",
+            "Misi 3: Kamu sedang menelepon tempat les (tutoring). Jelaskan bahwa anakmu butuh les tambahan karena guru sekolahnya sangat tegas (strict) dan nilai matematikanya turun.",
+            "Misi 4: Tunjukkan foto keluarga (imajinasi) kepada guru. Gunakan 'This is...', 'That is...', dan apostrophe 's (Contoh: This is my sister's son, he is my nephew...)."
+        ];
+        function openCase(idx) {
+            const box = document.getElementById("case-text");
+            box.style.display = "block";
+            box.innerText = cases[idx];
+        }
+
+        // --- PAGE 7: 40 MEGA QS ---
+        // Part A: 10 ABCD (10 Pts)
+        const p7Abcd = [
+            {q: "1. I have a daughter. ___ favorite subject is Art.", opts: ["His", "Her", "She"], a: 1},
+            {q: "2. My son is smart, but ___ handwriting is messy.", opts: ["he", "his", "her"], a: 1},
+            {q: "3. We love ___ children very much.", opts: ["our", "us", "their"], a: 0},
+            {q: "4. The students are doing ___ homework.", opts: ["they", "our", "their"], a: 2},
+            {q: "5. The dog is sleeping in ___ bed.", opts: ["it's", "its", "his"], a: 1},
+            {q: "6. Are you happy with ___ son's progress?", opts: ["you", "your", "yours"], a: 1},
+            {q: "7. ___ name is Lina, and I live in Batam.", opts: ["I", "Me", "My"], a: 2},
+            {q: "8. My brother has a car. ___ car is black.", opts: ["His", "Her", "Their"], a: 0},
+            {q: "9. My aunt is a doctor. ___ husband is a teacher.", opts: ["His", "Her", "Our"], a: 1},
+            {q: "10. Kevin and Chloe are good kids. ___ parents are proud.", opts: ["His", "Her", "Their"], a: 2}
+        ];
+        const p7ACont = document.getElementById("p7-abcd-container");
+        p7Abcd.forEach((item, idx) => {
+            let btns = item.opts.map((o, oIdx) => `<button class="opt-btn" id="p7a_${idx}_${oIdx}" onclick="checkP7A(${idx},${oIdx},${item.a},${item.opts.length})">${o}</button>`).join("");
+            p7ACont.innerHTML += `<div class="q-row"><b>${item.q}</b><br>${btns}</div>`;
+        });
+        function checkP7A(qIdx, oIdx, aIdx, len) {
+            for(let i=0; i<len; i++) document.getElementById(`p7a_${qIdx}_${i}`).disabled = true;
+            if(oIdx === aIdx) { document.getElementById(`p7a_${qIdx}_${oIdx}`).classList.add("btn-correct"); addScore(1); }
+            else {
+                document.getElementById(`p7a_${qIdx}_${oIdx}`).classList.add("btn-wrong");
+                document.getElementById(`p7a_${qIdx}_${aIdx}`).classList.add("btn-correct");
+            }
+        }
+
+        // Part B: 10 Dropdowns (10 Pts)
+        const p7Drop = [
+            {t: "11. My ", o: ["son's", "sons"], a: "son's", t2: " progress is getting better."},
+            {t: "12. ", o: ["This", "That"], a: "This", t2: " is my phone right here in my hand."},
+            {t: "13. ", o: ["This", "That"], a: "That", t2: " building over there is his school."},
+            {t: "14. My ", o: ["parents'", "parents's"], a: "parents'", t2: " garden is very big."},
+            {t: "15. Where is my ", o: ["daughter's", "daughters"], a: "daughter's", t2: " backpack?"},
+            {t: "16. My ", o: ["children's", "childrens'"], a: "children's", t2: " toys are everywhere!"},
+            {t: "17. This is Budi and ", o: ["Ani's", "Ani"], a: "Ani's", t2: " new house."},
+            {t: "18. My ", o: ["cousins'", "cousins's"], a: "cousins'", t2: " rabbit is white (more than 1 cousin)."},
+            {t: "19. ", o: ["Lina's", "Lina"], a: "Lina's", t2: " husband is very kind."},
+            {t: "20. Look at the bird in the sky! ", o: ["That", "This"], a: "That", t2: " is a parrot."}
+        ];
+        const p7BCont = document.getElementById("p7-drop-container");
+        p7Drop.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            p7BCont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select> ${item.t2}</div>`;
+        });
+
+        // Part C: Maze Escape (10 Pts)
+        const mzData = [
+            {q: "'Kindergarten' adalah bahasa Inggris untuk SD.", a: false},
+            {q: "'Well-behaved' artinya berkelakuan baik.", a: true},
+            {q: "'My parents' house' penulisan apostrophe-nya benar.", a: true},
+            {q: "'My childrens' toys' penulisan apostrophe-nya benar.", a: false},
+            {q: "'Nephew' artinya keponakan laki-laki.", a: true},
+            {q: "'Strict' artinya guru yang santai.", a: false},
+            {q: "'This' dipakai untuk benda yang jauh.", a: false},
+            {q: "'Tutoring' artinya les tambahan.", a: true},
+            {q: "'Her' dipakai untuk kepemilikan perempuan.", a: true},
+            {q: "'Sister-in-law' artinya saudara ipar perempuan.", a: true}
+        ];
+        let mzIdx = 0, mzScore = 0;
+        function loadMaze() {
+            if(mzIdx >= mzData.length) {
+                document.getElementById("mz-q").innerText = "Berhasil Keluar Labirin! 🎉";
+                document.querySelector(".path-container").style.display = "none";
+                return;
+            }
+            document.getElementById("mz-q").innerText = `${mzIdx+1}. ${mzData[mzIdx].q}`;
+            document.getElementById("mz-msg").innerText = "";
+        }
+        function choosePath(choice) {
+            let guess = (choice === 0);
+            if(guess === mzData[mzIdx].a) {
+                mzScore++; addScore(1);
+                document.getElementById("mz-score").innerText = mzScore;
+                document.getElementById("mz-msg").innerText = "Jalan Benar! ✅";
+                document.getElementById("mz-msg").style.color = "#4ADE80";
+            } else {
+                document.getElementById("mz-msg").innerText = "Jalan Buntu! ❌";
+                document.getElementById("mz-msg").style.color = "#FB7185";
+            }
+            mzIdx++; setTimeout(loadMaze, 800);
+        }
+        loadMaze();
+
+        // Part D: Jukebox Hits (10 Pts)
+        const jbData = [
+            {q: "Pilih kalimat yang benar:", o: ["My son's progress is good.", "My son progress is good."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["She name is Chloe.", "Her name is Chloe."], a: 1},
+            {q: "Pilih kalimat yang benar:", o: ["This is my parents' car.", "This is my parents's car."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["He is my niece.", "He is my nephew."], a: 1},
+            {q: "Pilih kalimat yang benar:", o: ["My children's homework is hard.", "My childrens' homework is hard."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["The cat eats its food.", "The cat eats it's food."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["They love their teacher.", "They love they teacher."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["That is Kevin's and Chloe's dog.", "That is Kevin and Chloe's dog."], a: 1},
+            {q: "Pilih kalimat yang benar:", o: ["My daughter is in Elementary School.", "My daughter is on Elementary School."], a: 0},
+            {q: "Pilih kalimat yang benar:", o: ["I am proud of my son's behavior.", "I am proud of my son behavior."], a: 0}
+        ];
+        let jbIdx = 0, jbScore = 0;
+        function loadJb() {
+            if(jbIdx >= jbData.length) {
+                document.getElementById("jb-q").innerText = "Playlist Selesai! 🎵";
+                document.getElementById("jb-opts").style.display = "none";
+                return;
+            }
+            document.getElementById("jb-q").innerText = `${jbIdx+1}. ${jbData[jbIdx].q}`;
+            document.getElementById("jbtn-0").innerText = jbData[jbIdx].o[0];
+            document.getElementById("jbtn-1").innerText = jbData[jbIdx].o[1];
+        }
+        function playJukebox(choice) {
+            if(choice === jbData[jbIdx].a) {
+                jbScore++; addScore(1);
+                document.getElementById("jb-score").innerText = jbScore;
+                document.getElementById("jb-msg").innerText = "Lagu Bagus! 🎶✅";
+            } else {
+                document.getElementById("jb-msg").innerText = "Lagu Sumbang! ❌";
+            }
+            jbIdx++; setTimeout(() => { document.getElementById("jb-msg").innerText = ""; loadJb(); }, 800);
+        }
+        loadJb();
+
+        // --- PAGE 8: CATCH NAUGHTY GRAMMAR (BONUS GAME) ---
+        const cgList = [
+            {w: "My son progress is good", err: true},
+            {w: "Her name is Chloe", err: false},
+            {w: "My parents's house", err: true},
+            {w: "He is my nephew", err: false},
+            {w: "She name is Lina", err: true},
+            {w: "My children's homework", err: false},
+            {w: "They love they dog", err: true},
+            {w: "This is Kevin's bag", err: false},
+            {w: "My childrens' toys", err: true},
+            {w: "His teacher is strict", err: false}
+        ];
+        let cgIdx = 0, cgScore = 0, cgInt;
+        function startCatchGame() {
+            document.getElementById("btn-start-cg").style.display = "none";
+            moveRunner();
+            cgInt = setInterval(moveRunner, 3800);
+        }
+        function moveRunner() {
+            const obj = document.getElementById("runner-obj");
+            if(cgIdx >= cgList.length) {
+                obj.style.display = "none";
+                document.getElementById("cg-msg").innerText = "Game Selesai! Semua anak nakal tertangkap! 🎉";
+                document.getElementById("cg-msg").style.color = "var(--success)";
+                clearInterval(cgInt);
+                return;
+            }
+            document.getElementById("runner-word").innerText = cgList[cgIdx].w;
+            obj.dataset.err = cgList[cgIdx].err;
+            obj.style.transition = "none";
+            obj.style.top = (Math.random() * 55 + 20) + "%";
+            obj.style.left = "-20%";
+            obj.style.display = "block";
+            setTimeout(() => { obj.style.transition = "left 3.4s linear"; obj.style.left = "115%"; }, 50);
+            cgIdx++;
+        }
+        function catchRunner() {
+            const obj = document.getElementById("runner-obj");
+            const msg = document.getElementById("cg-msg");
+            if(obj.dataset.err === "true") {
+                cgScore++; document.getElementById("cg-score").innerText = cgScore;
+                obj.style.display = "none";
+                msg.innerText = "Tertangkap! Itu memang salah grammar! ✅";
+                msg.style.color = "var(--success)";
+            } else {
+                msg.innerText = "Salah tangkap! Kalimat itu sudah BENAR! ❌";
+                msg.style.color = "var(--danger)";
+            }
+            setTimeout(() => { msg.innerText = ""; }, 1000);
+        }
+
+        // --- PAGE 9: TIMER 1 (15 PTS) ---
+        const t1Data = [
+            {q: "'My son's homework' = PR anak laki-lakiku.", a: true},
+            {q: "'His' dipakai untuk anak perempuan.", a: false},
+            {q: "'Naughty' artinya berkelakuan baik.", a: false},
+            {q: "'My parents' car' sudah benar.", a: true},
+            {q: "'Elementary School' adalah SD.", a: true},
+            {q: "'This' untuk benda yang jauh.", a: false},
+            {q: "'Our' artinya milik kami.", a: true},
+            {q: "'Strict' artinya tegas/galak.", a: true},
+            {q: "'Niece' artinya keponakan laki-laki.", a: false},
+            {q: "'Children's' memakai 's di belakang.", a: true},
+            {q: "'Progress' artinya kemajuan.", a: true},
+            {q: "'She name is Ani' sudah benar.", a: false},
+            {q: "'Tutoring' artinya les tambahan.", a: true},
+            {q: "'Their' artinya milik mereka.", a: true},
+            {q: "'Parent-teacher meeting' = ambil rapor.", a: true}
+        ];
+        let t1Idx = 0, t1Score = 0, t1Timer, t1Left = 60;
+        function startTimer1() {
+            document.getElementById("btn-start-t1").style.display = "none";
+            document.getElementById("t1-ui").style.display = "block";
+            loadT1();
+        }
+        function loadT1() {
+            if(t1Idx >= t1Data.length) {
+                document.getElementById("t1-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--primary);">GAME A SELESAI! Skor: ${t1Score} / 15 🎉</div>`;
+                return;
+            }
+            document.getElementById("t1-count").innerText = t1Idx + 1;
+            document.getElementById("t1-score").innerText = t1Score;
+            document.getElementById("t1-q").innerText = t1Data[t1Idx].q;
+            document.getElementById("t1-opts").innerHTML = `<button class="t-btn" onclick="ansT1(true)">✅ TRUE</button><button class="t-btn" onclick="ansT1(false)">❌ FALSE</button>`;
+            t1Left = 60; document.getElementById("t1-bar").style.width = "100%";
+            clearInterval(t1Timer);
+            t1Timer = setInterval(() => {
+                t1Left--; document.getElementById("t1-bar").style.width = (t1Left/60*100) + "%";
+                if(t1Left <= 0) { clearInterval(t1Timer); ansT1(null); }
+            }, 100);
+        }
+        function ansT1(choice) {
+            clearInterval(t1Timer);
+            let btns = document.getElementById("t1-opts").children;
+            for(let b of btns) b.disabled = true;
+            let cIdx = t1Data[t1Idx].a ? 0 : 1;
+            if(choice === t1Data[t1Idx].a) { btns[cIdx].classList.add("btn-correct"); t1Score++; addScore(1); }
+            else { if(choice !== null) btns[choice ? 0 : 1].classList.add("btn-wrong"); btns[cIdx].classList.add("btn-correct"); }
+            t1Idx++; setTimeout(loadT1, 1100);
+        }
+
+        // --- PAGE 9: TIMER 2 (15 PTS) ---
+        const t2Data = [
+            {q: "Kevin is my son. ___ school is big.", o: ["His", "Her"], a: 0},
+            {q: "Chloe is my daughter. ___ bag is pink.", o: ["His", "Her"], a: 1},
+            {q: "This is my ___ homework.", o: ["son's", "sons"], a: 0},
+            {q: "We visited my ___ house (orang tua).", o: ["parents'", "parents's"], a: 0},
+            {q: "My ___ toys are messy (anak-anak).", o: ["children's", "childrens'"], a: 0},
+            {q: "The cat loves ___ milk.", o: ["its", "it's"], a: 0},
+            {q: "___ is my book (dekat).", o: ["This", "That"], a: 0},
+            {q: "___ is his car over there (jauh).", o: ["This", "That"], a: 1},
+            {q: "My son is very ___ (berkelakuan baik).", o: ["well-behaved", "naughty"], a: 0},
+            {q: "He needs extra ___ for Math.", o: ["tutoring", "strict"], a: 0},
+            {q: "My brother's daughter is my ___.", o: ["niece", "nephew"], a: 0},
+            {q: "My sister's son is my ___.", o: ["niece", "nephew"], a: 1},
+            {q: "They love ___ new teacher.", o: ["their", "our"], a: 0},
+            {q: "We are proud of ___ son.", o: ["our", "their"], a: 0},
+            {q: "SMP dalam bahasa Inggris adalah...", o: ["Junior High School", "Kindergarten"], a: 0}
+        ];
+        let t2Idx = 0, t2Score = 0, t2Timer, t2Left = 70;
+        function startTimer2() {
+            document.getElementById("btn-start-t2").style.display = "none";
+            document.getElementById("t2-ui").style.display = "block";
+            loadT2();
+        }
+        function loadT2() {
+            if(t2Idx >= t2Data.length) {
+                document.getElementById("t2-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--accent);">BUS SAMPAI! Skor: ${t2Score} / 15 🚌</div>`;
+                return;
+            }
+            document.getElementById("t2-count").innerText = t2Idx + 1;
+            document.getElementById("t2-score").innerText = t2Score;
+            document.getElementById("t2-q").innerText = t2Data[t2Idx].q;
+            let div = document.getElementById("t2-opts"); div.innerHTML = "";
+            t2Data[t2Idx].o.forEach((opt, oIdx) => {
+                let b = document.createElement("button"); b.className = "t-btn"; b.innerText = opt;
+                b.onclick = () => ansT2(oIdx); div.appendChild(b);
+            });
+            t2Left = 70; document.getElementById("t2-bar").style.width = "100%";
+            clearInterval(t2Timer);
+            t2Timer = setInterval(() => {
+                t2Left--; document.getElementById("t2-bar").style.width = (t2Left/70*100) + "%";
+                document.getElementById("school-bus").style.left = ((70-t2Left)/70*88) + "%";
+                if(t2Left <= 0) { clearInterval(t2Timer); ansT2(-1); }
+            }, 100);
+        }
+        function ansT2(choice) {
+            clearInterval(t2Timer);
+            let btns = document.getElementById("t2-opts").children;
+            for(let b of btns) b.disabled = true;
+            if(choice === t2Data[t2Idx].a) { btns[choice].classList.add("btn-correct"); t2Score++; addScore(1); }
+            else { if(choice !== -1) btns[choice].classList.add("btn-wrong"); btns[t2Data[t2Idx].a].classList.add("btn-correct"); }
+            t2Idx++; setTimeout(loadT2, 1100);
+        }
+
+        // --- PAGE 10: FINAL SCORE ---
+        function calculateFinalScore() {
+            document.getElementById("final-score-display").innerText = `${window.globalScore} / 100`;
+            let msg = "";
+            if(window.globalScore >= 85) msg = "🏆 LUAR BIASA! Lina sudah sangat mahir memakai Possessives & Apostrophe 's! 🏆";
+            else if(window.globalScore >= 70) msg = "🌟 BAGUS SEKALI! Sedikit lagi sempurna, terus latih bedakan his/her dan 's ya! 🌟";
+            else msg = "💪 SEMANGAT LINA! Yuk review lagi halaman Grammar Core biar makin nempel! 💪";
+            document.getElementById("graduation-msg").innerText = msg;
+        }
+    </script>
+</body>
+</html>
