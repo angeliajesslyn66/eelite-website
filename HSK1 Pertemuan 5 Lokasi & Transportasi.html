@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarin HSK 1 - Pertemuan 5: Lokasi & Transportasi</title>
+    <style>
+        :root {
+            --primary: #00897B;
+            --secondary: #FF7043;
+            --accent: #FFD54F;
+            --dark: #263238;
+            --bg: #F4FBF9;
+            --white: #FFFFFF;
+            --danger: #E53935;
+            --success: #43A047;
+            --info: #1E88E5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: var(--primary);
+            padding: 12px 15px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        button.nav-link {
+            background-color: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        button.nav-link:hover, button.nav-link.active {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-1px);
+        }
+
+        /* Konten Laman */
+        .page {
+            display: none;
+            padding: 35px 20px;
+            max-width: 1120px;
+            margin: 0 auto;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.65em;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 4px;
+            margin-top: 0;
+        }
+
+        h3 { color: var(--primary); margin-top: 10px; }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border-left: 8px solid var(--primary);
+        }
+
+        .card.secondary { border-left-color: var(--secondary); }
+        .card.highlight { background-color: #FFFDE7; border-left-color: var(--accent); }
+
+        /* Review Grid */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .review-box {
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 12px;
+            border-top: 6px solid var(--primary);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+
+        .review-box ul { padding-left: 18px; margin: 8px 0 0 0; font-size: 0.93em; }
+        .review-box li { margin-bottom: 8px; }
+        .py-small { color: #546E7A; font-family: monospace; font-size: 0.92em; }
+
+        /* Warmup Randomizer */
+        .warmup-box {
+            background: linear-gradient(135deg, #E0F2F1, #FFF8E1);
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .warmup-question {
+            font-size: 1.45em;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 12px 0;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .warmup-answer {
+            font-size: 1.25em;
+            color: var(--primary);
+            font-weight: bold;
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: none;
+            margin: 10px auto 15px auto;
+            max-width: 680px;
+            border: 2px dashed var(--secondary);
+        }
+
+        .btn-main {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-main:hover { opacity: 0.92; transform: scale(1.03); }
+        .btn-main.teal { background: var(--primary); }
+        .btn-main.danger { background: var(--danger); }
+        .btn-main.outline {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Section Header with Toggle */
+        .section-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* Vocab Grid */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .flashcard {
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+        }
+
+        .hanzi {
+            font-size: 2em;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .pinyin {
+            font-size: 1.15em;
+            color: var(--dark);
+            margin: 4px 0;
+            font-family: monospace;
+        }
+
+        .arti {
+            font-size: 1.05em;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .contoh-kalimat {
+            display: none;
+            font-size: 0.9em;
+            background: var(--bg);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            border-left: 4px solid var(--accent);
+            margin-top: 10px;
+        }
+
+        .show-examples .contoh-kalimat,
+        .flashcard.open .contoh-kalimat {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        /* Bonus Vocab Box */
+        .bonus-box {
+            margin-top: 20px;
+            background: #FFFDE7;
+            border: 2px dashed var(--secondary);
+            border-radius: 12px;
+            padding: 15px 20px;
+        }
+
+        .bonus-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .bonus-chip {
+            background: var(--white);
+            border: 2px solid var(--accent);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+
+        /* Grammar Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: var(--white);
+        }
+
+        th, td {
+            border: 2px solid var(--bg);
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 1.05em;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .formula-box {
+            text-align: center;
+            background: #E0F2F1;
+            color: var(--dark);
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 13px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            margin: 10px 0;
+        }
+
+        /* Interactive City Map */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            background: #CFD8DC;
+            padding: 20px;
+            border-radius: 16px;
+            border: 4px solid var(--dark);
+            margin: 20px 0;
+        }
+
+        .map-node {
+            background: var(--white);
+            border: 3px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .map-node:hover, .map-node.active-loc {
+            background: var(--accent);
+            border-color: var(--secondary);
+            transform: scale(1.04);
+        }
+
+        .map-icon { font-size: 2em; display: block; margin-bottom: 4px; }
+        .map-hanzi { font-size: 1.5em; font-weight: bold; color: var(--dark); display: block; }
+        .map-sub { font-size: 0.9em; color: #546E7A; }
+
+        .map-road {
+            grid-column: 1 / -1;
+            background: #455A64;
+            color: #FFD54F;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        #map-info-panel {
+            background: #E0F2F1;
+            border-left: 6px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        /* Writing Rules & Drawing Board */
+        .writing-rules {
+            column-count: 2;
+            column-gap: 20px;
+            padding-left: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .writing-rules { column-count: 1; }
+            .map-grid { grid-template-columns: 1fr; }
+        }
+
+        .writing-rules li {
+            margin-bottom: 10px;
+            font-size: 1.02em;
+            background: var(--bg);
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            break-inside: avoid;
+        }
+
+        .hanzi-inline { color: var(--primary); font-size: 1.35em; font-weight: bold; }
+
+        #drawingBoardContainer {
+            border: 3px solid var(--dark);
+            border-radius: 12px;
+            background-color: #fff;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #drawingBoard {
+            width: 100%;
+            height: 360px;
+            cursor: crosshair;
+            display: block;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .board-tools {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .color-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid #ccc;
+            cursor: pointer;
+        }
+
+        /* Survival Cloze Game (Laman 8) */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--bg);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            margin-bottom: 18px;
+            font-size: 1.15em;
+            font-weight: bold;
+        }
+
+        .hearts { font-size: 1.4em; letter-spacing: 4px; }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #CFD8DC;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .cloze-sentence {
+            font-size: 1.85em;
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark);
+            background: #FFFDE7;
+            padding: 22px 15px;
+            border-radius: 14px;
+            border: 3px dashed var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .cloze-pinyin {
+            text-align: center;
+            font-family: monospace;
+            color: var(--primary);
+            font-size: 1.15em;
+            margin-bottom: 6px;
+        }
+
+        .cloze-hint {
+            text-align: center;
+            color: #546E7A;
+            font-size: 1.05em;
+            margin-bottom: 18px;
+        }
+
+        .cloze-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .cloze-btn {
+            background: var(--white);
+            border: 3px solid var(--primary);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.25em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cloze-btn:hover:not(:disabled) {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .cloze-btn.correct { background: var(--success); color: white; border-color: #2E7D32; }
+        .cloze-btn.wrong { background: var(--danger); color: white; border-color: #B71C1C; }
+
+        #cloze-feedback {
+            text-align: center;
+            font-size: 1.25em;
+            font-weight: bold;
+            min-height: 34px;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <button class="nav-link active" onclick="openPage(event, 'page1')">1. Review P1–P4</button>
+        <button class="nav-link" onclick="openPage(event, 'page2')">2. Tempat & Arah</button>
+        <button class="nav-link" onclick="openPage(event, 'page3')">3. Transportasi</button>
+        <button class="nav-link" onclick="openPage(event, 'page4')">4. Tata Bahasa</button>
+        <button class="nav-link" onclick="openPage(event, 'page5')">5. Reading & Speaking</button>
+        <button class="nav-link" onclick="openPage(event, 'page6')">6. Aktivitas Peta</button>
+        <button class="nav-link" onclick="openPage(event, 'page7')">7. Menulis & PR</button>
+        <button class="nav-link" onclick="openPage(event, 'page8')">8. Game 3 Nyawa</button>
+    </nav>
+
+    <!-- LAMAN 1: REVIEW P1 - P4 (FULL PINYIN) -->
+    <div id="page1" class="page active">
+        <h1>Pertemuan 5: Lokasi & Transportasi (地点和交通)</h1>
+
+        <div class="card">
+            <h2>Penyegaran Cepat (Review P1 – P4)</h2>
+            <p>Ulasan singkat dilengkapi Pinyin agar semua bisa langsung menyusul dengan nyaman sebelum masuk materi baru:</p>
+
+            <div class="review-grid">
+                <div class="review-box" style="border-top-color: #E91E63;">
+                    <h3 style="margin-top:0; color:#E91E63;">P1: Saya & Keluarga</h3>
+                    <ul>
+                        <li><strong>Subjek:</strong> 我 <span class="py-small">(wǒ)</span>, 你 <span class="py-small">(nǐ)</span>, 他/她 <span class="py-small">(tā)</span>, 我们 <span class="py-small">(wǒmen)</span></li>
+                        <li><strong>Keluarga & Kerja:</strong> 爸爸 <span class="py-small">(bàba)</span>, 妈妈 <span class="py-small">(māma)</span>, 老师 <span class="py-small">(lǎoshī)</span>, 公司 <span class="py-small">(gōngsī)</span>, 工作 <span class="py-small">(gōngzuò)</span></li>
+                        <li><strong>Kepemilikan 的 (de) & 是 (shì):</strong><br>
+                        我的电脑 <span class="py-small">(wǒ de diànnǎo)</span> = Komputer saya</li>
+                    </ul>
+                </div>
+
+                <div class="review-box" style="border-top-color: #1E88E5;">
+                    <h3 style="margin-top:0; color:#1E88E5;">P2: Angka, Hari & Jam</h3>
+                    <ul>
+                        <li><strong>Angka:</strong> 零 <span class="py-small">(líng)</span> – 十 <span class="py-small">(shí)</span>, 百 <span class="py-small">(bǎi)</span>, 两 <span class="py-small">(liǎng - utk jam/jumlah)</span></li>
+                        <li><strong>Waktu:</strong> 星期一 <span class="py-small">(xīngqīyī)</span>, 点 <span class="py-small">(diǎn - jam)</span>, 半 <span class="py-small">(bàn - 30 mnt)</span></li>
+                        <li><strong>Posisi Waktu (Sebelum Kata Kerja):</strong><br>
+                        我明天上班 <span class="py-small">(wǒ míngtiān shàngbān)</span> = Saya besok masuk kerja</li>
+                    </ul>
+                </div>
+
+                <div class="review-box" style="border-top-color: #8E44AD;">
+                    <h3 style="margin-top:0; color:#8E44AD;">P3: Belanja & Uang</h3>
+                    <ul>
+                        <li><strong>Transaksi:</strong> 钱 <span class="py-small">(qián)</span>, 块 <span class="py-small">(kuài)</span>, 买 <span class="py-small">(mǎi - beli)</span>, 卖 <span class="py-small">(mài - jual)</span>, 贵 <span class="py-small">(guì)</span>, 便宜 <span class="py-small">(piányi)</span></li>
+                        <li><strong>Angka Besar:</strong> 千 <span class="py-small">(qiān - 3 nol)</span> vs <strong>万 <span class="py-small">(wàn - 4 nol / 10 rb)</span></strong></li>
+                        <li><strong>Tanya Harga:</strong> 这个多少钱？<span class="py-small">(zhège duōshao qián?)</span></li>
+                    </ul>
+                </div>
+
+                <div class="review-box" style="border-top-color: #FF7043;">
+                    <h3 style="margin-top:0; color:#FF7043;">P4: Makanan & Ajakan</h3>
+                    <ul>
+                        <li><strong>Menu:</strong> 吃 <span class="py-small">(chī)</span>, 喝 <span class="py-small">(hē)</span>, 水 <span class="py-small">(shuǐ)</span>, 茶 <span class="py-small">(chá)</span>, 米饭 <span class="py-small">(mǐfàn)</span>, 面条儿 <span class="py-small">(miàntiáor)</span>, 包子 <span class="py-small">(bāozi)</span>, 饺子 <span class="py-small">(jiǎozi)</span></li>
+                        <li><strong>Keinginan 想 (xiǎng):</strong> 我想喝茶 <span class="py-small">(wǒ xiǎng hē chá)</span></li>
+                        <li><strong>Ajakan 吧 (ba):</strong> 我们吃饭吧！<span class="py-small">(wǒmen chī fàn ba!)</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warmup-box">
+                <h2 style="margin-bottom: 4px;">Pemanasan 5 Menit: Kartu Tantangan Acak</h2>
+                <p style="margin-top: 0;">Tekan tombol di bawah untuk mengacak 4–5 soal kilat bersama-sama!</p>
+                <div class="warmup-question" id="warmup-q">Klik "Acak Pertanyaan" untuk mulai!</div>
+                <div class="warmup-answer" id="warmup-a"></div>
+                <div>
+                    <button class="btn-main teal" onclick="nextWarmup()">Acak Pertanyaan 🎲</button>
+                    <button class="btn-main" onclick="toggleWarmupAnswer()">Lihat Jawaban 👀</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card highlight">
+            <h2>🎯 Target 90 Menit Hari Ini</h2>
+            <ul>
+                <li>Hafal <strong>16 kartu inti</strong> seputar lokasi dan transportasi (dikelompokkan berpasangan agar cepat ingat).</li>
+                <li>Bisa membuat kalimat keberadaan (<strong>在 zài</strong>) dan naik kendaraan (<strong>坐 zuò ... 去 qù</strong>).</li>
+                <li>Mampu membaca peta sederhana dan memberi arahan ke tempat tujuan.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- LAMAN 2: KOSAKATA TEMPAT & ARAH (RINGKAS 8 KARTU) -->
+    <div id="page2" class="page">
+        <h1>Kosakata 1: Tempat & Arah (地点与方位)</h1>
+
+        <div class="card">
+            <div class="section-bar">
+                <h2 style="margin-bottom: 0;">8 Kartu Inti (Fokus Kelas)</h2>
+                <button class="btn-main outline" onclick="toggleAllExamples('grid-p2', this)">Tampilkan Semua Contoh</button>
+            </div>
+            <p style="margin-top: 0; color: #546E7A;"><em>Tips di kelas: Klik salah satu kartu jika ingin membuka contoh kalimatnya, atau gunakan tombol di kanan atas untuk review di rumah.</em></p>
+
+            <div class="vocab-grid" id="grid-p2">
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">学校</p><p class="pinyin">xuéxiào</p><p class="arti">Sekolah</p>
+                    <div class="contoh-kalimat">孩子在学校。(Háizi zài xuéxiào.) — Anak di sekolah.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">医院</p><p class="pinyin">yīyuàn</p><p class="arti">Rumah Sakit</p>
+                    <div class="contoh-kalimat">同事去医院。(Tóngshì qù yīyuàn.) — Rekan kerja ke RS.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">商店 / 超市</p><p class="pinyin">shāngdiàn / chāoshì</p><p class="arti">Toko / Supermarket</p>
+                    <div class="contoh-kalimat">下班去超市买水果。(Xiàbān qù chāoshì mǎi shuǐguǒ.) — Pulang kerja ke supermarket beli buah.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">饭店</p><p class="pinyin">fàndiàn</p><p class="arti">Restoran / Hotel</p>
+                    <div class="contoh-kalimat">客户住在这个饭店。(Kèhù zhù zài zhège fàndiàn.) — Klien menginap di hotel ini.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">家</p><p class="pinyin">jiā</p><p class="arti">Rumah / Keluarga</p>
+                    <div class="contoh-kalimat">我今天在家工作。(Wǒ jīntiān zài jiā gōngzuò.) — Hari ini saya WFH.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">哪儿 (哪里)</p><p class="pinyin">nǎr (nǎlǐ)</p><p class="arti">Di mana / Mana</p>
+                    <div class="contoh-kalimat">请问，饭店在哪儿？(Qǐngwèn, fàndiàn zài nǎr?) — Permisi, hotelnya di mana?</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">这儿 / 那儿</p><p class="pinyin">zhèr / nàr</p><p class="arti">Di sini / Di sana</p>
+                    <div class="contoh-kalimat">我在这儿上班。(Wǒ zài zhèr shàngbān.) — Saya bekerja di sini.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">前 / 后 / 里</p><p class="pinyin">qián / hòu / lǐ</p><p class="arti">Depan / Belakang / Dalam</p>
+                    <div class="contoh-kalimat">医院在公司后边。(Yīyuàn zài gōngsī hòubian.) — RS di belakang kantor.</div>
+                </div>
+            </div>
+
+            <div class="bonus-box">
+                <strong>📌 Bonus Kosakata HSK 1 (Dibaca Sekilas & Review di Rumah):</strong>
+                <div class="bonus-chips">
+                    <span class="bonus-chip"><strong>书店</strong> (shūdiàn) = Toko buku</span>
+                    <span class="bonus-chip"><strong>电影院</strong> (diànyǐngyuàn) = Bioskop</span>
+                    <span class="bonus-chip"><strong>房间</strong> (fángjiān) = Ruangan</span>
+                    <span class="bonus-chip"><strong>外边</strong> (wàibian) = Luar</span>
+                    <span class="bonus-chip"><strong>中国</strong> (Zhōngguó) = Tiongkok</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAMAN 3: KOSAKATA TRANSPORTASI & GERAK (RINGKAS 8 KARTU) -->
+    <div id="page3" class="page">
+        <h1>Kosakata 2: Transportasi & Gerak (交通与动作)</h1>
+
+        <div class="card secondary">
+            <div class="section-bar">
+                <h2 style="margin-bottom: 0;">8 Kartu Inti (Fokus Kelas)</h2>
+                <button class="btn-main outline" onclick="toggleAllExamples('grid-p3', this)">Tampilkan Semua Contoh</button>
+            </div>
+            <p style="margin-top: 0; color: #546E7A;"><em>Klik kartu untuk melihat contoh kalimat konteks kerja.</em></p>
+
+            <div class="vocab-grid" id="grid-p3">
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">在</p><p class="pinyin">zài</p><p class="arti">Berada di / Di</p>
+                    <div class="contoh-kalimat">老板在公司。(Lǎobǎn zài gōngsī.) — Bos ada di kantor.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">去 / 来</p><p class="pinyin">qù / lái</p><p class="arti">Pergi / Datang</p>
+                    <div class="contoh-kalimat">明天他来我们公司。(Míngtiān tā lái wǒmen gōngsī.) — Besok dia datang ke kantor kami.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">回 / 到</p><p class="pinyin">huí / dào</p><p class="arti">Pulang (Kembali) / Tiba</p>
+                    <div class="contoh-kalimat">我六点回家。(Wǒ liù diǎn huí jiā.) — Saya jam 6 pulang ke rumah.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">坐</p><p class="pinyin">zuò</p><p class="arti">Duduk / Naik Kendaraan</p>
+                    <div class="contoh-kalimat">请坐！(Qǐng zuò!) — Silakan duduk! / 坐车 (Naik kendaraan).</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">出租车</p><p class="pinyin">chūzūchē</p><p class="arti">Taksi</p>
+                    <div class="contoh-kalimat">我坐出租车去公司。(Wǒ zuò chūzūchē qù gōngsī.) — Saya naik taksi ke kantor.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">飞机 / 火车</p><p class="pinyin">fēijī / huǒchē</p><p class="arti">Pesawat / Kereta Api</p>
+                    <div class="contoh-kalimat">我们坐飞机去中国。(Wǒmen zuò fēijī qù Zhōngguó.) — Kami naik pesawat ke Tiongkok.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">车 / 开车</p><p class="pinyin">chē / kāichē</p><p class="arti">Mobil / Menyetir Mobil</p>
+                    <div class="contoh-kalimat">爸爸开车上班。(Bàba kāichē shàngbān.) — Ayah menyetir ke kantor.</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('open')">
+                    <p class="hanzi">怎么</p><p class="pinyin">zěnme</p><p class="arti">Bagaimana (Cara)</p>
+                    <div class="contoh-kalimat">你怎么去医院？(Nǐ zěnme qù yīyuàn?) — Kamu ke RS naik apa?</div>
+                </div>
+            </div>
+
+            <div class="bonus-box">
+                <strong>📌 Bonus Kosakata HSK 1 (Dibaca Sekilas & Review di Rumah):</strong>
+                <div class="bonus-chips">
+                    <span class="bonus-chip"><strong>住</strong> (zhù) = Tinggal / Menginap</span>
+                    <span class="bonus-chip"><strong>请问</strong> (qǐngwèn) = Permisi, mau tanya...</span>
+                    <span class="bonus-chip"><strong>看病</strong> (kànbìng) = Berobat ke dokter</span>
+                    <span class="bonus-chip"><strong>见</strong> (jiàn) = Bertemu</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAMAN 4: TATA BAHASA -->
+    <div id="page4" class="page">
+        <h1>Tata Bahasa: Lokasi & Transportasi</h1>
+
+        <div class="card">
+            <h2>1. Menyatakan Keberadaan: 在 (zài)</h2>
+            <p>Lokasi tempat aktivitas berlangsung <strong>selalu diletakkan sebelum kata kerja</strong>.</p>
+            <div class="formula-box">Subjek + 在 (zài) + Tempat + [Kata Kerja]</div>
+            <table>
+                <tr>
+                    <th>Hanzi</th>
+                    <th>Pinyin</th>
+                    <th>Arti</th>
+                </tr>
+                <tr>
+                    <td>老板在公司。</td>
+                    <td>Lǎobǎn zài gōngsī.</td>
+                    <td>Bos ada di kantor.</td>
+                </tr>
+                <tr>
+                    <td>我们在饭店吃饭。</td>
+                    <td>Wǒmen zài fàndiàn chī fàn.</td>
+                    <td>Kami makan di restoran.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card secondary">
+            <h2>2. Arah Gerak: 去 (qù - Pergi) vs 来 (lái - Datang)</h2>
+            <ul>
+                <li><strong>去 (qù):</strong> Menjauh dari posisi pembicara. <em>Cth: 我明天去中国 (Wǒ míngtiān qù Zhōngguó) — Besok saya pergi ke Tiongkok.</em></li>
+                <li><strong>来 (lái):</strong> Mendekat ke posisi pembicara. <em>Cth: 请来我们公司 (Qǐng lái wǒmen gōngsī) — Silakan datang ke kantor kami.</em></li>
+            </ul>
+        </div>
+
+        <div class="card highlight">
+            <h2>3. Transportasi: 怎么去 & 坐 + Kendaraan</h2>
+            <div class="formula-box">Tanya: Subjek + 怎么去 (zěnme qù) + Tempat ?</div>
+            <div class="formula-box">Jawab: Subjek + 坐 (zuò) + Kendaraan + 去 + Tempat</div>
+            <table>
+                <tr>
+                    <th>Tanya / Jawab</th>
+                    <th>Hanzi & Pinyin</th>
+                    <th>Arti</th>
+                </tr>
+                <tr>
+                    <td>Bertanya</td>
+                    <td>你怎么去公司？(Nǐ zěnme qù gōngsī?)</td>
+                    <td>Kamu pergi ke kantor naik apa?</td>
+                </tr>
+                <tr>
+                    <td>Naik Kendaraan</td>
+                    <td>我坐出租车去公司。(Wǒ zuò chūzūchē qù gōngsī.)</td>
+                    <td>Saya naik taksi ke kantor.</td>
+                </tr>
+                <tr>
+                    <td>Menyetir Sendiri</td>
+                    <td>我开车去公司。(Wǒ kāichē qù gōngsī.)</td>
+                    <td>Saya menyetir mobil ke kantor.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- LAMAN 5: READING & SPEAKING (TANPA LISTENING) -->
+    <div id="page5" class="page">
+        <h1>Reading & Speaking (阅读与口语)</h1>
+
+        <div class="card">
+            <div class="section-bar">
+                <h2 style="margin-bottom: 0;">📖 Reading (Perjalanan Dinas)</h2>
+                <button class="btn-main outline" onclick="toggleReadingHelper(this)">Sembunyikan Pinyin</button>
+            </div>
+            <p style="font-size: 1.5em; line-height: 2; background: var(--bg); padding: 16px; border-radius: 10px; margin-top: 10px;">
+                明天星期三，我去中国工作。早上七点，我坐出租车去机场。九点，我坐飞机去中国。下午三点我到饭店。饭店在超市后边。晚上我想在饭店吃面条儿。
+            </p>
+            <div id="reading-helper">
+                <p style="color: #546E7A; font-family: monospace; margin-bottom: 8px;">
+                    (Míngtiān xīngqīsān, wǒ qù Zhōngguó gōngzuò. Zǎoshang qī diǎn, wǒ zuò chūzūchē qù jīchǎng. Jiǔ diǎn, wǒ zuò fēijī qù Zhōngguó. Xiàwǔ sān diǎn wǒ dào fàndiàn. Fàndiàn zài chāoshì hòubian. Wǎnshang wǒ xiǎng zài fàndiàn chī miàntiáor.)
+                </p>
+                <p style="margin-top: 0;"><strong>Terjemahan:</strong> Besok hari Rabu, saya pergi ke Tiongkok bekerja. Jam 7 pagi, saya naik taksi ke bandara. Jam 9, saya naik pesawat ke Tiongkok. Jam 3 sore saya tiba di hotel. Hotelnya di belakang supermarket. Malamnya saya ingin makan mi di hotel.</p>
+            </div>
+        </div>
+
+        <div class="card secondary">
+            <h2>🗣️ Speaking & Conversation (Berpasangan)</h2>
+            <p>Latih dialog berikut secara berpasangan (porsi A dan B seimbang), lalu tukar peran:</p>
+            <ul style="list-style-type: none; padding-left: 0; font-size: 1.15em; line-height: 2;">
+                <li><strong>A:</strong> 你好！请问，你在哪儿？<br>
+                    <span class="py-small">(Nǐ hǎo! Qǐngwèn, nǐ zài nǎr? — Halo! Permisi, kamu ada di mana?)</span></li>
+                <li><strong>B:</strong> 你好！我在公司。你呢？<br>
+                    <span class="py-small">(Nǐ hǎo! Wǒ zài gōngsī. Nǐ ne? — Halo! Saya di kantor. Kalau kamu?)</span></li>
+                <li><strong>A:</strong> 我在饭店。中午你来这儿吃饭吗？<br>
+                    <span class="py-small">(Wǒ zài fàndiàn. Zhōngwǔ nǐ lái zhèr chī fàn ma? — Saya di restoran. Siang kamu datang ke sini makan?)</span></li>
+                <li><strong>B:</strong> 好啊！请问，饭店在哪儿？我怎么去？<br>
+                    <span class="py-small">(Hǎo a! Qǐngwèn, fàndiàn zài nǎr? Wǒ zěnme qù? — Boleh! Restorannya di mana? Saya ke sana naik apa?)</span></li>
+                <li><strong>A:</strong> 饭店在医院前边。你坐出租车来吧。<br>
+                    <span class="py-small">(Fàndiàn zài yīyuàn qiánbian. Nǐ zuò chūzūchē lái ba. — Restorannya di depan RS. Kamu naik taksi ke sini ya.)</span></li>
+                <li><strong>B:</strong> 好的，我十二点到。再见！<br>
+                    <span class="py-small">(Hǎo de, wǒ shí'èr diǎn dào. Zàijiàn! — Baik, saya tiba jam 12. Sampai jumpa!)</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- LAMAN 6: AKTIVITAS PETA -->
+    <div id="page6" class="page">
+        <h1>Aktivitas: Peta Kota & Rute (看地图)</h1>
+
+        <div class="card">
+            <h2>Peta Interaktif Pusat Kota</h2>
+            <p>Klik salah satu bangunan di peta untuk melihat nama Mandarin dan posisinya.</p>
+
+            <div class="map-grid">
+                <div class="map-node" onclick="selectLoc(this, '学校 (xuéxiào)', 'Sekolah — Di depan Perusahaan (公司在学校后边).')">
+                    <span class="map-icon">🏫</span>
+                    <span class="map-hanzi">学校</span>
+                    <span class="map-sub">xuéxiào</span>
+                </div>
+                <div class="map-node" onclick="selectLoc(this, '医院 (yīyuàn)', 'Rumah Sakit — Di depan Restoran/Hotel (饭店).')">
+                    <span class="map-icon">🏥</span>
+                    <span class="map-hanzi">医院</span>
+                    <span class="map-sub">yīyuàn</span>
+                </div>
+                <div class="map-node" onclick="selectLoc(this, '超市 (chāoshì)', 'Supermarket — Di depan Toko Buku (书店).')">
+                    <span class="map-icon">🛒</span>
+                    <span class="map-hanzi">超市</span>
+                    <span class="map-sub">chāoshì</span>
+                </div>
+
+                <div class="map-road">🛣️ ——— JALAN UTAMA (出租车 / 车 / 火车) ——— 🚕</div>
+
+                <div class="map-node" onclick="selectLoc(this, '公司 (gōngsī)', 'Perusahaan/Kantor — Di belakang Sekolah (学校).')">
+                    <span class="map-icon">🏢</span>
+                    <span class="map-hanzi">公司</span>
+                    <span class="map-sub">gōngsī</span>
+                </div>
+                <div class="map-node" onclick="selectLoc(this, '饭店 (fàndiàn)', 'Restoran/Hotel — Di belakang Rumah Sakit (医院).')">
+                    <span class="map-icon">🍽️</span>
+                    <span class="map-hanzi">饭店</span>
+                    <span class="map-sub">fàndiàn</span>
+                </div>
+                <div class="map-node" onclick="selectLoc(this, '书店 (shūdiàn)', 'Toko Buku — Di belakang Supermarket (超市).')">
+                    <span class="map-icon">📚</span>
+                    <span class="map-hanzi">书店</span>
+                    <span class="map-sub">shūdiàn</span>
+                </div>
+            </div>
+
+            <div id="map-info-panel">
+                📍 <strong>Info Lokasi:</strong> Klik salah satu kotak bangunan di peta di atas.
+            </div>
+        </div>
+
+        <div class="card highlight">
+            <h2>Instruksi Roleplay Peta (15 Menit)</h2>
+            <ol>
+                <li>Berpasangan dengan teman sebelah. Pilih posisi awal (misal: <strong>A</strong> di <strong>公司</strong>, <strong>B</strong> mau ke <strong>医院</strong> atau <strong>超市</strong>).</li>
+                <li><strong>B bertanya:</strong> "请问，[Tempat] 在哪儿？我怎么去？" <span class="py-small">(Qǐngwèn, [Tempat] zài nǎr? Wǒ zěnme qù?)</span></li>
+                <li><strong>A menjawab</strong> sesuai peta (gunakan patokan <strong>前边 / 后边</strong> dan sarankan kendaraan <strong>坐出租车 / 开车</strong>).</li>
+                <li>Tukar peran dan pilih 2 lokasi berbeda.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- LAMAN 7: MENULIS & PR -->
+    <div id="page7" class="page">
+        <h1>Menulis Hanzi & Latihan di Rumah</h1>
+
+        <div class="card">
+            <h2>📝 8 Aturan Emas Menulis Hanzi</h2>
+            <ul class="writing-rules">
+                <li><strong>Dari atas ke bawah</strong> (Contoh: <span class="hanzi-inline">三</span> / sān - tiga).</li>
+                <li><strong>Dari kiri ke kanan</strong> (Contoh: <span class="hanzi-inline">他</span> / tā - dia).</li>
+                <li><strong>Garis horizontal dulu, baru garis vertikal</strong> (Contoh: <span class="hanzi-inline">十</span> / shí - sepuluh).</li>
+                <li><strong>Garis miring ke kiri (piě) dulu, baru garis miring ke kanan (nà)</strong> (Contoh: <span class="hanzi-inline">人</span> / rén - orang).</li>
+                <li><strong>Bagian luar dulu, lalu bagian dalam</strong> (Contoh: <span class="hanzi-inline">月</span> / yuè - bulan).</li>
+                <li><strong>Bagian luar dan dalam ditulis dulu, baru ditutup di bagian akhir</strong> (Contoh: <span class="hanzi-inline">国</span> / guó - negara).</li>
+                <li><strong>Bagian tengah ditulis terlebih dahulu, kemudian sisi kiri dan kanan</strong> (Contoh: <span class="hanzi-inline">小</span> / xiǎo - kecil).</li>
+                <li><strong>Titik di bagian atas atau kiri atas ditulis lebih dulu, sedangkan titik di bagian kanan atas atau dalam ditulis paling terakhir.</strong></li>
+            </ul>
+        </div>
+
+        <div class="card secondary">
+            <h2>🖍️ Papan Tulis Digital (Target Kelas: 在, 去, 来, 坐)</h2>
+            <p>Perhatikan trik hafal karakter <strong>坐 (zuò)</strong>: dua orang (<strong>人 + 人</strong>) duduk di atas tanah (<strong>土</strong>)!</p>
+            <div class="board-tools">
+                <button class="color-dot" style="background:#263238;" onclick="setPenColor('#263238')" title="Hitam"></button>
+                <button class="color-dot" style="background:#E53935;" onclick="setPenColor('#E53935')" title="Merah"></button>
+                <button class="color-dot" style="background:#00897B;" onclick="setPenColor('#00897B')" title="Hijau Toska"></button>
+                <button class="color-dot" style="background:#1E88E5;" onclick="setPenColor('#1E88E5')" title="Biru"></button>
+                <button class="btn-main danger" style="padding: 6px 16px;" onclick="clearCanvas()">Hapus Papan</button>
+            </div>
+            <div id="drawingBoardContainer">
+                <canvas id="drawingBoard" width="800" height="360"></canvas>
+            </div>
+        </div>
+
+        <div class="card highlight">
+            <h2>🏡 Latihan di Rumah (PR Pertemuan 5)</h2>
+            <ol style="font-size: 1.05em; line-height: 1.9;">
+                <li><strong>Latihan Menulis:</strong> Salin karakter <strong>在 (zài), 去 (qù), 来 (lái), 坐 (zuò), 车 (chē)</strong> masing-masing 1 baris penuh di buku kotak-kotak Mandarin.</li>
+                <li><strong>Rute Kerja Pribadi:</strong> Tulis 3 kalimat pendek (Hanzi + Pinyin) tentang perjalanan Anda ke kantor/kampus (jam berangkat, kendaraan yang dipakai, dan jam pulang).</li>
+                <li><strong>Review Mandiri:</strong> Buka kembali tombol <em>"Tampilkan Semua Contoh"</em> di Laman 2 & 3, baca kotak <em>Bonus Kosakata</em>, lalu taklukkan Game 3 Nyawa di Laman 8!</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- LAMAN 8: GAME 3 NYAWA (SURVIVAL CLOZE) -->
+    <div id="page8" class="page">
+        <h1>Game Evaluasi: Tantangan 3 Nyawa ❤️❤️❤️</h1>
+
+        <div class="card">
+            <p>Lengkapi bagian kosong ( <strong>____</strong> ) pada 10 kalimat berikut bersama-sama! Salah 3 kali berarti Game Over dan harus diulang dari awal.</p>
+
+            <div class="game-header">
+                <span id="cloze-progress-text">Soal: 1 / 10</span>
+                <span class="hearts" id="hearts-display">❤️❤️❤️</span>
+                <span id="cloze-score">Skor: 0</span>
+            </div>
+
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="cloze-area">
+                <div class="cloze-sentence" id="cloze-sentence"></div>
+                <div class="cloze-pinyin" id="cloze-pinyin"></div>
+                <div class="cloze-hint" id="cloze-hint"></div>
+                <div class="cloze-options" id="cloze-options"></div>
+                <div id="cloze-feedback"></div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn-main teal" id="cloze-next-btn" style="display:none;" onclick="nextCloze()">Soal Berikutnya ➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- NAVIGASI SPA ---
+        function openPage(evt, pageId) {
+            var pages = document.getElementsByClassName("page");
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+                pages[i].classList.remove("active");
+            }
+            var navLinks = document.getElementsByClassName("nav-link");
+            for (var i = 0; i < navLinks.length; i++) {
+                navLinks[i].classList.remove("active");
+            }
+            var target = document.getElementById(pageId);
+            target.style.display = "block";
+            target.classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            if (pageId === 'page7') {
+                setTimeout(resizeCanvas, 50);
+            }
+        }
+
+        // --- TOGGLE CONTOH KALIMAT DI LAMAN 2 & 3 ---
+        function toggleAllExamples(gridId, btn) {
+            const grid = document.getElementById(gridId);
+            const isShown = grid.classList.toggle("show-examples");
+            if (!isShown) {
+                grid.querySelectorAll(".flashcard").forEach(c => c.classList.remove("open"));
+            }
+            btn.innerText = isShown ? "Sembunyikan Semua Contoh" : "Tampilkan Semua Contoh";
+        }
+
+        // --- TOGGLE PINYIN READING (LAMAN 5) ---
+        function toggleReadingHelper(btn) {
+            const helper = document.getElementById("reading-helper");
+            if (helper.style.display === "none") {
+                helper.style.display = "block";
+                btn.innerText = "Sembunyikan Pinyin";
+            } else {
+                helper.style.display = "none";
+                btn.innerText = "Tampilkan Pinyin";
+            }
+        }
+
+        // --- LAMAN 1: WARMUP RANDOMIZER (P1 - P4, FULL PINYIN) ---
+        const warmupDeck = [
+            { q: "[P1] Bagaimana mengatakan 'Komputer saya' dalam Mandarin?", a: "我的电脑 (Wǒ de diànnǎo)" },
+            { q: "[P1] Apa arti dari '他们是我的学生 (Tāmen shì wǒ de xuéshēng)'?", a: "Mereka adalah murid-murid saya." },
+            { q: "[P2] Sebutkan 'Hari Rabu, jam 8.30 pagi' dalam Mandarin!", a: "星期三，早上八点半 (Xīngqīsān, zǎoshang bā diǎn bàn)" },
+            { q: "[P2] Mana yang benar: '我上班九点' atau '我九点上班 (Wǒ jiǔ diǎn shàngbān)'?", a: "我九点上班 — Keterangan waktu selalu SEBELUM kata kerja!" },
+            { q: "[P3] Bagaimana cara membaca Rp 50.000 dalam Mandarin?", a: "五万印尼盾 (Wǔ wàn Yìnnídùn) — ingat aturan 4 nol (万)!" },
+            { q: "[P3] Bagaimana cara menawar: 'Terlalu mahal, bisa lebih murah sedikit?'", a: "太贵了，能便宜一点吗？(Tài guì le, néng piányi yìdiǎn ma?)" },
+            { q: "[P4] Terjemahkan: 'Bos ingin minum teh.'", a: "老板想喝茶 (Lǎobǎn xiǎng hē chá)" },
+            { q: "[P4] Bagaimana mengajak teman: 'Ayo kita makan mi!'", a: "我们吃面条儿吧！(Wǒmen chī miàntiáor ba!)" },
+            { q: "[P2] Hari Minggu dalam Mandarin disebut apa?", a: "星期天 (Xīngqītiān) atau 星期日 (Xīngqīrì) — bukan 星期七!" },
+            { q: "[P3] Apa perbedaan '买 (mǎi)' dan '卖 (mài)'?", a: "买 (mǎi - Nada 3) = Beli | 卖 (mài - Nada 4) = Jual" }
+        ];
+        let lastWarmupIdx = -1;
+
+        function nextWarmup() {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * warmupDeck.length);
+            } while (idx === lastWarmupIdx);
+            lastWarmupIdx = idx;
+            document.getElementById("warmup-q").innerText = warmupDeck[idx].q;
+            const ansBox = document.getElementById("warmup-a");
+            ansBox.innerText = warmupDeck[idx].a;
+            ansBox.style.display = "none";
+        }
+
+        function toggleWarmupAnswer() {
+            const ansBox = document.getElementById("warmup-a");
+            if (ansBox.innerText === "") return;
+            ansBox.style.display = ansBox.style.display === "block" ? "none" : "block";
+        }
+
+        // --- LAMAN 6: INTERACTIVE MAP ---
+        function selectLoc(el, title, desc) {
+            document.querySelectorAll(".map-node").forEach(n => n.classList.remove("active-loc"));
+            el.classList.add("active-loc");
+            document.getElementById("map-info-panel").innerHTML =
+                `📍 <strong>${title}:</strong> ${desc}`;
+        }
+
+        // --- LAMAN 7: DRAWING BOARD ---
+        const canvas = document.getElementById("drawingBoard");
+        const ctx = canvas.getContext("2d");
+        let painting = false;
+        let penColor = "#263238";
+
+        function setPenColor(color) { penColor = color; }
+
+        function resizeCanvas() {
+            if (canvas.parentElement && canvas.parentElement.clientWidth > 0) {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = 360;
+            }
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            painting = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            drawMove(e);
+        }
+
+        function endDraw() {
+            painting = false;
+            ctx.beginPath();
+        }
+
+        function drawMove(e) {
+            if (!painting) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineWidth = 6;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = penColor;
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        canvas.addEventListener("mousedown", startDraw);
+        canvas.addEventListener("mouseup", endDraw);
+        canvas.addEventListener("mousemove", drawMove);
+        canvas.addEventListener("mouseout", endDraw);
+        canvas.addEventListener("touchstart", startDraw, { passive: false });
+        canvas.addEventListener("touchend", endDraw);
+        canvas.addEventListener("touchmove", drawMove, { passive: false });
+
+        function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+        // --- LAMAN 8: SURVIVAL CLOZE GAME (3 NYAWA, 10 SOAL PADAT) ---
+        const clozeQuestions = [
+            {
+                sentence: "老板明天坐 ____ 去中国。",
+                pinyin: "Lǎobǎn míngtiān zuò ____ qù Zhōngguó.",
+                hint: "Arti: Bos besok naik pesawat ke Tiongkok.",
+                options: ["飞机 (fēijī)", "医院 (yīyuàn)", "商店 (shāngdiàn)", "饭店 (fàndiàn)"],
+                answer: 0
+            },
+            {
+                sentence: "请问，医院 ____ 哪儿？",
+                pinyin: "Qǐngwèn, yīyuàn ____ nǎr?",
+                hint: "Arti: Permisi, rumah sakit ada di mana?",
+                options: ["去 (qù)", "坐 (zuò)", "在 (zài)", "吃 (chī)"],
+                answer: 2
+            },
+            {
+                sentence: "我早上八点 ____ 出租车去公司。",
+                pinyin: "Wǒ zǎoshang bā diǎn ____ chūzūchē qù gōngsī.",
+                hint: "Arti: Saya jam 8 pagi naik taksi ke kantor.",
+                options: ["喝 (hē)", "坐 (zuò)", "回 (huí)", "买 (mǎi)"],
+                answer: 1
+            },
+            {
+                sentence: "请问，去超市 ____ 去？",
+                pinyin: "Qǐngwèn, qù chāoshì ____ qù?",
+                hint: "Arti: Permisi, pergi ke supermarket bagaimana caranya?",
+                options: ["多少 (duōshao)", "什么 (shénme)", "怎么 (zěnme)", "那儿 (nàr)"],
+                answer: 2
+            },
+            {
+                sentence: "爸爸每天 ____ 上班。",
+                pinyin: "Bàba měitiān ____ shàngbān.",
+                hint: "Arti: Ayah setiap hari menyetir mobil masuk kerja.",
+                options: ["开车 (kāichē)", "火车 (huǒchē)", "学校 (xuéxiào)", "医院 (yīyuàn)"],
+                answer: 0
+            },
+            {
+                sentence: "下午六点我下班，七点 ____ 家。",
+                pinyin: "Xiàwǔ liù diǎn wǒ xiàbān, qī diǎn ____ jiā.",
+                hint: "Arti: Jam 6 sore saya pulang kerja, jam 7 kembali ke rumah.",
+                options: ["回 (huí)", "坐 (zuò)", "喝 (hē)", "前 (qián)"],
+                answer: 0
+            },
+            {
+                sentence: "明天请你 ____ 我们公司。",
+                pinyin: "Míngtiān qǐng nǐ ____ wǒmen gōngsī.",
+                hint: "Arti: Besok silakan kamu datang ke kantor kami (mendekat).",
+                options: ["去 (qù)", "来 (lái)", "在 (zài)", "里 (lǐ)"],
+                answer: 1
+            },
+            {
+                sentence: "医院在公司 ____ 。",
+                pinyin: "Yīyuàn zài gōngsī ____ .",
+                hint: "Arti: Rumah sakit ada di belakang kantor.",
+                options: ["后边 (hòubian)", "坐 (zuò)", "车 (chē)", "到 (dào)"],
+                answer: 0
+            },
+            {
+                sentence: "坐 ____ 去很便宜。",
+                pinyin: "Zuò ____ qù hěn piányi.",
+                hint: "Arti: Naik kereta api ke sana sangat murah.",
+                options: ["饭店 (fàndiàn)", "火车 (huǒchē)", "学校 (xuéxiào)", "超市 (chāoshì)"],
+                answer: 1
+            },
+            {
+                sentence: "我下午三点 ____ 饭店。",
+                pinyin: "Wǒ xiàwǔ sān diǎn ____ fàndiàn.",
+                hint: "Arti: Saya jam 3 sore tiba di hotel.",
+                options: ["到 (dào)", "这儿 (zhèr)", "贵 (guì)", "茶 (chá)"],
+                answer: 0
+            }
+        ];
+
+        let clozeIdx = 0;
+        let clozeLives = 3;
+        let clozeScore = 0;
+        let clozeLocked = false;
+
+        function renderCloze() {
+            const q = clozeQuestions[clozeIdx];
+            clozeLocked = false;
+
+            document.getElementById("cloze-progress-text").innerText = `Soal: ${clozeIdx + 1} / ${clozeQuestions.length}`;
+            document.getElementById("cloze-score").innerText = `Skor: ${clozeScore}`;
+            document.getElementById("hearts-display").innerText = "❤️".repeat(clozeLives) + "🖤".repeat(3 - clozeLives);
+            document.getElementById("progress-fill").style.width = `${(clozeIdx / clozeQuestions.length) * 100}%`;
+
+            document.getElementById("cloze-sentence").innerText = q.sentence;
+            document.getElementById("cloze-pinyin").innerText = q.pinyin;
+            document.getElementById("cloze-hint").innerText = q.hint;
+            document.getElementById("cloze-feedback").innerText = "";
+            document.getElementById("cloze-next-btn").style.display = "none";
+
+            const optsDiv = document.getElementById("cloze-options");
+            optsDiv.innerHTML = "";
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.className = "cloze-btn";
+                btn.innerText = opt;
+                btn.onclick = () => answerCloze(i, btn);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function answerCloze(selectedIdx, btn) {
+            if (clozeLocked) return;
+            clozeLocked = true;
+
+            const q = clozeQuestions[clozeIdx];
+            const allBtns = document.querySelectorAll(".cloze-btn");
+            allBtns.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById("cloze-feedback");
+
+            if (selectedIdx === q.answer) {
+                btn.classList.add("correct");
+                clozeScore += 10;
+                fb.innerText = "Tepat sekali! 🎉";
+                fb.style.color = "var(--success)";
+            } else {
+                btn.classList.add("wrong");
+                allBtns[q.answer].classList.add("correct");
+                clozeLives--;
+                document.getElementById("hearts-display").innerText = "❤️".repeat(clozeLives) + "🖤".repeat(3 - clozeLives);
+                fb.innerText = "Kurang tepat! Nyawa berkurang 1. 😅";
+                fb.style.color = "var(--danger)";
+            }
+
+            document.getElementById("cloze-score").innerText = `Skor: ${clozeScore}`;
+
+            if (clozeLives <= 0) {
+                setTimeout(() => showClozeResult(false), 900);
+            } else {
+                const nextBtn = document.getElementById("cloze-next-btn");
+                nextBtn.style.display = "inline-block";
+                nextBtn.innerText = clozeIdx === clozeQuestions.length - 1 ? "Lihat Hasil 🏆" : "Soal Berikutnya ➔";
+            }
+        }
+
+        function nextCloze() {
+            clozeIdx++;
+            if (clozeIdx >= clozeQuestions.length) {
+                showClozeResult(true);
+            } else {
+                renderCloze();
+            }
+        }
+
+        function showClozeResult(won) {
+            document.getElementById("progress-fill").style.width = won ? "100%" : `${((clozeIdx + 1) / clozeQuestions.length) * 100}%`;
+            const area = document.getElementById("cloze-area");
+            area.innerHTML = `
+                <div style="text-align:center; padding: 25px;">
+                    <h2 style="font-size: 2em; color: ${won ? 'var(--success)' : 'var(--danger)'};">
+                        ${won ? "Selamat! Tantangan Selesai! 🏆" : "Nyawa Habis! Game Over 💔"}
+                    </h2>
+                    <p style="font-size: 1.3em;">Skor Akhir Anda: <strong>${clozeScore} / ${clozeQuestions.length * 10}</strong></p>
+                    <p>${won ? "Penguasaan lokasi dan transportasi Anda sudah mantap!" : "Ayo review sebentar di Laman 2 & 3, lalu coba lagi!"}</p>
+                    <button class="btn-main teal" onclick="restartCloze()">Main Lagi 🔄</button>
+                </div>
+            `;
+        }
+
+        function restartCloze() {
+            clozeIdx = 0;
+            clozeLives = 3;
+            clozeScore = 0;
+            document.getElementById("cloze-area").innerHTML = `
+                <div class="cloze-sentence" id="cloze-sentence"></div>
+                <div class="cloze-pinyin" id="cloze-pinyin"></div>
+                <div class="cloze-hint" id="cloze-hint"></div>
+                <div class="cloze-options" id="cloze-options"></div>
+                <div id="cloze-feedback"></div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn-main teal" id="cloze-next-btn" style="display:none;" onclick="nextCloze()">Soal Berikutnya ➔</button>
+                </div>
+            `;
+            renderCloze();
+        }
+
+        window.onload = function() {
+            renderCloze();
+        };
+    </script>
+</body>
+</html>
