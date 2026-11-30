@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eelite English - Meeting 28 (Jobs & The Curious Neighbor)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1E3A8A; /* Navy Blue */
+            --secondary: #F59E0B; /* Amber Gold */
+            --accent: #0D9488; /* Deep Teal */
+            --danger: #E11D48; /* Rose Red */
+            --success: #16A34A; /* Green */
+            --dark: #0F172A;
+            --bg: #F8FAFC;
+            --text-dark: #1E293B;
+            --font-head: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text-dark); margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; line-height: 1.6; }
+
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; width: 100%; text-align: center; padding: 28px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 5px solid var(--secondary); box-sizing: border-box; }
+        header h1 { margin: 0; font-family: var(--font-head); font-size: 2.1em; letter-spacing: 1px; color: var(--secondary); }
+        header p { margin: 5px 0 0; font-size: 1.02em; opacity: 0.92; }
+
+        nav { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; justify-content: center; width: 95%; max-width: 1200px; }
+        button.nav-btn { background-color: white; border: 2px solid var(--primary); color: var(--primary); padding: 9px 13px; border-radius: 8px; font-size: 0.88em; cursor: pointer; transition: all 0.25s; font-weight: bold; font-family: var(--font-body); }
+        button.nav-btn:hover, button.nav-btn.active { background-color: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(30, 58, 138, 0.25); }
+
+        .page { display: none; width: 95%; max-width: 1000px; background: white; border-radius: 15px; padding: 32px; box-shadow: 0 10px 25px rgba(0,0,0,0.07); margin-bottom: 50px; border-top: 8px solid var(--secondary); animation: fadeIn 0.35s ease-out; box-sizing: border-box; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary); text-align: center; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; font-family: var(--font-head); font-size: 1.75em; margin-top: 0; text-transform: uppercase; }
+        h3 { color: var(--accent); margin-top: 26px; font-family: var(--font-head); font-size: 1.32em; }
+
+        .btn-submit { background: var(--secondary); color: var(--dark); border: none; padding: 12px 30px; border-radius: 8px; font-size: 1.02em; cursor: pointer; display: block; margin: 20px auto; font-weight: bold; font-family: var(--font-body); transition: 0.2s; box-shadow: 0 4px 6px rgba(245, 158, 11, 0.35); text-transform: uppercase; }
+        .btn-submit:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        .text-input { width: 100%; padding: 11px; border: 2px solid #CBD5E1; border-radius: 8px; font-family: var(--font-body); font-size: 1em; box-sizing: border-box; margin-bottom: 12px; transition: 0.25s; }
+        .text-input:focus { border-color: var(--primary); outline: none; background: #F8FAFC; }
+        select.q-drop { font-family: var(--font-body); padding: 7px 10px; border: 2px solid var(--primary); border-radius: 6px; font-weight: bold; outline: none; cursor: pointer; background: white; }
+
+        .q-row { background: #F8FAFC; padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 12px; }
+        .box-container { background: #FFFBEB; padding: 20px; border-radius: 12px; border-left: 5px solid var(--secondary); font-size: 1.03em; margin-bottom: 20px; }
+        .box-blue { background: #EFF6FF; border-left-color: var(--primary); }
+        .box-teal { background: #F0FDFA; border-left-color: var(--accent); }
+
+        .btn-correct { background-color: var(--success) !important; color: white !important; border-color: var(--success) !important; opacity: 1 !important; }
+        .btn-wrong { background-color: var(--danger) !important; color: white !important; border-color: var(--danger) !important; opacity: 1 !important; }
+        .opt-btn { padding: 9px 15px; margin: 4px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; font-family: var(--font-body); }
+        .opt-btn:hover:not(:disabled) { background: #EFF6FF; }
+
+        .floating-score { position: fixed; top: 18px; right: 18px; background: var(--secondary); color: var(--dark); padding: 10px 18px; border-radius: 25px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 1.02em; }
+
+        /* P1: Game 1 - Doorbell Match */
+        .doorbell-game { background: #FFFBEB; padding: 25px; border-radius: 15px; text-align: center; border: 4px solid var(--secondary); }
+        .door-row { display: flex; justify-content: center; gap: 25px; margin-top: 18px; flex-wrap: wrap; }
+        .door-btn { background: #78350F; color: var(--secondary); border: 4px solid var(--dark); width: 190px; padding: 22px 12px; border-radius: 50px 50px 8px 8px; font-weight: bold; font-size: 1.05em; cursor: pointer; transition: 0.2s; }
+        .door-btn:hover { transform: scale(1.06); background: #92400E; }
+
+        /* P1: Game 2 - Inside vs Outside */
+        .inout-game { background: #F0FDFA; padding: 25px; border-radius: 15px; text-align: center; border: 4px solid var(--accent); margin-top: 25px; }
+        .inout-btn { padding: 15px 30px; font-size: 1.15em; font-weight: bold; border-radius: 12px; border: none; cursor: pointer; margin: 8px; color: white; transition: 0.2s; }
+        .btn-in { background: var(--primary); }
+        .btn-out { background: var(--success); }
+        .inout-btn:hover { transform: translateY(-3px); }
+
+        /* Grammar Table */
+        table.gram-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: white; border-radius: 8px; overflow: hidden; }
+        table.gram-table th { background: var(--primary); color: white; padding: 10px; text-align: left; }
+        table.gram-table td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; }
+
+        /* Vocab Grid */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 13px; margin-top: 15px; }
+        .vocab-card { background: white; border: 2px solid var(--primary); border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: 0.25s; font-size: 1em; font-weight: bold; color: var(--primary); }
+        .vocab-card:hover { background: #EFF6FF; transform: translateY(-4px); }
+        .vocab-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.5); font-size: 0.87em; font-weight: normal; }
+        .vocab-card.revealed { background: var(--primary); color: white; }
+        .vocab-card.revealed .vocab-back { display: block; animation: fadeIn 0.25s; color: white; }
+
+        /* P5: Neighborhood Street Map */
+        .street-map { background: #DCFCE7; border: 4px solid var(--success); border-radius: 15px; padding: 22px; text-align: center; margin-top: 20px; }
+        .houses-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 18px 0; }
+        .house-card { background: white; border: 3px solid var(--primary); border-radius: 12px; width: 140px; padding: 14px 8px; cursor: pointer; transition: 0.25s; font-weight: bold; color: var(--primary); }
+        .house-card:hover { transform: translateY(-5px); background: #FEF3C7; border-color: var(--secondary); }
+        .house-emoji { font-size: 2.3em; display: block; margin-bottom: 4px; }
+
+        /* P6: Spot & Click Wrong Word */
+        .spot-word { display: inline-block; padding: 5px 10px; margin: 3px; background: white; border: 2px solid #CBD5E1; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .spot-word:hover { border-color: var(--primary); background: #EFF6FF; }
+
+        /* P7: WhatsApp Gossip Simulator */
+        .wa-phone { background: #E5DDD5; border: 6px solid var(--dark); border-radius: 20px; max-width: 680px; margin: 15px auto; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .wa-header { background: #075E54; color: white; padding: 12px 18px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .wa-body { padding: 18px; min-height: 180px; display: flex; flex-direction: column; gap: 12px; }
+        .wa-bubble-left { background: white; padding: 12px 15px; border-radius: 0 12px 12px 12px; max-width: 85%; align-self: flex-start; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .wa-bubble-right { background: #DCF8C6; padding: 12px 15px; border-radius: 12px 0 12px 12px; max-width: 85%; align-self: flex-end; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .wa-footer { background: #F0F0F0; padding: 14px; text-align: center; border-top: 1px solid #CBD5E1; }
+
+        /* P8: Memory Flip Game */
+        .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 720px; margin: 18px auto; }
+        .mem-card { background: var(--primary); color: var(--secondary); height: 95px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.95em; text-align: center; padding: 8px; cursor: pointer; transition: 0.25s; border: 3px solid var(--secondary); user-select: none; }
+        .mem-card.flipped { background: white; color: var(--primary); }
+        .mem-card.matched { background: var(--success); color: white; border-color: var(--success); pointer-events: none; }
+
+        /* P9: Timer Games */
+        .timer-container { text-align: center; background: white; padding: 25px; border-radius: 12px; border: 3px solid var(--primary); margin-bottom: 25px; }
+        .timer-bar-bg { width: 100%; background: #E2E8F0; height: 18px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .timer-bar-fill { width: 100%; background: var(--secondary); height: 100%; transition: width 0.1s linear; }
+        .cup-btn { background: #78350F; color: white; border: 3px solid var(--secondary); padding: 14px 22px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin: 6px; transition: 0.2s; }
+        .cup-btn:hover:not(:disabled) { transform: scale(1.06); }
+    </style>
+</head>
+<body>
+
+    <div class="floating-score" id="float-score">Points: 0 / 100</div>
+
+    <header>
+        <h1>🏘️ EELITE ENGLISH - MEETING 28 🏘️</h1>
+        <p>Unit 09-10: Jobs, Workplaces &amp; Review M13: The Curious Neighbor (90 Mins)</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showPage('page1')">1. Warm Up (2 Games) 🔔</button>
+        <button class="nav-btn" onclick="showPage('page2')">2. Grammar Core 📘</button>
+        <button class="nav-btn" onclick="showPage('page3')">3. 20 Vocab Cards 🃏</button>
+        <button class="nav-btn" onclick="showPage('page4')">4. Reading 📖</button>
+        <button class="nav-btn" onclick="showPage('page5')">5. Convo &amp; Street Map 🗺️</button>
+        <button class="nav-btn" onclick="showPage('page6')">6. Spot Error &amp; Plurals 🔧</button>
+        <button class="nav-btn" onclick="showPage('page7')">7. Match &amp; WA Gossip 💬</button>
+        <button class="nav-btn" onclick="showPage('page8')">8. Memory Game &amp; Write 🎴</button>
+        <button class="nav-btn" onclick="showPage('page9')">9. Speed Rush (2 Games) ☕</button>
+        <button class="nav-btn" onclick="showPage('page10')" style="background: var(--dark); color: var(--secondary);">10. Final Score 🏆</button>
+    </nav>
+
+    <!-- PAGE 1: 2 NEW WARM UP GAMES (20 PTS) -->
+    <div id="page1" class="page active">
+        <h2>Warm Up: Knock &amp; Sort! 🔔🏡</h2>
+        <p style="text-align:center;">Pemanasan 2 game baru (Total 20 Poin) untuk review Pertemuan 27 dan pemanasan profesi!</p>
+
+        <!-- Game 1: Doorbell Match -->
+        <div class="doorbell-game">
+            <h3 style="color: var(--primary); margin-top:0;">Game 1: Neighborhood Doorbell Match (10 Qs)</h3>
+            <p>Tekan bel pintu yang membawa jawaban benar (Review M27 + Intro Jobs)!</p>
+            <div style="font-weight:bold; color:var(--accent); margin-bottom:10px;">Pintu Terbuka: <span id="db-score">0</span> / 10</div>
+            <div id="db-q" style="background:white; padding:14px; border-radius:10px; font-size:1.22em; font-weight:bold; border:2px solid var(--primary);">Loading...</div>
+            <div class="door-row">
+                <button class="door-btn" id="db-0" onclick="ringDoor(0)">🔔 Door A</button>
+                <button class="door-btn" id="db-1" onclick="ringDoor(1)">🔔 Door B</button>
+            </div>
+            <div id="db-msg" style="height:26px; font-weight:bold; font-size:1.1em; margin-top:12px;"></div>
+        </div>
+
+        <!-- Game 2: Inside vs Outside Sorter -->
+        <div class="inout-game">
+            <h3 style="color: var(--accent); margin-top:0;">Game 2: Inside or Outside? (10 Qs)</h3>
+            <p>Menurut Buku DK Unit 10, apakah profesi ini bekerja <b>INSIDE</b> (di dalam gedung) atau <b>OUTSIDE</b> (di luar ruangan)?</p>
+            <div style="font-weight:bold; color:var(--primary); margin-bottom:10px;">Benar: <span id="io-score">0</span> / 10</div>
+            <div id="io-q" style="background:white; padding:16px; border-radius:10px; font-size:1.35em; font-weight:bold; border:2px solid var(--accent); margin-bottom:12px;">Loading...</div>
+            <div>
+                <button class="inout-btn btn-in" onclick="pickInOut(0)">🏢 INSIDE</button>
+                <button class="inout-btn btn-out" onclick="pickInOut(1)">🌳 OUTSIDE</button>
+            </div>
+            <div id="io-msg" style="height:26px; font-weight:bold; font-size:1.1em; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: GRAMMAR CORE + 10 PTS QUICK CHECK -->
+    <div id="page2" class="page">
+        <h2>Grammar Core: Jobs, Workplaces &amp; 5W1H 📘</h2>
+
+        <div class="box-container box-blue">
+            <h3 style="margin-top:0; color: var(--primary);">1. Talking About Jobs (Unit 10: a / an / plural)</h3>
+            <ul>
+                <li>Gunakan <b>a</b> sebelum huruf konsonan: <i>I am <b>a</b> teacher. / She is <b>a</b> chef.</i></li>
+                <li>Gunakan <b>an</b> sebelum huruf vokal (a, i, u, e, o): <i>He is <b>an</b> engineer. / I am <b>an</b> actor.</i></li>
+                <li><b>TIDAK pakai a/an</b> untuk jamak (plural): <i>They are <b>scientists</b>. / We are <b>nurses</b>.</i></li>
+                <li><b>Aturan Plural Profesi (Unit 09):</b> <i>driver &rarr; drivers</i>, <i>waitress &rarr; waitresses</i>, <i>businessman &rarr; businessm<b>e</b>n</i>, <i>police officer &rarr; police officer<b>s</b></i>.</li>
+            </ul>
+        </div>
+
+        <div class="box-container box-teal">
+            <h3 style="margin-top:0; color: var(--accent);">2. Work IN / Work ON / Work WITH (Unit 10)</h3>
+            <table class="gram-table">
+                <tr><th>Frasa</th><th>Kegunaan</th><th>Contoh Kalimat</th></tr>
+                <tr><td><b>work in</b></td><td>Sebagian besar gedung/ruangan</td><td>He works <b>in</b> a hospital / an office / a restaurant / a school.</td></tr>
+                <tr><td><b>work on</b></td><td>Khusus <b>farm</b> &amp; <b>construction site</b></td><td>She works <b>on</b> a farm. / They work <b>on</b> construction sites.</td></tr>
+                <tr><td><b>work with</b></td><td>Objek/orang yang dihadapi saat kerja</td><td>A vet works <b>with</b> animals. / A chef works <b>with</b> food.</td></tr>
+            </table>
+        </div>
+
+        <div class="box-container">
+            <h3 style="margin-top:0; color: var(--dark);">3. Review M13: The Curious Neighbor (5W1H)</h3>
+            <p style="margin:0;">Saat bergosip atau *small talk* dengan tetangga, balikkan obrolan dengan 5W1H:<br>
+            ✅ <i><b>What</b> is your husband's occupation?</i><br>
+            ✅ <i><b>Where</b> does the new neighbor work?</i><br>
+            ✅ <i><b>Why</b> are they renovating their kitchen?</i></p>
+        </div>
+
+        <h3>Quick Check: Article &amp; Preposition Drill (10 Points) ⚡</h3>
+        <div id="p2-quick-container"></div>
+    </div>
+
+    <!-- PAGE 3: 20 VOCAB FLASHCARDS -->
+    <div id="page3" class="page">
+        <h2>20 Vocabulary Flashcards (Klik Kartu!) 🃏</h2>
+        <p style="text-align:center;">Gabungan kosakata <b>Unit 09-10 (Jobs &amp; Workplaces)</b> dan review <b>Pertemuan 13 (The Curious Neighbor)</b>.</p>
+
+        <h3>Part 1: Jobs &amp; Workplaces (Unit 09-10 - 12 Kata)</h3>
+        <div class="vocab-grid" id="vocab-jobs"></div>
+
+        <h3>Part 2: The Curious Neighbor (Review M13 - 8 Kata)</h3>
+        <div class="vocab-grid" id="vocab-neighbor"></div>
+    </div>
+
+    <!-- PAGE 4: READING & COMPREHENSION (5 PTS + OPEN ENDED) -->
+    <div id="page4" class="page">
+        <h2>Reading: The New Neighbors on Jalan Anggrek 📖</h2>
+        <div class="box-container" style="background: white; border-left-color: var(--primary);">
+            <p>Mrs. Rita is a very <b>nosy</b> neighbor in Lina's <b>neighborhood</b>. Whenever a new family <b>moves in</b>, she immediately wants to know their <b>occupation</b> and daily <b>habits</b>. Yesterday morning, she saw a big truck next door and started to <b>gossip</b> with Lina.</p>
+            <p>"Hi Lina! Look at house number 12. They are going to <b>renovate</b> their garage!" Mrs. Rita whispered. "Do you know what the husband does?" Lina smiled and answered, "Yes, I met them yesterday. Mr. David is <b>an engineer</b>. He works <b>on</b> construction sites in Kabil. His wife, Mrs. Sarah, is <b>a dentist</b>. She works <b>in</b> a clinic near Batam Center and works <b>with</b> patients every day."</p>
+            <p>Mrs. Rita was still <b>curious</b>. "What about the young man living in house number 15?" Lina replied, "Oh, he is <b>a chef</b>. He works <b>in</b> a Japanese restaurant, so he always works <b>inside</b> with food. By the way, Mrs. Rita, where does your husband work?" Mrs. Rita stopped <b>eavesdropping</b> and quickly said she had to cook!</p>
+        </div>
+
+        <h3>Part A: Reading Quiz (5 Points) ✅</h3>
+        <div id="p4-quiz-container"></div>
+
+        <h3>Part B: Open-Ended Questions (Diskusi dengan Guru) ✍️</h3>
+        <p>1. Why did Mrs. Rita want to gossip with Lina yesterday morning?</p>
+        <textarea class="text-input" rows="1" placeholder="Because she saw..."></textarea>
+        <p>2. What is Mrs. Sarah's occupation, and who does she work with?</p>
+        <textarea class="text-input" rows="1" placeholder="She is..."></textarea>
+        <p>3. How did Lina stop Mrs. Rita from asking too many questions?</p>
+        <textarea class="text-input" rows="1" placeholder="Lina asked..."></textarea>
+        <p>4. <b>(Personal)</b> Do you have a nosy neighbor in your neighborhood? What do they usually ask?</p>
+        <textarea class="text-input" rows="2" placeholder="Actually, in my neighborhood..."></textarea>
+        <button class="btn-submit" onclick="alert('Mantap! Yuk bahas jawabanmu bareng guru.')">Simpan Jawaban Reading</button>
+    </div>
+
+    <!-- PAGE 5: CONVERSATION & NEIGHBORHOOD STREET MAP -->
+    <div id="page5" class="page">
+        <h2>Conversation &amp; Neighborhood Street Map 🗺️</h2>
+        <div class="box-container box-blue">
+            <p><b style="color:var(--primary);">Mrs. Rita (Nosy):</b> Good morning, Lina! Did you hear the loud noise? The family in House 8 is <b>renovating</b>!</p>
+            <p><b style="color:var(--accent);">Lina:</b> Morning, Mrs. Rita. Yes, they just <b>moved in</b> last week.</p>
+            <p><b style="color:var(--primary);">Mrs. Rita:</b> What is the husband's <b>occupation</b>? He wears a white coat every morning!</p>
+            <p><b style="color:var(--accent);">Lina:</b> Oh, he is <b>a scientist</b>. He works <b>in</b> a laboratory. His wife is <b>a vet</b>, so she works <b>with</b> animals.</p>
+            <p><b style="color:var(--primary);">Mrs. Rita:</b> Wow! What a rich couple! What about their <b>habits</b>? Do they have pets?</p>
+            <p><b style="color:var(--accent);">Lina:</b> Haha, I don't know. By the way, <b>where</b> does your son work now, Mrs. Rita?</p>
+        </div>
+
+        <div class="street-map">
+            <h3 style="margin-top:0; color:var(--primary);">Speaking Roleplay: Neighborhood Street Map 🏘️</h3>
+            <p>Klik salah satu dari <b>5 Rumah Tetangga</b> di bawah ini untuk mengintip profil mereka, lalu simulasikan *small talk* bergosip dengan guru!</p>
+            <div class="houses-row">
+                <div class="house-card" onclick="openHouse(0)"><span class="house-emoji">🏠</span>House #1<br><small>Mr. Budi</small></div>
+                <div class="house-card" onclick="openHouse(1)"><span class="house-emoji">🏡</span>House #2<br><small>Mrs. Sinta</small></div>
+                <div class="house-card" onclick="openHouse(2)"><span class="house-emoji">🏘️</span>House #3<br><small>Pak Doni</small></div>
+                <div class="house-card" onclick="openHouse(3)"><span class="house-emoji">🏠</span>House #4<br><small>Miss Maya</small></div>
+                <div class="house-card" onclick="openHouse(4)"><span class="house-emoji">🏡</span>House #5<br><small>Mr. &amp; Mrs. Tan</small></div>
+            </div>
+            <div id="house-profile" style="display:none; background:white; padding:18px; border-radius:12px; border:3px dashed var(--secondary); text-align:left; font-size:1.05em;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: SPOT THE WRONG WORD (5 PTS) + PLURALS (5 PTS) + WRITING -->
+    <div id="page6" class="page">
+        <h2>Grammar Lab: Spot Error &amp; Job Plurals 🔧</h2>
+
+        <h3>Part A: Spot &amp; Click the Wrong Word! (5 Points)</h3>
+        <p>Setiap kalimat memiliki <b>1 kata yang SALAH</b>. Klik langsung kata yang salah tersebut!</p>
+        <div id="spot-container"></div>
+
+        <h3>Part B: Job Plural Converter (5 Points)</h3>
+        <p>Pilih bentuk jamak (plural) yang benar sesuai aturan Unit 09!</p>
+        <div id="plural-container"></div>
+
+        <h3>Part C: Write 3 Sentences About Your Family/Neighbors ✍️</h3>
+        <div class="q-row">1. Gunakan <b>work in</b> (contoh: hospital/office/school): <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">2. Gunakan <b>work on</b> (farm / construction site): <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <div class="q-row">3. Gunakan <b>work with</b> (people / food / animals / children): <input type="text" class="text-input" style="margin-top:6px;"></div>
+        <button class="btn-submit" onclick="alert('Bagus sekali! Tunjukkan kalimatmu ke guru ya.')">Cek Bersama Guru</button>
+    </div>
+
+    <!-- PAGE 7: WORKPLACE MATCH (10 PTS) + WHATSAPP GOSSIP SIM (15 PTS) -->
+    <div id="page7" class="page">
+        <h2>Workplace Match &amp; WA Gossip Simulator 💬</h2>
+
+        <h3 style="background: var(--primary); color: white; padding: 10px 15px; border-radius: 8px;">Part A: Match the Job to the Workplace / Object (10 Points)</h3>
+        <div id="p7-match-container"></div>
+
+        <h3 style="background: #075E54; color: white; padding: 10px 15px; border-radius: 8px; margin-top: 30px;">Part B: WhatsApp Neighborhood Gossip Simulator (15 Points)</h3>
+        <p style="text-align:center;">Mrs. Rita sedang nge-chat di grup perumahan! Pilih balasan bahasa Inggris yang grammar-nya paling benar!</p>
+        <div class="wa-phone">
+            <div class="wa-header">
+                <span>📱 Grup Ibu-Ibu Komplek (Mrs. Rita)</span>
+                <span id="wa-counter">Chat 1 / 15</span>
+            </div>
+            <div class="wa-body" id="wa-body">
+                <div class="wa-bubble-left" id="wa-msg">Loading...</div>
+            </div>
+            <div class="wa-footer" id="wa-footer">
+                <button class="opt-btn" id="wa-btn0" onclick="replyWA(0)">Reply A</button>
+                <button class="opt-btn" id="wa-btn1" onclick="replyWA(1)">Reply B</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 8: MEMORY FLIP CARDS + WRITING -->
+    <div id="page8" class="page">
+        <h2>Memory Flip Cards &amp; Gossip Writing 🎴✍️</h2>
+        <p style="text-align:center;"><b>Bonus Game:</b> Klik 2 kartu untuk mencocokkan <b>Profesi</b> dengan <b>Tempat Kerja / Objeknya</b>! (6 Pasang = 12 Kartu)</p>
+        <div style="text-align:center; font-weight:bold; color:var(--accent);">Pasangan Cocok: <span id="mem-score">0</span> / 6</div>
+        <div class="mem-grid" id="mem-grid"></div>
+
+        <h3 style="margin-top: 35px;">Writing Challenge: Gosip Ringan Perumahan ✍️</h3>
+        <div class="box-container box-teal">
+            <p style="margin:0;">Tulis 1 paragraf (minimal 6 kalimat) menceritakan <b>3 tetangga imajinasi</b> di perumahanmu. Wajib pakai:</p>
+            <ul style="margin-bottom:0;">
+                <li>Profesi dengan <b>a / an</b> (contoh: <i>a chef, an engineer</i>).</li>
+                <li>Minimal 2 frasa <b>work in / work on / work with</b>.</li>
+                <li>Minimal 2 kosakata M13 (<i>neighborhood, occupation, move in, renovate, nosy, habit</i>).</li>
+            </ul>
+        </div>
+        <textarea class="text-input" rows="7" placeholder="In my neighborhood, we have some interesting neighbors. Mr. Andi just moved in..."></textarea>
+        <button class="btn-submit" onclick="alert('Keren! Yuk bacakan ceritamu dengan gaya ngobrol santai bersama guru!')">Simpan Paragraf</button>
+    </div>
+
+    <!-- PAGE 9: 2 NEW SPEED RUSH TIMER GAMES (30 PTS) -->
+    <div id="page9" class="page">
+        <h2>Speed Rush: Coffee Shop &amp; Patrol! ☕📻</h2>
+        <p style="text-align:center;">Dua game timer baru untuk menguji refleks cepatmu (Total 30 Poin)!</p>
+
+        <!-- Game A: Coffee Shop Rush (15 Qs) -->
+        <div class="timer-container" style="background: #FFFBEB; border-color: var(--secondary);">
+            <h3 style="color: #78350F; margin-top:0;">Game A: Coffee Shop Rush ☕ (15 Qs - 6 Detik)</h3>
+            <p>Sajikan cangkir kopi yang tepat (<b>a / an / in / on / with</b>) sebelum pelanggan pergi!</p>
+            <button id="btn-start-cf" class="btn-submit" onclick="startCoffee()">Buka Kafe!</button>
+            <div id="cf-ui" style="display:none;">
+                <div style="font-size:1.15em; font-weight:bold;">Pesanan: <span id="cf-count">1</span>/15 | Poin: <span id="cf-score">0</span></div>
+                <div class="timer-bar-bg"><div id="cf-bar" class="timer-bar-fill"></div></div>
+                <div id="cf-q" style="font-size:1.3em; font-weight:bold; margin: 16px 0; min-height: 50px;">Loading...</div>
+                <div id="cf-opts"></div>
+            </div>
+        </div>
+
+        <!-- Game B: Walkie-Talkie Patrol (15 Qs) -->
+        <div class="timer-container" style="background: #EFF6FF; border-color: var(--primary);">
+            <h3 style="color: var(--primary); margin-top:0;">Game B: Walkie-Talkie Patrol 📻 (15 Qs - 7 Detik)</h3>
+            <p>Jawab laporan keamanan perumahan (Jobs + Neighbor Vocab + 5W1H) dengan cepat!</p>
+            <button id="btn-start-wt" class="btn-submit" style="background: var(--primary); color: white;" onclick="startPatrol()">Nyalakan Walkie-Talkie!</button>
+            <div id="wt-ui" style="display:none;">
+                <div style="font-size:1.15em; font-weight:bold;">Laporan: <span id="wt-count">1</span>/15 | Poin: <span id="wt-score">0</span></div>
+                <div class="timer-bar-bg"><div id="wt-bar" class="timer-bar-fill" style="background: var(--primary);"></div></div>
+                <div id="wt-q" style="font-size:1.3em; font-weight:bold; margin: 16px 0; min-height: 50px;">Loading...</div>
+                <div id="wt-opts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 10: FINAL SCORE -->
+    <div id="page10" class="page" style="text-align:center;">
+        <h2>🏆 Meeting 28 Final Score 🏆</h2>
+        <p style="font-size: 1.15em;">Luar biasa, Lina! Kamu sudah menaklukkan Unit 09-10 dan jadi ahli *small talk* di perumahan!</p>
+        <div style="background: var(--dark); color: var(--secondary); padding: 38px; border-radius: 20px; margin: 25px 0; border: 5px solid var(--secondary);">
+            <div style="font-size: 1.25em; text-transform: uppercase; letter-spacing: 2px;">Total Skor Pertemuan 28</div>
+            <div style="font-size: 4.5em; font-weight: bold; font-family: var(--font-head); margin: 15px 0;" id="final-score-display">0 / 100</div>
+            <div id="graduation-msg" style="font-size: 1.3em; color: white;">Klik tombol di bawah untuk melihat hasil akhirmu!</div>
+        </div>
+        <button class="btn-submit" style="font-size: 1.25em; padding: 15px 38px;" onclick="calculateFinalScore()">🎉 REVEAL MY SCORE! 🎉</button>
+    </div>
+
+    <script>
+        // --- GLOBAL SCORE ---
+        window.globalScore = 0;
+        function addScore(pts) {
+            window.globalScore += pts;
+            document.getElementById("float-score").innerText = `Points: ${window.globalScore} / 100`;
+        }
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(pageId)) btn.classList.add('active');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // --- PAGE 1: GAME 1 DOORBELL MATCH (10 PTS) ---
+        const dbData = [
+            {q: "(Review M27) ___ are coffee stains (dekat).", o: ["These", "This"], a: 0},
+            {q: "(Review M27) Those keys are ___.", o: ["my", "mine"], a: 1},
+            {q: "(Review M27) The soup ___ on the stove.", o: ["burned", "spilled"], a: 0},
+            {q: "He is ___ engineer.", o: ["a", "an"], a: 1},
+            {q: "She is ___ nurse.", o: ["a", "an"], a: 0},
+            {q: "They are ___ (jamak).", o: ["a doctors", "doctors"], a: 1},
+            {q: "I work ___ a hospital.", o: ["in", "on"], a: 0},
+            {q: "He works ___ a farm.", o: ["in", "on"], a: 1},
+            {q: "A vet works ___ animals.", o: ["with", "on"], a: 0},
+            {q: "What is your husband's ___?", o: ["occupation", "renovate"], a: 0}
+        ];
+        let dbIdx = 0, dbScore = 0;
+        function loadDoorbell() {
+            if(dbIdx >= dbData.length) {
+                document.getElementById("db-q").innerText = "Semua pintu tetangga sudah dikunjungi! 🔔✨";
+                document.querySelector(".door-row").style.display = "none";
+                return;
+            }
+            document.getElementById("db-q").innerText = `${dbIdx+1}. ${dbData[dbIdx].q}`;
+            document.getElementById("db-0").innerText = `🔔 ${dbData[dbIdx].o[0]}`;
+            document.getElementById("db-1").innerText = `🔔 ${dbData[dbIdx].o[1]}`;
+            document.getElementById("db-msg").innerText = "";
+        }
+        function ringDoor(c) {
+            if(c === dbData[dbIdx].a) {
+                dbScore++; addScore(1);
+                document.getElementById("db-score").innerText = dbScore;
+                document.getElementById("db-msg").innerText = "Ting-tong! Benar! ✅";
+                document.getElementById("db-msg").style.color = "var(--success)";
+            } else {
+                document.getElementById("db-msg").innerText = "Salah rumah! ❌";
+                document.getElementById("db-msg").style.color = "var(--danger)";
+            }
+            dbIdx++; setTimeout(loadDoorbell, 800);
+        }
+        loadDoorbell();
+
+        // --- PAGE 1: GAME 2 INSIDE VS OUTSIDE (10 PTS) ---
+        const ioData = [
+            {q: "👨‍⚕️ Doctor", a: 0}, {q: "👩‍🌾 Farmer", a: 1},
+            {q: "🧑‍🔬 Scientist", a: 0}, {q: "🧑‍🌾 Gardener", a: 1},
+            {q: "👨‍🍳 Chef", a: 0}, {q: "👷 Construction Worker", a: 1},
+            {q: "💇‍♀️ Hairdresser", a: 0}, {q: "🚕 Driver", a: 1},
+            {q: "👩‍🏫 Teacher", a: 0}, {q: "🧑‍💼 Receptionist", a: 0}
+        ];
+        let ioIdx = 0, ioScore = 0;
+        function loadInOut() {
+            if(ioIdx >= ioData.length) {
+                document.getElementById("io-q").innerText = "Selesai! Semua profesi sudah dikelompokkan! 🏢🌳";
+                document.querySelectorAll(".inout-btn").forEach(b => b.style.display = "none");
+                return;
+            }
+            document.getElementById("io-q").innerText = `${ioIdx+1}. ${ioData[ioIdx].q}`;
+            document.getElementById("io-msg").innerText = "";
+        }
+        function pickInOut(c) {
+            if(c === ioData[ioIdx].a) {
+                ioScore++; addScore(1);
+                document.getElementById("io-score").innerText = ioScore;
+                document.getElementById("io-msg").innerText = "Tepat sekali! ✅";
+                document.getElementById("io-msg").style.color = "var(--success)";
+            } else {
+                document.getElementById("io-msg").innerText = "Kurang tepat! ❌";
+                document.getElementById("io-msg").style.color = "var(--danger)";
+            }
+            ioIdx++; setTimeout(loadInOut, 750);
+        }
+        loadInOut();
+
+        // --- PAGE 2: QUICK CHECK (10 PTS) ---
+        const p2Quick = [
+            {t: "1. I am ", o: ["a", "an"], a: "an", t2: " actor."},
+            {t: "2. She is ", o: ["a", "an"], a: "a", t2: " waitress."},
+            {t: "3. They are ", o: ["a pilots", "pilots"], a: "pilots", t2: "."},
+            {t: "4. He works ", o: ["in", "on"], a: "in", t2: " a laboratory."},
+            {t: "5. Tom works ", o: ["in", "on"], a: "on", t2: " a farm."},
+            {t: "6. My brother works ", o: ["in", "on"], a: "on", t2: " a construction site."},
+            {t: "7. A mechanic works ", o: ["with", "in"], a: "with", t2: " cars."},
+            {t: "8. A nurse works ", o: ["with", "on"], a: "with", t2: " patients."},
+            {t: "9. ", o: ["Where", "Who"], a: "Where", t2: " does your neighbor work?"},
+            {t: "10. ", o: ["What", "When"], a: "What", t2: " is his occupation?"}
+        ];
+        const p2Cont = document.getElementById("p2-quick-container");
+        p2Quick.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            p2Cont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select> ${item.t2}</div>`;
+        });
+        function checkDropScore(sel, ans) {
+            sel.disabled = true;
+            if(sel.value === ans) { sel.classList.add("btn-correct"); addScore(1); }
+            else {
+                sel.classList.add("btn-wrong");
+                setTimeout(() => { sel.value = ans; sel.classList.remove("btn-wrong"); sel.classList.add("btn-correct"); }, 900);
+            }
+        }
+
+        // --- PAGE 3: 20 VOCAB CARDS ---
+        const jobsVocab = [
+            ["Engineer", "Insinyur / Teknisi", "He is an engineer."],
+            ["Scientist", "Ilmuwan", "A scientist works in a laboratory."],
+            ["Vet", "Dokter hewan", "A vet works with animals."],
+            ["Dentist", "Dokter gigi", "She is a dentist."],
+            ["Mechanic", "Montir", "A mechanic works with cars."],
+            ["Receptionist", "Resepsionis", "He works in an office."],
+            ["Construction site", "Proyek bangunan", "Builders work on construction sites."],
+            ["Laboratory", "Laboratorium", "She works inside a laboratory."],
+            ["Judge", "Hakim", "A judge works with people."],
+            ["Hairdresser", "Penata rambut", "A hairdresser works inside."],
+            ["Waiter / Waitress", "Pelayan pria / wanita", "She is a waitress in a restaurant."],
+            ["Gardener", "Tukang kebun", "A gardener works with plants."]
+        ];
+        const neighVocab = [
+            ["Nosy / Curious", "Kepo / Ingin tahu", "Mrs. Rita is a nosy neighbor."],
+            ["Neighborhood", "Lingkungan perumahan", "Our neighborhood is quiet."],
+            ["Eavesdrop", "Menguping", "Don't eavesdrop on them!"],
+            ["Occupation", "Pekerjaan / Profesi", "What is your husband's occupation?"],
+            ["Habit", "Kebiasaan", "He has a habit of jogging early."],
+            ["Move in", "Pindah masuk rumah", "A new family moved in yesterday."],
+            ["Renovate", "Merenovasi", "They are renovating their kitchen."],
+            ["Gossip", "Bergosip", "Neighbors love to gossip."]
+        ];
+        function renderVocab(list, targetId) {
+            const el = document.getElementById(targetId);
+            list.forEach(v => {
+                el.innerHTML += `<div class="vocab-card" onclick="this.classList.toggle('revealed')">${v[0]}<div class="vocab-back"><b>Arti:</b> ${v[1]}<br><i>"${v[2]}"</i></div></div>`;
+            });
+        }
+        renderVocab(jobsVocab, "vocab-jobs");
+        renderVocab(neighVocab, "vocab-neighbor");
+
+        // --- PAGE 4: READING QUIZ (5 PTS) ---
+        const p4Quiz = [
+            {q: "1. What is Mr. David's occupation?", o: ["A dentist", "An engineer", "A chef"], a: 1},
+            {q: "2. Where does Mr. David work?", o: ["On construction sites", "In a clinic", "In a restaurant"], a: 0},
+            {q: "3. Who works with patients every day?", o: ["Mrs. Rita", "Mrs. Sarah", "The young man"], a: 1},
+            {q: "4. Where does the man in house 15 work?", o: ["In a Japanese restaurant", "On a farm", "In an office"], a: 0},
+            {q: "5. What is Mrs. Rita's personality?", o: ["Shy", "Nosy / Curious", "Strict"], a: 1}
+        ];
+        const p4Cont = document.getElementById("p4-quiz-container");
+        p4Quiz.forEach((item, idx) => {
+            let btns = item.o.map((o, oIdx) => `<button class="opt-btn" id="p4q_${idx}_${oIdx}" onclick="checkP4Q(${idx},${oIdx},${item.a},${item.o.length})">${o}</button>`).join("");
+            p4Cont.innerHTML += `<div class="q-row"><b>${item.q}</b><br>${btns}</div>`;
+        });
+        function checkP4Q(qIdx, oIdx, aIdx, len) {
+            for(let i=0; i<len; i++) document.getElementById(`p4q_${qIdx}_${i}`).disabled = true;
+            if(oIdx === aIdx) { document.getElementById(`p4q_${qIdx}_${oIdx}`).classList.add("btn-correct"); addScore(1); }
+            else {
+                document.getElementById(`p4q_${qIdx}_${oIdx}`).classList.add("btn-wrong");
+                document.getElementById(`p4q_${qIdx}_${aIdx}`).classList.add("btn-correct");
+            }
+        }
+
+        // --- PAGE 5: NEIGHBORHOOD STREET MAP ---
+        const houses = [
+            "<b>🏠 House #1 - Mr. Budi:</b><br>• Occupation: Pilot<br>• Habit: Often travels abroad, leaves at 5 AM.<br>• <i>Tugas Roleplay:</i> Ceritakan ke Mrs. Rita pekerjaan Mr. Budi dan kebiasaannya!",
+            "<b>🏡 House #2 - Mrs. Sinta:</b><br>• Occupation: Vet (works with animals in a clinic)<br>• News: Just moved in last month with 3 cats.<br>• <i>Tugas Roleplay:</i> Jawab pertanyaan kepo Mrs. Rita tentang kenapa banyak kucing di rumahnya!",
+            "<b>🏘️ House #3 - Pak Doni:</b><br>• Occupation: Construction worker (works on construction sites, outside)<br>• News: Renovating his own living room.<br>• <i>Tugas Roleplay:</i> Jelaskan kenapa rumah Pak Doni berisik minggu ini!",
+            "<b>🏠 House #4 - Miss Maya:</b><br>• Occupation: Hairdresser & Businesswoman<br>• Habit: Always dresses nicely and works inside her salon.<br>• <i>Tugas Roleplay:</i> Gosipkan secara positif tentang pekerjaan Miss Maya!",
+            "<b>🏡 House #5 - Mr. & Mrs. Tan:</b><br>• Occupation: Both are Doctors (work in a hospital with patients)<br>• Habit: Very busy, rarely at home.<br>• <i>Tugas Roleplay:</i> Gunakan bentuk jamak ('They are doctors...') saat ngobrol dengan guru!"
+        ];
+        function openHouse(idx) {
+            const box = document.getElementById("house-profile");
+            box.style.display = "block";
+            box.innerHTML = houses[idx];
+        }
+
+        // --- PAGE 6: SPOT THE WRONG WORD (5 PTS) ---
+        const spotData = [
+            {words: ["He", "is", "a", "engineer."], wrong: 2, fix: "an"},
+            {words: ["They", "are", "a", "teachers."], wrong: 2, fix: "(hapus 'a')"},
+            {words: ["She", "works", "in", "a", "farm."], wrong: 2, fix: "on"},
+            {words: ["A", "chef", "works", "on", "food."], wrong: 3, fix: "with"},
+            {words: ["My", "brother", "am", "a", "mechanic."], wrong: 2, fix: "is"}
+        ];
+        const spotCont = document.getElementById("spot-container");
+        spotData.forEach((item, idx) => {
+            let wHtml = item.words.map((w, wIdx) => `<span class="spot-word" id="sw_${idx}_${wIdx}" onclick="checkSpot(${idx}, ${wIdx})">${w}</span>`).join("");
+            spotCont.innerHTML += `<div class="q-row" id="srow_${idx}"><b>${idx+1}.</b> ${wHtml} <span id="smsg_${idx}" style="font-weight:bold; margin-left:10px;"></span></div>`;
+        });
+        function checkSpot(qIdx, wIdx) {
+            const item = spotData[qIdx];
+            const msg = document.getElementById(`smsg_${qIdx}`);
+            document.querySelectorAll(`#srow_${qIdx} .spot-word`).forEach(el => el.style.pointerEvents = "none");
+            if(wIdx === item.wrong) {
+                document.getElementById(`sw_${qIdx}_${wIdx}`).classList.add("btn-correct");
+                msg.innerText = `Tepat! Seharusnya: ${item.fix} ✅`; msg.style.color = "var(--success)";
+                addScore(1);
+            } else {
+                document.getElementById(`sw_${qIdx}_${wIdx}`).classList.add("btn-wrong");
+                document.getElementById(`sw_${qIdx}_${item.wrong}`).classList.add("btn-correct");
+                msg.innerText = `Salah! Yang salah '${item.words[item.wrong]}' -> ${item.fix} ❌`; msg.style.color = "var(--danger)";
+            }
+        }
+
+        // --- PAGE 6: PLURAL CONVERTER (5 PTS) ---
+        const pluralData = [
+            {t: "1. Plural of 'businessman': ", o: ["businessmans", "businessmen"], a: "businessmen"},
+            {t: "2. Plural of 'police officer': ", o: ["polices officer", "police officers"], a: "police officers"},
+            {t: "3. Plural of 'waitress': ", o: ["waitresses", "waitresss"], a: "waitresses"},
+            {t: "4. Plural of 'businesswoman': ", o: ["businesswomen", "businesswomans"], a: "businesswomen"},
+            {t: "5. Plural of 'driver': ", o: ["drivers", "driveres"], a: "drivers"}
+        ];
+        const plCont = document.getElementById("plural-container");
+        pluralData.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            plCont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select></div>`;
+        });
+
+        // --- PAGE 7: WORKPLACE MATCH (10 PTS) ---
+        const matchData = [
+            {t: "1. A scientist works in a ", o: ["laboratory", "farm", "theater"], a: "laboratory"},
+            {t: "2. A farmer works on a ", o: ["hospital", "farm", "school"], a: "farm"},
+            {t: "3. An actor works in a ", o: ["theater", "laboratory", "construction site"], a: "theater"},
+            {t: "4. A teacher works with ", o: ["animals", "children", "cars"], a: "children"},
+            {t: "5. A vet works with ", o: ["plants", "animals", "food"], a: "animals"},
+            {t: "6. A gardener works with ", o: ["plants", "patients", "cars"], a: "plants"},
+            {t: "7. A mechanic works with ", o: ["food", "cars", "children"], a: "cars"},
+            {t: "8. A chef works in a ", o: ["restaurant", "farm", "office"], a: "restaurant"},
+            {t: "9. A doctor works with ", o: ["patients", "plants", "cars"], a: "patients"},
+            {t: "10. A builder works on a ", o: ["construction site", "hospital", "theater"], a: "construction site"}
+        ];
+        const mCont = document.getElementById("p7-match-container");
+        matchData.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            mCont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select>.</div>`;
+        });
+
+        // --- PAGE 7: WHATSAPP GOSSIP SIMULATOR (15 PTS) ---
+        const waChats = [
+            {q: "Mrs. Rita: Hi Lina! What is our new neighbor's occupation?", o: ["He is an engineer.", "He is a engineer."], a: 0},
+            {q: "Mrs. Rita: Oh! Where does he work?", o: ["He works in construction sites.", "He works on construction sites."], a: 1},
+            {q: "Mrs. Rita: What about his wife? Is she a nurse?", o: ["No, she is a doctor.", "No, she is doctor."], a: 0},
+            {q: "Mrs. Rita: Does she work outside?", o: ["No, she works inside a hospital.", "No, she works outside a hospital."], a: 0},
+            {q: "Mrs. Rita: Who does she work with?", o: ["She works with patients.", "She works on patients."], a: 0},
+            {q: "Mrs. Rita: Look at House 9! Why is there a big truck?", o: ["They are moving in today!", "They are move in today!"], a: 0},
+            {q: "Mrs. Rita: What do Mr. and Mrs. Lim do?", o: ["They are a businesspeople.", "They are dentists."], a: 1},
+            {q: "Mrs. Rita: Is Pak Joko a gardener?", o: ["Yes, he works with plants.", "Yes, he works with cars."], a: 0},
+            {q: "Mrs. Rita: Where does a chef work?", o: ["A chef works in a restaurant.", "A chef works on a restaurant."], a: 0},
+            {q: "Mrs. Rita: Are those two men police officers?", o: ["Yes, they are police officers.", "Yes, they are polices officer."], a: 0},
+            {q: "Mrs. Rita: Why are they so noisy next door?", o: ["They are renovating the kitchen.", "They are gossip the kitchen."], a: 0},
+            {q: "Mrs. Rita: What does a vet work with?", o: ["A vet works with animals.", "A vet works with food."], a: 0},
+            {q: "Mrs. Rita: Is your husband an actor?", o: ["No, he is a businessman.", "No, he are a businessman."], a: 0},
+            {q: "Mrs. Rita: Who works in a laboratory?", o: ["A scientist works in a laboratory.", "A farmer works in a laboratory."], a: 0},
+            {q: "Mrs. Rita: Sorry I ask too many questions! Am I nosy?", o: ["Haha, just a little curious!", "Haha, just a little renovate!"], a: 0}
+        ];
+        let waIdx = 0, waScore = 0;
+        function loadWA() {
+            if(waIdx >= waChats.length) {
+                document.getElementById("wa-body").innerHTML = `<div class="wa-bubble-left"><b>Mrs. Rita:</b> Oke deh Lina, makasih infonya! Skor chat kamu: <b>${waScore} / 15</b> 🎉</div>`;
+                document.getElementById("wa-footer").style.display = "none";
+                return;
+            }
+            document.getElementById("wa-counter").innerText = `Chat ${waIdx+1} / 15`;
+            document.getElementById("wa-body").innerHTML = `<div class="wa-bubble-left">${waChats[waIdx].q}</div>`;
+            document.getElementById("wa-btn0").innerText = waChats[waIdx].o[0];
+            document.getElementById("wa-btn1").innerText = waChats[waIdx].o[1];
+            document.getElementById("wa-btn0").disabled = false;
+            document.getElementById("wa-btn1").disabled = false;
+        }
+        function replyWA(c) {
+            document.getElementById("wa-btn0").disabled = true;
+            document.getElementById("wa-btn1").disabled = true;
+            const ok = (c === waChats[waIdx].a);
+            if(ok) { waScore++; addScore(1); }
+            document.getElementById("wa-body").innerHTML += `<div class="wa-bubble-right" style="border:2px solid ${ok ? 'var(--success)' : 'var(--danger)'};">${waChats[waIdx].o[c]} ${ok ? '✅' : '❌'}</div>`;
+            waIdx++; setTimeout(loadWA, 950);
+        }
+        loadWA();
+
+        // --- PAGE 8: MEMORY FLIP CARDS (BONUS) ---
+        const memPairs = [
+            {id: 1, txt: "👨‍🍳 Chef"}, {id: 1, txt: "🍽️ Restaurant"},
+            {id: 2, txt: "🧑‍🔬 Scientist"}, {id: 2, txt: "🧪 Laboratory"},
+            {id: 3, txt: "👩‍🌾 Farmer"}, {id: 3, txt: "🚜 Farm"},
+            {id: 4, txt: "🐾 Vet"}, {id: 4, txt: "🐶 Animals"},
+            {id: 5, txt: "🔧 Mechanic"}, {id: 5, txt: "🚗 Cars"},
+            {id: 6, txt: "👩‍🏫 Teacher"}, {id: 6, txt: "🏫 School"}
+        ].sort(() => Math.random() - 0.5);
+        const memGrid = document.getElementById("mem-grid");
+        let flippedCards = [], memMatched = 0;
+        memPairs.forEach((card, idx) => {
+            memGrid.innerHTML += `<div class="mem-card" id="mc_${idx}" data-id="${card.id}" data-txt="${card.txt}" onclick="flipMem(${idx})">❓</div>`;
+        });
+        function flipMem(idx) {
+            const el = document.getElementById(`mc_${idx}`);
+            if(el.classList.contains("flipped") || el.classList.contains("matched") || flippedCards.length === 2) return;
+            el.classList.add("flipped");
+            el.innerText = el.dataset.txt;
+            flippedCards.push(el);
+            if(flippedCards.length === 2) {
+                if(flippedCards[0].dataset.id === flippedCards[1].dataset.id) {
+                    flippedCards.forEach(c => c.classList.add("matched"));
+                    memMatched++; document.getElementById("mem-score").innerText = memMatched;
+                    flippedCards = [];
+                } else {
+                    setTimeout(() => {
+                        flippedCards.forEach(c => { c.classList.remove("flipped"); c.innerText = "❓"; });
+                        flippedCards = [];
+                    }, 800);
+                }
+            }
+        }
+
+        // --- PAGE 9: GAME A COFFEE SHOP RUSH (15 PTS) ---
+        const cfData = [
+            {q: "I am ___ doctor.", o: ["a", "an"], a: 0},
+            {q: "He is ___ engineer.", o: ["a", "an"], a: 1},
+            {q: "She is ___ artist.", o: ["a", "an"], a: 1},
+            {q: "They are ___ chefs.", o: ["a", "(kosong)"], a: 1},
+            {q: "She works ___ a hospital.", o: ["in", "on"], a: 0},
+            {q: "He works ___ a farm.", o: ["in", "on"], a: 1},
+            {q: "They work ___ construction sites.", o: ["in", "on"], a: 1},
+            {q: "A vet works ___ animals.", o: ["with", "in"], a: 0},
+            {q: "A chef works ___ food.", o: ["with", "on"], a: 0},
+            {q: "I am ___ actor.", o: ["a", "an"], a: 1},
+            {q: "We are ___ nurses.", o: ["a", "(kosong)"], a: 1},
+            {q: "He works ___ an office.", o: ["in", "on"], a: 0},
+            {q: "A gardener works ___ plants.", o: ["with", "in"], a: 0},
+            {q: "She is ___ dentist.", o: ["a", "an"], a: 0},
+            {q: "A judge works ___ people.", o: ["with", "on"], a: 0}
+        ];
+        let cfIdx = 0, cfScore = 0, cfTimer, cfLeft = 60;
+        function startCoffee() {
+            document.getElementById("btn-start-cf").style.display = "none";
+            document.getElementById("cf-ui").style.display = "block";
+            loadCoffee();
+        }
+        function loadCoffee() {
+            if(cfIdx >= cfData.length) {
+                document.getElementById("cf-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--success);">KAFE SUKSES! Skor: ${cfScore} / 15 ☕🎉</div>`;
+                return;
+            }
+            document.getElementById("cf-count").innerText = cfIdx + 1;
+            document.getElementById("cf-score").innerText = cfScore;
+            document.getElementById("cf-q").innerText = cfData[cfIdx].q;
+            document.getElementById("cf-opts").innerHTML = cfData[cfIdx].o.map((opt, i) => `<button class="cup-btn" onclick="ansCoffee(${i})">☕ ${opt}</button>`).join("");
+            cfLeft = 60; document.getElementById("cf-bar").style.width = "100%";
+            clearInterval(cfTimer);
+            cfTimer = setInterval(() => {
+                cfLeft--; document.getElementById("cf-bar").style.width = (cfLeft/60*100) + "%";
+                if(cfLeft <= 0) { clearInterval(cfTimer); ansCoffee(-1); }
+            }, 100);
+        }
+        function ansCoffee(c) {
+            clearInterval(cfTimer);
+            let btns = document.getElementById("cf-opts").children;
+            for(let b of btns) b.disabled = true;
+            if(c === cfData[cfIdx].a) { btns[c].classList.add("btn-correct"); cfScore++; addScore(1); }
+            else { if(c !== -1) btns[c].classList.add("btn-wrong"); btns[cfData[cfIdx].a].classList.add("btn-correct"); }
+            cfIdx++; setTimeout(loadCoffee, 950);
+        }
+
+        // --- PAGE 9: GAME B WALKIE-TALKIE PATROL (15 PTS) ---
+        const wtData = [
+            {q: "'Kepo' dalam bahasa Inggris:", o: ["Nosy", "Strict"], a: 0},
+            {q: "'Menguping' dalam bahasa Inggris:", o: ["Eavesdrop", "Renovate"], a: 0},
+            {q: "'Pekerjaan' dalam bahasa Inggris:", o: ["Occupation", "Habit"], a: 0},
+            {q: "'Pindah masuk rumah':", o: ["Move in", "Drop off"], a: 0},
+            {q: "Plural of 'businessman':", o: ["businessmen", "businessmans"], a: 0},
+            {q: "Plural of 'police officer':", o: ["police officers", "polices officer"], a: 0},
+            {q: "A farmer works ___.", o: ["outside", "inside"], a: 0},
+            {q: "A doctor works ___.", o: ["inside", "outside"], a: 0},
+            {q: "___ does your husband work?", o: ["Where", "Who"], a: 0},
+            {q: "___ is that new neighbor?", o: ["Who", "Where"], a: 0},
+            {q: "A scientist works in a ___.", o: ["laboratory", "theater"], a: 0},
+            {q: "A mechanic works with ___.", o: ["cars", "animals"], a: 0},
+            {q: "They ___ renovating the house.", o: ["are", "is"], a: 0},
+            {q: "He ___ a chef.", o: ["is", "are"], a: 0},
+            {q: "'Kebiasaan' dalam bahasa Inggris:", o: ["Habit", "Gossip"], a: 0}
+        ];
+        let wtIdx = 0, wtScore = 0, wtTimer, wtLeft = 70;
+        function startPatrol() {
+            document.getElementById("btn-start-wt").style.display = "none";
+            document.getElementById("wt-ui").style.display = "block";
+            loadPatrol();
+        }
+        function loadPatrol() {
+            if(wtIdx >= wtData.length) {
+                document.getElementById("wt-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--primary);">PATROLI SELESAI! Skor: ${wtScore} / 15 📻✨</div>`;
+                return;
+            }
+            document.getElementById("wt-count").innerText = wtIdx + 1;
+            document.getElementById("wt-score").innerText = wtScore;
+            document.getElementById("wt-q").innerText = wtData[wtIdx].q;
+            document.getElementById("wt-opts").innerHTML = wtData[wtIdx].o.map((opt, i) => `<button class="opt-btn" style="font-size:1.05em;" onclick="ansPatrol(${i})">${opt}</button>`).join("");
+            wtLeft = 70; document.getElementById("wt-bar").style.width = "100%";
+            clearInterval(wtTimer);
+            wtTimer = setInterval(() => {
+                wtLeft--; document.getElementById("wt-bar").style.width = (wtLeft/70*100) + "%";
+                if(wtLeft <= 0) { clearInterval(wtTimer); ansPatrol(-1); }
+            }, 100);
+        }
+        function ansPatrol(c) {
+            clearInterval(wtTimer);
+            let btns = document.getElementById("wt-opts").children;
+            for(let b of btns) b.disabled = true;
+            if(c === wtData[wtIdx].a) { btns[c].classList.add("btn-correct"); wtScore++; addScore(1); }
+            else { if(c !== -1) btns[c].classList.add("btn-wrong"); btns[wtData[wtIdx].a].classList.add("btn-correct"); }
+            wtIdx++; setTimeout(loadPatrol, 950);
+        }
+
+        // --- PAGE 10: FINAL SCORE ---
+        function calculateFinalScore() {
+            document.getElementById("final-score-display").innerText = `${window.globalScore} / 100`;
+            let msg = "";
+            if(window.globalScore >= 85) msg = "🏆 LUAR BIASA! Lina sudah jago banget bahas profesi & small talk dengan tetangga! 🏆";
+            else if(window.globalScore >= 70) msg = "🌟 BAGUS SEKALI! Ingat terus bedanya 'a/an' dan 'work in/on/with' ya! 🌟";
+            else msg = "💪 SEMANGAT LINA! Yuk review lagi halaman Grammar Core biar makin nempel! 💪";
+            document.getElementById("graduation-msg").innerText = msg;
+        }
+    </script>
+</body>
+</html>

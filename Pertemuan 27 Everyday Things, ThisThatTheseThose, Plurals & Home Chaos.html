@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eelite English - Meeting 27 (Everyday Things & Home Chaos)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1E3A8A; /* Navy Blue */
+            --secondary: #F59E0B; /* Amber Gold */
+            --accent: #0D9488; /* Deep Teal */
+            --danger: #E11D48; /* Rose Red */
+            --success: #16A34A; /* Green */
+            --dark: #0F172A;
+            --bg: #F8FAFC;
+            --text-dark: #1E293B;
+            --font-head: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text-dark); margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; line-height: 1.6; }
+
+        header { background: linear-gradient(135deg, var(--dark), var(--primary)); color: white; width: 100%; text-align: center; padding: 28px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 5px solid var(--secondary); box-sizing: border-box; }
+        header h1 { margin: 0; font-family: var(--font-head); font-size: 2.1em; letter-spacing: 1px; color: var(--secondary); }
+        header p { margin: 5px 0 0; font-size: 1.02em; opacity: 0.92; }
+
+        nav { display: flex; gap: 8px; margin: 20px 0; flex-wrap: wrap; justify-content: center; width: 95%; max-width: 1200px; }
+        button.nav-btn { background-color: white; border: 2px solid var(--primary); color: var(--primary); padding: 9px 13px; border-radius: 8px; font-size: 0.88em; cursor: pointer; transition: all 0.25s; font-weight: bold; font-family: var(--font-body); }
+        button.nav-btn:hover, button.nav-btn.active { background-color: var(--primary); color: white; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(30, 58, 138, 0.25); }
+
+        .page { display: none; width: 95%; max-width: 1000px; background: white; border-radius: 15px; padding: 32px; box-shadow: 0 10px 25px rgba(0,0,0,0.07); margin-bottom: 50px; border-top: 8px solid var(--secondary); animation: fadeIn 0.35s ease-out; box-sizing: border-box; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary); text-align: center; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; font-family: var(--font-head); font-size: 1.75em; margin-top: 0; text-transform: uppercase; }
+        h3 { color: var(--accent); margin-top: 26px; font-family: var(--font-head); font-size: 1.32em; }
+
+        .btn-submit { background: var(--secondary); color: var(--dark); border: none; padding: 12px 30px; border-radius: 8px; font-size: 1.02em; cursor: pointer; display: block; margin: 20px auto; font-weight: bold; font-family: var(--font-body); transition: 0.2s; box-shadow: 0 4px 6px rgba(245, 158, 11, 0.35); text-transform: uppercase; }
+        .btn-submit:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        .text-input { width: 100%; padding: 11px; border: 2px solid #CBD5E1; border-radius: 8px; font-family: var(--font-body); font-size: 1em; box-sizing: border-box; margin-bottom: 12px; transition: 0.25s; }
+        .text-input:focus { border-color: var(--primary); outline: none; background: #F8FAFC; }
+        select.q-drop { font-family: var(--font-body); padding: 7px 10px; border: 2px solid var(--primary); border-radius: 6px; font-weight: bold; outline: none; cursor: pointer; background: white; }
+
+        .q-row { background: #F8FAFC; padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 12px; }
+        .box-container { background: #FFFBEB; padding: 20px; border-radius: 12px; border-left: 5px solid var(--secondary); font-size: 1.03em; margin-bottom: 20px; }
+        .box-blue { background: #EFF6FF; border-left-color: var(--primary); }
+        .box-teal { background: #F0FDFA; border-left-color: var(--accent); }
+
+        .btn-correct { background-color: var(--success) !important; color: white !important; border-color: var(--success) !important; opacity: 1 !important; }
+        .btn-wrong { background-color: var(--danger) !important; color: white !important; border-color: var(--danger) !important; opacity: 1 !important; }
+        .opt-btn { padding: 9px 15px; margin: 4px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; font-family: var(--font-body); }
+        .opt-btn:hover:not(:disabled) { background: #EFF6FF; }
+
+        .floating-score { position: fixed; top: 18px; right: 18px; background: var(--secondary); color: var(--dark); padding: 10px 18px; border-radius: 25px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.25); font-size: 1.02em; }
+
+        /* P1: Game 1 - Laundry Basket Sorter */
+        .sorter-game { background: #EFF6FF; padding: 25px; border-radius: 15px; text-align: center; border: 4px solid var(--primary); }
+        .basket-row { display: flex; justify-content: center; gap: 25px; margin-top: 18px; flex-wrap: wrap; }
+        .basket-btn { background: white; border: 3px solid var(--primary); color: var(--primary); width: 210px; padding: 18px 12px; border-radius: 14px; font-weight: bold; font-size: 1.08em; cursor: pointer; transition: 0.2s; }
+        .basket-btn:hover { background: var(--primary); color: white; transform: translateY(-4px); }
+
+        /* P1: Game 2 - Rocket Launch */
+        .rocket-game { background: var(--dark); color: white; padding: 25px; border-radius: 15px; text-align: center; border: 4px solid var(--secondary); margin-top: 25px; }
+        .fuel-bar-bg { width: 80%; max-width: 500px; height: 22px; background: #334155; border-radius: 12px; margin: 12px auto; overflow: hidden; border: 2px solid white; }
+        .fuel-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--secondary), #4ADE80); transition: width 0.4s; }
+        .rocket-icon { font-size: 3em; display: inline-block; transition: transform 0.5s; }
+
+        /* P2: Grammar Table */
+        table.gram-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: white; border-radius: 8px; overflow: hidden; }
+        table.gram-table th { background: var(--primary); color: white; padding: 10px; text-align: left; }
+        table.gram-table td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; }
+
+        /* P3: Vocab Grid */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 13px; margin-top: 15px; }
+        .vocab-card { background: white; border: 2px solid var(--primary); border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: 0.25s; font-size: 1em; font-weight: bold; color: var(--primary); }
+        .vocab-card:hover { background: #EFF6FF; transform: translateY(-4px); }
+        .vocab-back { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.5); font-size: 0.87em; font-weight: normal; }
+        .vocab-card.revealed { background: var(--primary); color: white; }
+        .vocab-card.revealed .vocab-back { display: block; animation: fadeIn 0.25s; color: white; }
+
+        /* P5: Spin the Wheel */
+        .wheel-box { background: #F0FDFA; border: 4px dashed var(--accent); border-radius: 15px; padding: 25px; text-align: center; margin-top: 20px; }
+        .wheel-emoji { font-size: 4em; display: inline-block; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+        /* P6: Word Tile Unscramble */
+        .tile-area { background: white; border: 2px dashed var(--primary); padding: 12px; border-radius: 8px; min-height: 44px; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .word-tile { background: var(--primary); color: white; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.95em; user-select: none; transition: 0.2s; }
+        .word-tile:hover { background: var(--accent); }
+        .word-tile.used { opacity: 0.35; pointer-events: none; }
+
+        /* P7: Treasure Locks */
+        .treasure-game { background: #78350F; color: white; padding: 25px; border-radius: 15px; text-align: center; border: 5px solid var(--secondary); }
+        .locks-bar { font-size: 1.6em; letter-spacing: 6px; margin-bottom: 14px; }
+
+        /* P8: Messy Room Inspector */
+        .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-top: 15px; }
+        .clue-card { background: #FFFBEB; border: 2px solid var(--secondary); border-radius: 12px; padding: 16px; text-align: center; }
+        .clue-emoji { font-size: 2.5em; margin-bottom: 6px; }
+
+        /* P9: Timer Games */
+        .timer-container { text-align: center; background: white; padding: 25px; border-radius: 12px; border: 3px solid var(--primary); margin-bottom: 25px; }
+        .timer-bar-bg { width: 100%; background: #E2E8F0; height: 18px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .timer-bar-fill { width: 100%; background: var(--danger); height: 100%; transition: width 0.1s linear; }
+        .wire-btn { padding: 14px 26px; font-size: 1.05em; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; margin: 6px; color: white; transition: 0.2s; }
+        .wire-red { background: var(--danger); }
+        .wire-blue { background: var(--primary); }
+        .wire-btn:hover:not(:disabled) { transform: scale(1.05); }
+        .floor-display { font-size: 1.4em; font-weight: bold; color: var(--accent); background: #F0FDFA; display: inline-block; padding: 6px 18px; border-radius: 20px; border: 2px solid var(--accent); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-score" id="float-score">Points: 0 / 100</div>
+
+    <header>
+        <h1>🏠 EELITE ENGLISH - MEETING 27 🏠</h1>
+        <p>Unit 07-08: Everyday Things, This/That/These/Those, Plurals &amp; Home Chaos (90 Mins)</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showPage('page1')">1. Warm Up (2 Games) 🚀</button>
+        <button class="nav-btn" onclick="showPage('page2')">2. Grammar Core 📘</button>
+        <button class="nav-btn" onclick="showPage('page3')">3. 20 Vocab Cards 🃏</button>
+        <button class="nav-btn" onclick="showPage('page4')">4. Reading 📖</button>
+        <button class="nav-btn" onclick="showPage('page5')">5. Convo &amp; Wheel 🎡</button>
+        <button class="nav-btn" onclick="showPage('page6')">6. Scramble &amp; Rewrite 🧩</button>
+        <button class="nav-btn" onclick="showPage('page7')">7. 30 Mega Qs 🗝️</button>
+        <button class="nav-btn" onclick="showPage('page8')">8. Room Inspector 🔍</button>
+        <button class="nav-btn" onclick="showPage('page9')">9. Speed Rush (2 Games) 💣</button>
+        <button class="nav-btn" onclick="showPage('page10')" style="background: var(--dark); color: var(--secondary);">10. Final Score 🏆</button>
+    </nav>
+
+    <!-- PAGE 1: 2 NEW WARM UP GAMES (20 PTS) -->
+    <div id="page1" class="page active">
+        <h2>Warm Up: Sort &amp; Launch! 🧺🚀</h2>
+        <p style="text-align:center;">Mulai kelas dengan 2 game baru (Total 20 Poin) untuk review Pertemuan 26 dan pemanasan Singular/Plural!</p>
+
+        <!-- Game 1: Laundry Basket Sorter -->
+        <div class="sorter-game">
+            <h3 style="color: var(--primary); margin-top:0;">Game 1: Laundry Basket Sorter (10 Qs)</h3>
+            <p>Pilih keranjang yang tepat untuk melengkapi kalimat review Pertemuan 26 &amp; pengantar hari ini!</p>
+            <div style="font-weight:bold; color:var(--accent); margin-bottom:10px;">Tersortir Benar: <span id="srt-score">0</span> / 10</div>
+            <div id="srt-q" style="background:white; padding:15px; border-radius:10px; font-size:1.25em; font-weight:bold; border:2px solid var(--secondary);">Loading...</div>
+            <div class="basket-row">
+                <button class="basket-btn" id="bsk-0" onclick="pickBasket(0)">🧺 Basket A</button>
+                <button class="basket-btn" id="bsk-1" onclick="pickBasket(1)">🧺 Basket B</button>
+            </div>
+            <div id="srt-msg" style="height:26px; font-weight:bold; font-size:1.1em; margin-top:12px;"></div>
+        </div>
+
+        <!-- Game 2: Rocket Launch -->
+        <div class="rocket-game">
+            <h3 style="color: var(--secondary); margin-top:0;">Game 2: Rocket Launch - Singular vs Plural (10 Qs)</h3>
+            <p>Isi bahan bakar roket hingga 100% dengan memilih bentuk jamak (plural) atau <i>is/are</i> yang benar!</p>
+            <div class="rocket-icon" id="rocket-icon">🚀</div>
+            <div class="fuel-bar-bg"><div class="fuel-bar-fill" id="fuel-bar"></div></div>
+            <div style="font-weight:bold; margin-bottom:12px;">Fuel: <span id="rkt-score">0</span>0%</div>
+            <div id="rkt-q" style="background:white; color:var(--dark); padding:14px; border-radius:10px; font-size:1.22em; font-weight:bold; margin-bottom:14px;">Loading...</div>
+            <div>
+                <button class="opt-btn" id="rkt-0" onclick="fuelRocket(0)">Opt 1</button>
+                <button class="opt-btn" id="rkt-1" onclick="fuelRocket(1)">Opt 2</button>
+            </div>
+            <div id="rkt-msg" style="height:26px; font-weight:bold; font-size:1.1em; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: GRAMMAR CORE + 10 PTS QUICK CHECK -->
+    <div id="page2" class="page">
+        <h2>Grammar Core: Unit 08 &amp; Chaos Review 📘</h2>
+
+        <div class="box-container box-blue">
+            <h3 style="margin-top:0; color: var(--primary);">1. This / That / These / Those (Unit 08)</h3>
+            <table class="gram-table">
+                <tr><th>Jumlah</th><th>Dekat (Near)</th><th>Jauh (Far)</th><th>Contoh Kalimat</th></tr>
+                <tr><td><b>1 Benda (Singular + is)</b></td><td><b>This</b></td><td><b>That</b></td><td><b>This is</b> my laptop. / <b>That is</b> a coffee stain.</td></tr>
+                <tr><td><b>&gt;1 Benda (Plural + are)</b></td><td><b>These</b></td><td><b>Those</b></td><td><b>These are</b> my keys. / <b>Those are</b> your shoes.</td></tr>
+            </table>
+        </div>
+
+        <div class="box-container box-teal">
+            <h3 style="margin-top:0; color: var(--accent);">2. Aturan Ejaan Plural (Jamak) &amp; Possessive Pronouns</h3>
+            <ul>
+                <li><b>Kebanyakan benda (+s):</b> <i>book &rarr; books, key &rarr; keys, bottle &rarr; bottles</i>.</li>
+                <li><b>Akhiran -ch, -sh, -x (+es):</b> <i>watch &rarr; watches, brush &rarr; brushes, sandwich &rarr; sandwiches</i>.</li>
+                <li><b>Konsonan + y (ganti -ies):</b> <i>dictionary &rarr; dictionaries, diary &rarr; diaries</i>.</li>
+            </ul>
+            <p style="margin-top:12px;"><b>Determiner (sebelum benda) vs Possessive Pronoun (di akhir kalimat):</b></p>
+            <table class="gram-table">
+                <tr><th>Determiner + Noun</th><th>Noun + is/are + Pronoun</th></tr>
+                <tr><td>These are <b>my</b> keys.</td><td>These keys are <b>mine</b>.</td></tr>
+                <tr><td>That is <b>your</b> umbrella.</td><td>That umbrella is <b>yours</b>.</td></tr>
+                <tr><td>This is <b>his</b> watch. / <b>her</b> purse.</td><td>This watch is <b>his</b>. / This purse is <b>hers</b>.</td></tr>
+                <tr><td>Those are <b>our</b> bags. / <b>their</b> glasses.</td><td>Those bags are <b>ours</b>. / Those glasses are <b>theirs</b>.</td></tr>
+            </table>
+        </div>
+
+        <div class="box-container">
+            <h3 style="margin-top:0; color: var(--dark);">3. Review M14: Fokus ke Benda / Situasi (Beyond "I")</h3>
+            <p style="margin:0;">Saat rumah berantakan, tunjuk langsung bendanya! Jangan selalu mulai dengan "I":<br>
+            ✅ <i><b>These are</b> coffee stains on the sofa!</i> (Bukan: I stain the sofa)<br>
+            ✅ <i><b>That</b> laptop is <b>ruined</b> because the milk <b>spilled</b>!</i></p>
+        </div>
+
+        <h3>Quick Check: Plural &amp; Pronoun Check (10 Points) ⚡</h3>
+        <div id="p2-quick-container"></div>
+    </div>
+
+    <!-- PAGE 3: 20 VOCAB FLASHCARDS -->
+    <div id="page3" class="page">
+        <h2>20 Vocabulary Flashcards (Klik Kartu!) 🃏</h2>
+        <p style="text-align:center;">Gabungan kosakata <b>Unit 07 (Everyday Things)</b> dan review <b>Pertemuan 14 (Chaos &amp; Mess)</b>.</p>
+
+        <h3>Part 1: Everyday Things (Unit 07 - 12 Kata)</h3>
+        <div class="vocab-grid" id="vocab-things"></div>
+
+        <h3>Part 2: Describing Chaos at Home (Review M14 - 8 Kata)</h3>
+        <div class="vocab-grid" id="vocab-chaos"></div>
+    </div>
+
+    <!-- PAGE 4: READING & COMPREHENSION (5 PTS + OPEN ENDED) -->
+    <div id="page4" class="page">
+        <h2>Reading: Sunday Morning Chaos! 📖</h2>
+        <div class="box-container" style="background: white; border-left-color: var(--primary);">
+            <p>Last Sunday, the living room was in complete <b>chaos</b>. Lina walked downstairs and couldn't believe her eyes. The room was super <b>messy</b>, and the television was very <b>loud</b>.</p>
+            <p>"Whose things are on the floor?" Lina asked her family. She pointed near the sofa. "<b>These are</b> coffee <b>stains</b> on the white carpet! And <b>this is</b> a broken <b>umbrella</b>!" Her husband laughed nervously and said, "Sorry honey, the coffee <b>spilled</b> this morning. Those <b>keys</b> on the table are <b>mine</b>, too."</p>
+            <p>Then, Lina pointed across the room near the window. "What about <b>those</b> wet <b>notebooks</b> over there? Are they <b>yours</b>, Kevin?" Kevin answered, "No Mom, those notebooks are <b>hers</b>! They belong to Chloe." Suddenly, Lina smelled smoke from the kitchen. "Oh no! The soup <b>burned</b> on the stove, and my favorite pan is <b>ruined</b>! Cleaning this house is so <b>exhausting</b>!"</p>
+        </div>
+
+        <h3>Part A: True or False (5 Points) ✅❌</h3>
+        <div id="p4-tf-container"></div>
+
+        <h3>Part B: Open-Ended Discussion (Jawab Lisan / Tulis) ✍️</h3>
+        <p>1. What did Lina see on the white carpet near the sofa?</p>
+        <textarea class="text-input" rows="1" placeholder="She saw..."></textarea>
+        <p>2. Whose keys are on the table?</p>
+        <textarea class="text-input" rows="1" placeholder="Those keys are..."></textarea>
+        <p>3. Why was Lina's favorite pan ruined?</p>
+        <textarea class="text-input" rows="1" placeholder="Because the soup..."></textarea>
+        <p>4. <b>(Personal)</b> Which room in your house gets messy the fastest? Why?</p>
+        <textarea class="text-input" rows="2" placeholder="In my house, the ... is always messy because..."></textarea>
+        <button class="btn-submit" onclick="alert('Mantap! Yuk diskusikan jawabanmu bersama guru.')">Simpan Jawaban Reading</button>
+    </div>
+
+    <!-- PAGE 5: CONVERSATION & SPIN THE CHAOS WHEEL -->
+    <div id="page5" class="page">
+        <h2>Conversation &amp; Spin the Chaos Wheel 🎡</h2>
+        <div class="box-container box-blue">
+            <p><b style="color:var(--accent);">Lina:</b> Look at this living room! It is completely <b>messy</b>!</p>
+            <p><b style="color:var(--primary);">Husband:</b> What happened? Why are you upset?</p>
+            <p><b style="color:var(--accent);">Lina:</b> <b>These are</b> coffee <b>stains</b> on my magazine, and <b>this</b> wallet is wet!</p>
+            <p><b style="color:var(--primary);">Husband:</b> Oh no, the water <b>spilled</b>! Wait, is <b>that</b> laptop on the chair <b>yours</b>?</p>
+            <p><b style="color:var(--accent);">Lina:</b> No, <b>that</b> laptop is <b>his</b>—it belongs to our son. And <b>those</b> earphones on the floor are <b>yours</b>!</p>
+            <p><b style="color:var(--primary);">Husband:</b> Oops! Sorry, I will clean it up right now.</p>
+        </div>
+
+        <div class="wheel-box">
+            <h3 style="margin-top:0; color:var(--accent);">Speaking Game: Spin the Chaos Wheel! 🎡</h3>
+            <p>Klik tombol <b>SPIN</b> untuk memutar roda dan dapatkan skenario kekacauan rumah untuk diperankan bersama guru!</p>
+            <div class="wheel-emoji" id="wheel-emoji">🎡</div>
+            <button class="btn-submit" style="background: var(--accent); color: white;" onclick="spinWheel()">PUTAR RODA! (SPIN)</button>
+            <div id="wheel-result" style="display:none; background:white; padding:18px; border-radius:12px; border:2px solid var(--primary); font-size:1.15em; font-weight:bold; color:var(--primary); margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: CLICK-TO-UNSCRAMBLE & REWRITE (5 PTS + WRITING) -->
+    <div id="page6" class="page">
+        <h2>Sentence Lab: Unscramble &amp; Rewrite 🧩</h2>
+
+        <h3>Part A: Click-to-Unscramble (5 Points)</h3>
+        <p>Klik kata-kata di bawah ini secara berurutan untuk menyusun kalimat yang benar! Klik <i>Reset</i> jika salah pilih.</p>
+        <div id="unscramble-container"></div>
+
+        <h3>Part B: Rewrite! Ubah Determiner menjadi Possessive Pronoun ✍️</h3>
+        <p>Contoh: <i>These are my keys.</i> &rarr; <b>These keys are mine.</b></p>
+        <div class="q-row">1. This is your umbrella. &rarr; <input type="text" class="text-input" placeholder="This umbrella..." style="margin-top:6px;"></div>
+        <div class="q-row">2. Those are her sunglasses. &rarr; <input type="text" class="text-input" placeholder="Those sunglasses..." style="margin-top:6px;"></div>
+        <div class="q-row">3. That is his watch. &rarr; <input type="text" class="text-input" placeholder="That watch..." style="margin-top:6px;"></div>
+        <div class="q-row">4. These are our passports. &rarr; <input type="text" class="text-input" placeholder="These passports..." style="margin-top:6px;"></div>
+        <div class="q-row">5. Those are their notebooks. &rarr; <input type="text" class="text-input" placeholder="Those notebooks..." style="margin-top:6px;"></div>
+        <button class="btn-submit" onclick="alert('Hebat! Tunjukkan hasil perubahan kalimatmu ke guru ya.')">Cek Bersama Guru</button>
+    </div>
+
+    <!-- PAGE 7: 30 MEGA QUESTIONS DRILL (30 PTS) -->
+    <div id="page7" class="page">
+        <h2>The 30 Mega Questions Drill 🗝️</h2>
+        <p style="text-align:center;">Selesaikan 3 bagian latihan intensif ini (Total 30 Poin).</p>
+
+        <h3 style="background: var(--primary); color: white; padding: 10px 15px; border-radius: 8px;">Part A: 10 Multiple Choice - This/That/These/Those (10 Pts)</h3>
+        <div id="p7-abcd-container"></div>
+
+        <h3 style="background: var(--accent); color: white; padding: 10px 15px; border-radius: 8px; margin-top: 28px;">Part B: 10 Dropdowns - Determiners vs Pronouns (10 Pts)</h3>
+        <div id="p7-drop-container"></div>
+
+        <h3 style="background: #78350F; color: var(--secondary); padding: 10px 15px; border-radius: 8px; margin-top: 28px;">Part C: Treasure Chest Locks - Plurals &amp; Chaos (10 Pts)</h3>
+        <div class="treasure-game">
+            <div class="locks-bar" id="locks-bar">🔒🔒🔒🔒🔒🔒🔒🔒🔒🔒</div>
+            <div style="font-weight:bold; color:var(--secondary); margin-bottom:10px;">Gembok Terbuka: <span id="tr-score">0</span> / 10</div>
+            <div id="tr-q" style="background:white; color:var(--dark); padding:14px; border-radius:10px; font-size:1.2em; font-weight:bold; margin-bottom:14px;">Loading...</div>
+            <div>
+                <button class="opt-btn" id="tr-0" onclick="unlockChest(0)">Opt 1</button>
+                <button class="opt-btn" id="tr-1" onclick="unlockChest(1)">Opt 2</button>
+            </div>
+            <div id="tr-msg" style="height:26px; font-weight:bold; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- PAGE 8: MESSY ROOM INSPECTOR & WRITING -->
+    <div id="page8" class="page">
+        <h2>Messy Room Inspector &amp; Writing 🔍✍️</h2>
+        <p style="text-align:center;">Kamu adalah detektif kebersihan! Periksa 6 barang berantakan di bawah ini dan pilih kalimat bahasa Inggris yang paling tepat (Bonus Game!).</p>
+
+        <div class="room-grid" id="room-grid"></div>
+
+        <h3 style="margin-top: 35px;">Writing Challenge: Laporan Rumah Berantakan ✍️</h3>
+        <div class="box-container box-teal">
+            <p style="margin:0;">Bayangkan kamu pulang belanja dan melihat ruang tamu sangat berantakan. Tulis 1 paragraf (minimal 5 kalimat) yang mencakup:</p>
+            <ul style="margin-bottom:0;">
+                <li>Minimal 2 kata tunjuk (<i>This, That, These, Those</i>).</li>
+                <li>Minimal 2 nama benda (<i>keys, laptop, umbrella, sunglasses, notebook, dll.</i>).</li>
+                <li>Minimal 2 kata sifat/kejadian Chaos (<i>messy, stain, spilled, ruined, loud, exhausting</i>).</li>
+                <li>Minimal 1 Possessive Pronoun (<i>mine, yours, his, hers</i>).</li>
+            </ul>
+        </div>
+        <textarea class="text-input" rows="6" placeholder="Today my living room is in chaos! These are..."></textarea>
+        <button class="btn-submit" onclick="alert('Luar biasa! Sekarang bacakan laporanmu dengan ekspresi kesal tapi elegan di depan guru!')">Simpan Laporan</button>
+    </div>
+
+    <!-- PAGE 9: 2 NEW SPEED RUSH TIMER GAMES (30 PTS) -->
+    <div id="page9" class="page">
+        <h2>Speed Rush: Defuse &amp; Escape! 💣🛗</h2>
+        <p style="text-align:center;">Dua game timer baru untuk melatih refleks cepat (Total 30 Poin)!</p>
+
+        <!-- Game A: Bomb Defusal (15 Qs) -->
+        <div class="timer-container" style="background: #FFF1F2; border-color: var(--danger);">
+            <h3 style="color: var(--danger); margin-top:0;">Game A: Bomb Defusal 💣 (15 Qs - 6 Detik)</h3>
+            <p>Potong kabel <b>MERAH</b> atau <b>BIRU</b> yang berisi jawaban benar sebelum bom meledak!</p>
+            <button id="btn-start-bmb" class="btn-submit" style="background: var(--danger); color: white;" onclick="startBomb()">Mulai Jinakkan Bom!</button>
+            <div id="bmb-ui" style="display:none;">
+                <div style="font-size:1.15em; font-weight:bold;">Kabel: <span id="bmb-count">1</span>/15 | Poin: <span id="bmb-score">0</span></div>
+                <div class="timer-bar-bg"><div id="bmb-bar" class="timer-bar-fill"></div></div>
+                <div id="bmb-q" style="font-size:1.3em; font-weight:bold; margin: 16px 0; min-height: 50px;">Loading...</div>
+                <div id="bmb-opts"></div>
+            </div>
+        </div>
+
+        <!-- Game B: Elevator Escape (15 Qs) -->
+        <div class="timer-container" style="background: #F0FDFA; border-color: var(--accent);">
+            <h3 style="color: var(--accent); margin-top:0;">Game B: Elevator Escape 🛗 (15 Qs - 7 Detik)</h3>
+            <p>Jawab cepat untuk membawa lift naik dari Lantai 1 sampai Lantai 15!</p>
+            <button id="btn-start-elv" class="btn-submit" style="background: var(--accent); color: white;" onclick="startElevator()">Masuk Lift!</button>
+            <div id="elv-ui" style="display:none;">
+                <div class="floor-display">🛗 Lantai: <span id="elv-floor">1</span> / 15 | Poin: <span id="elv-score">0</span></div>
+                <div class="timer-bar-bg"><div id="elv-bar" class="timer-bar-fill" style="background: var(--accent);"></div></div>
+                <div id="elv-q" style="font-size:1.3em; font-weight:bold; margin: 16px 0; min-height: 50px;">Loading...</div>
+                <div id="elv-opts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 10: FINAL SCORE -->
+    <div id="page10" class="page" style="text-align:center;">
+        <h2>🏆 Meeting 27 Final Score 🏆</h2>
+        <p style="font-size: 1.15em;">Kerja bagus, Lina! Kamu sudah menaklukkan Unit 07-08 dan review Home Chaos!</p>
+        <div style="background: var(--dark); color: var(--secondary); padding: 38px; border-radius: 20px; margin: 25px 0; border: 5px solid var(--secondary);">
+            <div style="font-size: 1.25em; text-transform: uppercase; letter-spacing: 2px;">Total Skor Pertemuan 27</div>
+            <div style="font-size: 4.5em; font-weight: bold; font-family: var(--font-head); margin: 15px 0;" id="final-score-display">0 / 100</div>
+            <div id="graduation-msg" style="font-size: 1.3em; color: white;">Klik tombol di bawah untuk melihat hasil akhirmu!</div>
+        </div>
+        <button class="btn-submit" style="font-size: 1.25em; padding: 15px 38px;" onclick="calculateFinalScore()">🎉 REVEAL MY SCORE! 🎉</button>
+    </div>
+
+    <script>
+        // --- GLOBAL SCORE ---
+        window.globalScore = 0;
+        function addScore(pts) {
+            window.globalScore += pts;
+            document.getElementById("float-score").innerText = `Points: ${window.globalScore} / 100`;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(pageId)) btn.classList.add('active');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        // --- PAGE 1: GAME 1 LAUNDRY SORTER (10 PTS) ---
+        const srtData = [
+            {q: "(Review M26) My ___ progress is great.", o: ["son's", "sons"], a: 0},
+            {q: "(Review M26) She is my daughter. ___ bag is pink.", o: ["His", "Her"], a: 1},
+            {q: "(Review M26) We visited my ___ house (orang tua).", o: ["parents'", "parents's"], a: 0},
+            {q: "___ is my wallet (1 benda, dekat).", o: ["This", "These"], a: 0},
+            {q: "___ are my keys (banyak, dekat).", o: ["This", "These"], a: 1},
+            {q: "___ is your umbrella (1 benda, jauh).", o: ["That", "Those"], a: 0},
+            {q: "___ are her sunglasses (banyak, jauh).", o: ["That", "Those"], a: 1},
+            {q: "The living room is very ___ (berantakan).", o: ["messy", "loud"], a: 0},
+            {q: "There is a coffee ___ on the sofa.", o: ["stain", "burned"], a: 0},
+            {q: "The milk ___ on the floor.", o: ["spilled", "exhausting"], a: 0}
+        ];
+        let srtIdx = 0, srtScore = 0;
+        function loadSorter() {
+            if(srtIdx >= srtData.length) {
+                document.getElementById("srt-q").innerText = "Semua cucian tersortir rapi! 🧺✨";
+                document.querySelector(".basket-row").style.display = "none";
+                return;
+            }
+            document.getElementById("srt-q").innerText = `${srtIdx+1}. ${srtData[srtIdx].q}`;
+            document.getElementById("bsk-0").innerText = `🧺 ${srtData[srtIdx].o[0]}`;
+            document.getElementById("bsk-1").innerText = `🧺 ${srtData[srtIdx].o[1]}`;
+            document.getElementById("srt-msg").innerText = "";
+        }
+        function pickBasket(c) {
+            if(c === srtData[srtIdx].a) {
+                srtScore++; addScore(1);
+                document.getElementById("srt-score").innerText = srtScore;
+                document.getElementById("srt-msg").innerText = "Tepat! ✅";
+                document.getElementById("srt-msg").style.color = "var(--success)";
+            } else {
+                document.getElementById("srt-msg").innerText = "Salah keranjang! ❌";
+                document.getElementById("srt-msg").style.color = "var(--danger)";
+            }
+            srtIdx++; setTimeout(loadSorter, 800);
+        }
+        loadSorter();
+
+        // --- PAGE 1: GAME 2 ROCKET LAUNCH (10 PTS) ---
+        const rktData = [
+            {q: "Plural of 'watch':", o: ["watchs", "watches"], a: 1},
+            {q: "Plural of 'brush':", o: ["brushes", "brushs"], a: 0},
+            {q: "Plural of 'dictionary':", o: ["dictionarys", "dictionaries"], a: 1},
+            {q: "Plural of 'sandwich':", o: ["sandwiches", "sandwichs"], a: 0},
+            {q: "Plural of 'key':", o: ["keys", "keies"], a: 0},
+            {q: "These ___ my laptops.", o: ["is", "are"], a: 1},
+            {q: "That ___ a coffee stain.", o: ["is", "are"], a: 0},
+            {q: "Those ___ your passports.", o: ["is", "are"], a: 1},
+            {q: "This ___ my toothbrush.", o: ["is", "are"], a: 0},
+            {q: "Plural of 'diary':", o: ["diaries", "diarys"], a: 0}
+        ];
+        let rktIdx = 0, rktScore = 0;
+        function loadRocket() {
+            if(rktIdx >= rktData.length) {
+                document.getElementById("rkt-q").innerText = "ROKET MELUNCUR! 🚀🌌";
+                document.getElementById("rocket-icon").style.transform = "translateY(-20px) scale(1.3)";
+                document.getElementById("rkt-0").style.display = "none";
+                document.getElementById("rkt-1").style.display = "none";
+                return;
+            }
+            document.getElementById("rkt-q").innerText = `${rktIdx+1}. ${rktData[rktIdx].q}`;
+            document.getElementById("rkt-0").innerText = rktData[rktIdx].o[0];
+            document.getElementById("rkt-1").innerText = rktData[rktIdx].o[1];
+            document.getElementById("rkt-msg").innerText = "";
+        }
+        function fuelRocket(c) {
+            if(c === rktData[rktIdx].a) {
+                rktScore++; addScore(1);
+                document.getElementById("rkt-score").innerText = rktScore;
+                document.getElementById("fuel-bar").style.width = (rktScore * 10) + "%";
+                document.getElementById("rkt-msg").innerText = "Fuel +10%! 🔥";
+                document.getElementById("rkt-msg").style.color = "#4ADE80";
+            } else {
+                document.getElementById("rkt-msg").innerText = "Mesin tersendat! ❌";
+                document.getElementById("rkt-msg").style.color = "#FB7185";
+            }
+            rktIdx++; setTimeout(loadRocket, 800);
+        }
+        loadRocket();
+
+        // --- PAGE 2: QUICK CHECK (10 PTS) ---
+        const p2Quick = [
+            {t: "1. These keys are ", o: ["my", "mine"], a: "mine", t2: "."},
+            {t: "2. That is ", o: ["her", "hers"], a: "her", t2: " umbrella."},
+            {t: "3. Those watches are ", o: ["your", "yours"], a: "yours", t2: "."},
+            {t: "4. ", o: ["This", "These"], a: "These", t2: " are coffee stains."},
+            {t: "5. ", o: ["That", "Those"], a: "That", t2: " is my laptop over there."},
+            {t: "6. I have two ", o: ["hairbrushs", "hairbrushes"], a: "hairbrushes", t2: "."},
+            {t: "7. Those passports are ", o: ["our", "ours"], a: "ours", t2: "."},
+            {t: "8. This is ", o: ["their", "theirs"], a: "their", t2: " messy room."},
+            {t: "9. The soup ", o: ["burned", "burning"], a: "burned", t2: " on the stove."},
+            {t: "10. Those notebooks are ", o: ["her", "hers"], a: "hers", t2: "."}
+        ];
+        const p2Cont = document.getElementById("p2-quick-container");
+        p2Quick.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            p2Cont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select> ${item.t2}</div>`;
+        });
+        function checkDropScore(sel, ans) {
+            sel.disabled = true;
+            if(sel.value === ans) { sel.classList.add("btn-correct"); addScore(1); }
+            else {
+                sel.classList.add("btn-wrong");
+                setTimeout(() => { sel.value = ans; sel.classList.remove("btn-wrong"); sel.classList.add("btn-correct"); }, 900);
+            }
+        }
+
+        // --- PAGE 3: 20 VOCAB FLASHCARDS ---
+        const thingsVocab = [
+            ["Wallet / Purse", "Dompet", "This is my wallet."],
+            ["Keys", "Kunci-kunci", "Those keys are mine."],
+            ["Umbrella", "Payung", "That umbrella is wet."],
+            ["Sunglasses", "Kacamata hitam", "These sunglasses are hers."],
+            ["Watch", "Jam tangan", "He has two watches."],
+            ["Passport", "Paspor", "These passports are ours."],
+            ["Earphones", "Earphone", "Those earphones are tangled."],
+            ["Laptop", "Laptop", "That laptop is ruined!"],
+            ["Notebook", "Buku catatan", "These notebooks are messy."],
+            ["Toothbrush", "Sikat gigi", "I bought three toothbrushes."],
+            ["Mirror", "Cermin", "That mirror is dirty."],
+            ["Hairbrush", "Sisir rambut", "This hairbrush is yours."]
+        ];
+        const chaosVocab = [
+            ["Messy", "Berantakan", "The bedroom is very messy."],
+            ["Stain", "Noda", "These are coffee stains."],
+            ["Spilled", "Tumpah", "The milk spilled on the floor."],
+            ["Ruined", "Hancur / Rusak parah", "My white sofa is ruined!"],
+            ["Burned", "Gosong", "The soup burned on the stove."],
+            ["Chaos", "Kekacauan", "The house is in complete chaos."],
+            ["Loud", "Berisik", "The TV is too loud!"],
+            ["Exhausting", "Sangat melelahkan", "Cleaning this room is exhausting."]
+        ];
+        function renderVocab(list, targetId) {
+            const el = document.getElementById(targetId);
+            list.forEach(v => {
+                el.innerHTML += `<div class="vocab-card" onclick="this.classList.toggle('revealed')">${v[0]}<div class="vocab-back"><b>Arti:</b> ${v[1]}<br><i>"${v[2]}"</i></div></div>`;
+            });
+        }
+        renderVocab(thingsVocab, "vocab-things");
+        renderVocab(chaosVocab, "vocab-chaos");
+
+        // --- PAGE 4: READING TRUE/FALSE (5 PTS) ---
+        const p4Tf = [
+            {q: "1. The living room was very clean on Sunday morning.", a: false},
+            {q: "2. There were coffee stains on the white carpet.", a: true},
+            {q: "3. The keys on the table belong to Lina's husband.", a: true},
+            {q: "4. The wet notebooks near the window belong to Kevin.", a: false},
+            {q: "5. Lina's favorite pan was ruined because the soup burned.", a: true}
+        ];
+        const p4Cont = document.getElementById("p4-tf-container");
+        p4Tf.forEach((item, idx) => {
+            p4Cont.innerHTML += `<div class="q-row"><b>${item.q}</b><br>
+                <button class="opt-btn" id="p4_${idx}_t" onclick="checkP4(${idx}, true, ${item.a})">✅ TRUE</button>
+                <button class="opt-btn" id="p4_${idx}_f" onclick="checkP4(${idx}, false, ${item.a})">❌ FALSE</button>
+            </div>`;
+        });
+        function checkP4(idx, guess, ans) {
+            let bt = document.getElementById(`p4_${idx}_t`), bf = document.getElementById(`p4_${idx}_f`);
+            bt.disabled = true; bf.disabled = true;
+            if(guess === ans) { (guess ? bt : bf).classList.add("btn-correct"); addScore(1); }
+            else { (guess ? bt : bf).classList.add("btn-wrong"); (ans ? bt : bf).classList.add("btn-correct"); }
+        }
+
+        // --- PAGE 5: SPIN THE CHAOS WHEEL ---
+        const wheelScenarios = [
+            "Skenario 1: Kopi tumpah di meja dekat laptop suamimu! Tunjuk noda kopi dan laptopnya menggunakan 'These are...' dan 'That laptop is yours!'.",
+            "Skenario 2: Kamu mau pergi ke mall, tapi kunci mobil, dompet, dan kacamata hitammu hilang di ruang tamu yang berantakan. Tanya anakmu sambil menunjuk barang-barang di sekitar!",
+            "Skenario 3: Ruang keluarga berantakan penuh buku catatan dan mainan anak. Minta anakmu merapikannya dengan menunjuk barang yang dekat (these) dan jauh (those).",
+            "Skenario 4: Kamu sedang berkemas untuk liburan ke Singapura, tapi paspor dan payung tercampur dengan milik suami. Bedakan mana yang 'mine' dan mana yang 'his'!",
+            "Skenario 5: Dapur penuh asap karena masakan gosong dan susu tumpah! Jelaskan situasinya ke suamimu TANPA memakai awalan 'I' (gunakan: The soup burned, The milk spilled)."
+        ];
+        let wheelDeg = 0;
+        function spinWheel() {
+            wheelDeg += 720 + Math.floor(Math.random() * 360);
+            document.getElementById("wheel-emoji").style.transform = `rotate(${wheelDeg}deg)`;
+            const pick = wheelScenarios[Math.floor(Math.random() * wheelScenarios.length)];
+            setTimeout(() => {
+                const res = document.getElementById("wheel-result");
+                res.style.display = "block";
+                res.innerText = pick;
+            }, 700);
+        }
+
+        // --- PAGE 6: CLICK-TO-UNSCRAMBLE (5 PTS) ---
+        const unscrambleData = [
+            {words: ["stains.", "are", "coffee", "These"], ans: "These are coffee stains."},
+            {words: ["mine.", "keys", "are", "Those"], ans: "Those keys are mine."},
+            {words: ["ruined.", "is", "laptop", "That"], ans: "That laptop is ruined."},
+            {words: ["hers.", "sunglasses", "are", "These"], ans: "These sunglasses are hers."},
+            {words: ["spilled.", "milk", "The"], ans: "The milk spilled."}
+        ];
+        const unscCont = document.getElementById("unscramble-container");
+        unscrambleData.forEach((item, idx) => {
+            let tilesHtml = item.words.map((w, wIdx) => `<span class="word-tile" id="ut_${idx}_${wIdx}" onclick="pickTile(${idx}, ${wIdx}, '${w}')">${w}</span>`).join("");
+            unscCont.innerHTML += `<div class="q-row" id="urow_${idx}">
+                <b>Soal ${idx+1}:</b>
+                <div class="tile-area" id="uans_${idx}"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">${tilesHtml}</div>
+                <button class="opt-btn" onclick="checkUnscramble(${idx})">Cek Kalimat</button>
+                <button class="opt-btn" style="border-color:#94A3B8; color:#475569;" onclick="resetUnscramble(${idx})">Reset</button>
+                <span id="umsg_${idx}" style="font-weight:bold; margin-left:10px;"></span>
+            </div>`;
+        });
+        const userBuild = [[], [], [], [], []];
+        function pickTile(qIdx, wIdx, word) {
+            document.getElementById(`ut_${qIdx}_${wIdx}`).classList.add("used");
+            userBuild[qIdx].push(word);
+            document.getElementById(`uans_${qIdx}`).innerHTML = userBuild[qIdx].map(w => `<span class="word-tile" style="background:var(--accent); pointer-events:none;">${w}</span>`).join("");
+        }
+        function resetUnscramble(qIdx) {
+            userBuild[qIdx] = [];
+            document.getElementById(`uans_${qIdx}`).innerHTML = "";
+            document.querySelectorAll(`#urow_${qIdx} .word-tile`).forEach(t => t.classList.remove("used"));
+            document.getElementById(`umsg_${qIdx}`).innerText = "";
+        }
+        function checkUnscramble(qIdx) {
+            const built = userBuild[qIdx].join(" ");
+            const msg = document.getElementById(`umsg_${qIdx}`);
+            if(built === unscrambleData[qIdx].ans) {
+                msg.innerText = "Benar! ✅ (+1 Poin)"; msg.style.color = "var(--success)";
+                document.querySelectorAll(`#urow_${qIdx} button`).forEach(b => b.disabled = true);
+                addScore(1);
+            } else {
+                msg.innerText = "Belum tepat, coba klik Reset! ❌"; msg.style.color = "var(--danger)";
+            }
+        }
+
+        // --- PAGE 7: 30 MEGA QUESTIONS (30 PTS) ---
+        const p7Abcd = [
+            {q: "1. ___ is my new watch (dekat).", opts: ["This", "That", "These"], a: 0},
+            {q: "2. ___ are my husband's keys over there (jauh).", opts: ["This", "These", "Those"], a: 2},
+            {q: "3. ___ is a big stain on the sofa (jauh).", opts: ["That", "Those", "These"], a: 0},
+            {q: "4. ___ are our passports right here (dekat).", opts: ["This", "These", "Those"], a: 1},
+            {q: "5. ___ sunglasses are very expensive.", opts: ["This", "That", "These"], a: 2},
+            {q: "6. ___ umbrella is broken.", opts: ["These", "Those", "That"], a: 2},
+            {q: "7. Look at ___ messy notebooks on the table!", opts: ["this", "that", "those"], a: 2},
+            {q: "8. ___ wallet is mine.", opts: ["This", "These", "Those"], a: 0},
+            {q: "9. Are ___ your earphones?", opts: ["this", "that", "these"], a: 2},
+            {q: "10. Is ___ your hairbrush?", opts: ["that", "these", "those"], a: 0}
+        ];
+        const p7ACont = document.getElementById("p7-abcd-container");
+        p7Abcd.forEach((item, idx) => {
+            let btns = item.opts.map((o, oIdx) => `<button class="opt-btn" id="p7a_${idx}_${oIdx}" onclick="checkP7A(${idx},${oIdx},${item.a},${item.opts.length})">${o}</button>`).join("");
+            p7ACont.innerHTML += `<div class="q-row"><b>${item.q}</b><br>${btns}</div>`;
+        });
+        function checkP7A(qIdx, oIdx, aIdx, len) {
+            for(let i=0; i<len; i++) document.getElementById(`p7a_${qIdx}_${i}`).disabled = true;
+            if(oIdx === aIdx) { document.getElementById(`p7a_${qIdx}_${oIdx}`).classList.add("btn-correct"); addScore(1); }
+            else {
+                document.getElementById(`p7a_${qIdx}_${oIdx}`).classList.add("btn-wrong");
+                document.getElementById(`p7a_${qIdx}_${aIdx}`).classList.add("btn-correct");
+            }
+        }
+
+        const p7Drop = [
+            {t: "11. This is ", o: ["my", "mine"], a: "my", t2: " mirror."},
+            {t: "12. This mirror is ", o: ["my", "mine"], a: "mine", t2: "."},
+            {t: "13. Those are ", o: ["her", "hers"], a: "her", t2: " toothbrushes."},
+            {t: "14. Those toothbrushes are ", o: ["her", "hers"], a: "hers", t2: "."},
+            {t: "15. That laptop is ", o: ["your", "yours"], a: "yours", t2: "."},
+            {t: "16. That is ", o: ["your", "yours"], a: "your", t2: " laptop."},
+            {t: "17. These bags are ", o: ["our", "ours"], a: "ours", t2: "."},
+            {t: "18. These are ", o: ["our", "ours"], a: "our", t2: " bags."},
+            {t: "19. Those messy toys are ", o: ["their", "theirs"], a: "theirs", t2: "."},
+            {t: "20. That watch is ", o: ["his", "he"], a: "his", t2: "."}
+        ];
+        const p7BCont = document.getElementById("p7-drop-container");
+        p7Drop.forEach(item => {
+            let opts = `<option value="">-Pilih-</option>` + item.o.map(x => `<option value="${x}">${x}</option>`).join("");
+            p7BCont.innerHTML += `<div class="q-row">${item.t} <select class="q-drop" onchange="checkDropScore(this, '${item.a}')">${opts}</select> ${item.t2}</div>`;
+        });
+
+        // Part C: Treasure Chest Locks (10 Pts)
+        const trData = [
+            {q: "Bentuk jamak (plural) dari 'watch':", o: ["watches", "watchs"], a: 0},
+            {q: "Bentuk jamak dari 'dictionary':", o: ["dictionaries", "dictionarys"], a: 0},
+            {q: "Bentuk jamak dari 'brush':", o: ["brushs", "brushes"], a: 1},
+            {q: "Arti dari 'Stain':", o: ["Noda", "Berisik"], a: 0},
+            {q: "Arti dari 'Ruined':", o: ["Segar", "Hancur / Rusak"], a: 1},
+            {q: "Arti dari 'Exhausting':", o: ["Melelahkan", "Menghibur"], a: 0},
+            {q: "The milk ___ on the carpet.", o: ["spilled", "burned"], a: 0},
+            {q: "The soup ___ on the stove.", o: ["spilled", "burned"], a: 1},
+            {q: "Bentuk jamak dari 'bottle':", o: ["bottles", "bottlees"], a: 0},
+            {q: "Bentuk jamak dari 'sandwich':", o: ["sandwiches", "sandwichs"], a: 0}
+        ];
+        let trIdx = 0, trScore = 0;
+        function loadTreasure() {
+            if(trIdx >= trData.length) {
+                document.getElementById("tr-q").innerText = "PETI HARTA KARUN TERBUKA! 💎👑";
+                document.getElementById("tr-0").style.display = "none";
+                document.getElementById("tr-1").style.display = "none";
+                return;
+            }
+            document.getElementById("tr-q").innerText = `${trIdx+1}. ${trData[trIdx].q}`;
+            document.getElementById("tr-0").innerText = trData[trIdx].o[0];
+            document.getElementById("tr-1").innerText = trData[trIdx].o[1];
+            document.getElementById("tr-msg").innerText = "";
+        }
+        function unlockChest(c) {
+            if(c === trData[trIdx].a) {
+                trScore++; addScore(1);
+                document.getElementById("tr-score").innerText = trScore;
+                document.getElementById("locks-bar").innerText = "🔓".repeat(trScore) + "🔒".repeat(10 - trScore);
+                document.getElementById("tr-msg").innerText = "Gembok Terbuka! 🔓✅";
+                document.getElementById("tr-msg").style.color = "#4ADE80";
+            } else {
+                document.getElementById("tr-msg").innerText = "Kunci Salah! 🔒❌";
+                document.getElementById("tr-msg").style.color = "#FDA4AF";
+            }
+            trIdx++; setTimeout(loadTreasure, 800);
+        }
+        loadTreasure();
+
+        // --- PAGE 8: MESSY ROOM INSPECTOR (BONUS) ---
+        const clues = [
+            {e: "☕🛋️", t: "Ada 3 noda kopi di sofa dekatmu:", o: ["These are coffee stains.", "This is coffee stains."], a: 0},
+            {e: "🔑🔑", t: "Kunci-kunci di meja jauh sana milikmu:", o: ["Those keys are yours.", "That keys are your."], a: 0},
+            {e: "💻💧", t: "Laptop di dekatmu rusak kena air:", o: ["This laptop is ruined.", "These laptop is ruined."], a: 0},
+            {e: "🕶️", t: "Kacamata hitam di tanganmu milik anak perempuanmu:", o: ["These sunglasses are hers.", "This sunglasses are her."], a: 0},
+            {e: "🍲🔥", t: "Sup di dapur gosong (tanpa pakai 'I'):", o: ["The soup burned.", "I burned the soup."], a: 0},
+            {e: "📺🔊", t: "TV di ruang tamu sangat berisik:", o: ["The TV is very loud.", "The TV is very messy."], a: 0}
+        ];
+        const roomGrid = document.getElementById("room-grid");
+        clues.forEach((c, idx) => {
+            roomGrid.innerHTML += `<div class="clue-card">
+                <div class="clue-emoji">${c.e}</div>
+                <p style="font-weight:bold; margin:6px 0 12px;">${c.t}</p>
+                <button class="opt-btn" id="cl_${idx}_0" onclick="checkClue(${idx},0,${c.a})">${c.o[0]}</button><br>
+                <button class="opt-btn" id="cl_${idx}_1" onclick="checkClue(${idx},1,${c.a})">${c.o[1]}</button>
+            </div>`;
+        });
+        function checkClue(idx, pick, ans) {
+            document.getElementById(`cl_${idx}_0`).disabled = true;
+            document.getElementById(`cl_${idx}_1`).disabled = true;
+            if(pick === ans) document.getElementById(`cl_${idx}_${pick}`).classList.add("btn-correct");
+            else {
+                document.getElementById(`cl_${idx}_${pick}`).classList.add("btn-wrong");
+                document.getElementById(`cl_${idx}_${ans}`).classList.add("btn-correct");
+            }
+        }
+
+        // --- PAGE 9: GAME A BOMB DEFUSAL (15 PTS) ---
+        const bmbData = [
+            {q: "___ is my passport (dekat).", o: ["This", "These"], a: 0},
+            {q: "___ are my keys (dekat).", o: ["This", "These"], a: 1},
+            {q: "___ is a coffee stain (jauh).", o: ["That", "Those"], a: 0},
+            {q: "___ are wet notebooks (jauh).", o: ["That", "Those"], a: 1},
+            {q: "Plural of 'watch':", o: ["watches", "watchs"], a: 0},
+            {q: "Plural of 'brush':", o: ["brushs", "brushes"], a: 1},
+            {q: "Plural of 'diary':", o: ["diaries", "diarys"], a: 0},
+            {q: "Plural of 'key':", o: ["keys", "keies"], a: 0},
+            {q: "These books ___ mine.", o: ["is", "are"], a: 1},
+            {q: "That umbrella ___ broken.", o: ["is", "are"], a: 0},
+            {q: "The room is very ___ (berantakan).", o: ["messy", "loud"], a: 0},
+            {q: "The milk ___ on the floor.", o: ["spilled", "burned"], a: 0},
+            {q: "My sofa is ___ (rusak parah).", o: ["ruined", "fresh"], a: 0},
+            {q: "Cleaning is ___ (melelahkan).", o: ["exhausting", "boring"], a: 0},
+            {q: "___ are your glasses (jauh).", o: ["Those", "That"], a: 0}
+        ];
+        let bmbIdx = 0, bmbScore = 0, bmbTimer, bmbLeft = 60;
+        function startBomb() {
+            document.getElementById("btn-start-bmb").style.display = "none";
+            document.getElementById("bmb-ui").style.display = "block";
+            loadBomb();
+        }
+        function loadBomb() {
+            if(bmbIdx >= bmbData.length) {
+                document.getElementById("bmb-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--success);">BOM BERHASIL DIJINAKKAN! Skor: ${bmbScore} / 15 🎉</div>`;
+                return;
+            }
+            document.getElementById("bmb-count").innerText = bmbIdx + 1;
+            document.getElementById("bmb-score").innerText = bmbScore;
+            document.getElementById("bmb-q").innerText = bmbData[bmbIdx].q;
+            document.getElementById("bmb-opts").innerHTML = `
+                <button class="wire-btn wire-red" onclick="cutWire(0)">✂️ ${bmbData[bmbIdx].o[0]}</button>
+                <button class="wire-btn wire-blue" onclick="cutWire(1)">✂️ ${bmbData[bmbIdx].o[1]}</button>`;
+            bmbLeft = 60; document.getElementById("bmb-bar").style.width = "100%";
+            clearInterval(bmbTimer);
+            bmbTimer = setInterval(() => {
+                bmbLeft--; document.getElementById("bmb-bar").style.width = (bmbLeft/60*100) + "%";
+                if(bmbLeft <= 0) { clearInterval(bmbTimer); cutWire(-1); }
+            }, 100);
+        }
+        function cutWire(c) {
+            clearInterval(bmbTimer);
+            let btns = document.getElementById("bmb-opts").children;
+            for(let b of btns) b.disabled = true;
+            if(c === bmbData[bmbIdx].a) { btns[c].classList.add("btn-correct"); bmbScore++; addScore(1); }
+            else { if(c !== -1) btns[c].classList.add("btn-wrong"); btns[bmbData[bmbIdx].a].classList.add("btn-correct"); }
+            bmbIdx++; setTimeout(loadBomb, 1000);
+        }
+
+        // --- PAGE 9: GAME B ELEVATOR ESCAPE (15 PTS) ---
+        const elvData = [
+            {q: "These keys are ___.", o: ["mine", "my"], a: 0},
+            {q: "This is ___ wallet.", o: ["mine", "my"], a: 1},
+            {q: "That umbrella is ___.", o: ["yours", "your"], a: 0},
+            {q: "Those are ___ sunglasses.", o: ["her", "hers"], a: 0},
+            {q: "Those sunglasses are ___.", o: ["her", "hers"], a: 1},
+            {q: "These passports are ___.", o: ["our", "ours"], a: 1},
+            {q: "That is ___ house.", o: ["our", "ours"], a: 0},
+            {q: "Those messy toys are ___.", o: ["their", "theirs"], a: 1},
+            {q: "This is ___ watch.", o: ["his", "he"], a: 0},
+            {q: "The watch is ___.", o: ["his", "him"], a: 0},
+            {q: "'Kacamata hitam' dalam bahasa Inggris:", o: ["Sunglasses", "Mirror"], a: 0},
+            {q: "'Sisir rambut' dalam bahasa Inggris:", o: ["Toothbrush", "Hairbrush"], a: 1},
+            {q: "'Noda kopi' dalam bahasa Inggris:", o: ["Coffee stain", "Coffee chaos"], a: 0},
+            {q: "The soup ___ on the stove.", o: ["burned", "spilled"], a: 0},
+            {q: "The TV is too ___!", o: ["loud", "ruined"], a: 0}
+        ];
+        let elvIdx = 0, elvScore = 0, elvTimer, elvLeft = 70;
+        function startElevator() {
+            document.getElementById("btn-start-elv").style.display = "none";
+            document.getElementById("elv-ui").style.display = "block";
+            loadElevator();
+        }
+        function loadElevator() {
+            if(elvIdx >= elvData.length) {
+                document.getElementById("elv-ui").innerHTML = `<div style="font-size:1.4em; font-weight:bold; color:var(--accent);">SAMPAI DI LANTAI ATAS! Skor: ${elvScore} / 15 🛗✨</div>`;
+                return;
+            }
+            document.getElementById("elv-floor").innerText = elvIdx + 1;
+            document.getElementById("elv-score").innerText = elvScore;
+            document.getElementById("elv-q").innerText = elvData[elvIdx].q;
+            let div = document.getElementById("elv-opts"); div.innerHTML = "";
+            elvData[elvIdx].o.forEach((opt, oIdx) => {
+                let b = document.createElement("button"); b.className = "opt-btn"; b.style.fontSize = "1.05em"; b.innerText = opt;
+                b.onclick = () => ansElv(oIdx); div.appendChild(b);
+            });
+            elvLeft = 70; document.getElementById("elv-bar").style.width = "100%";
+            clearInterval(elvTimer);
+            elvTimer = setInterval(() => {
+                elvLeft--; document.getElementById("elv-bar").style.width = (elvLeft/70*100) + "%";
+                if(elvLeft <= 0) { clearInterval(elvTimer); ansElv(-1); }
+            }, 100);
+        }
+        function ansElv(c) {
+            clearInterval(elvTimer);
+            let btns = document.getElementById("elv-opts").children;
+            for(let b of btns) b.disabled = true;
+            if(c === elvData[elvIdx].a) { btns[c].classList.add("btn-correct"); elvScore++; addScore(1); }
+            else { if(c !== -1) btns[c].classList.add("btn-wrong"); btns[elvData[elvIdx].a].classList.add("btn-correct"); }
+            elvIdx++; setTimeout(loadElevator, 1000);
+        }
+
+        // --- PAGE 10: FINAL SCORE ---
+        function calculateFinalScore() {
+            document.getElementById("final-score-display").innerText = `${window.globalScore} / 100`;
+            let msg = "";
+            if(window.globalScore >= 85) msg = "🏆 LUAR BIASA! Lina sudah jago membedakan This/That/These/Those & Mine/Yours! 🏆";
+            else if(window.globalScore >= 70) msg = "🌟 BAGUS SEKALI! Sedikit lagi sempurna, terus latih bentuk jamak (-s/-es/-ies) ya! 🌟";
+            else msg = "💪 SEMANGAT LINA! Yuk review lagi tabel Grammar Core di halaman 2 biar makin mantap! 💪";
+            document.getElementById("graduation-msg").innerText = msg;
+        }
+    </script>
+</body>
+</html>
