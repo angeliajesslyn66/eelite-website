@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pertemuan 1: Sistem Hanzi & Perkenalan Diri — Ribka</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & Noto Sans SC (Hanzi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7',
+            ink: '#1E293B',
+            coral: {
+              DEFAULT: '#FF6B6B',
+              soft: '#FFF0F0',
+              border: '#FFD6D6',
+              dark: '#E55353'
+            },
+            sun: {
+              DEFAULT: '#FFB703',
+              soft: '#FFF8E6',
+              border: '#FFE5A3',
+              dark: '#D99B00'
+            },
+            mint: {
+              DEFAULT: '#06D6A0',
+              soft: '#E9FBF5',
+              border: '#B8F2E1',
+              dark: '#05B386'
+            },
+            sky: {
+              DEFAULT: '#118AB2',
+              soft: '#EAF6FA',
+              border: '#BEE3F0',
+              dark: '#0D6E8F'
+            },
+            violet: {
+              DEFAULT: '#8338EC',
+              soft: '#F4EDFE',
+              border: '#DBC5FA',
+              dark: '#6C28CC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hanzi: ['"Noto Sans SC"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 4px 20px -4px rgba(30, 41, 59, 0.06)',
+            card: '0 2px 10px -2px rgba(30, 41, 59, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-hanzi {
+      font-family: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Tab visibility */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for pill nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tianzige Canvas Box */
+    .tianzige-box {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 2.5px solid #118AB2;
+      border-radius: 16px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Pinyin Fading interactive word token */
+    .fade-word {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .fade-word:hover {
+      background-color: #FFF8E6;
+    }
+    .fade-word.selected {
+      background-color: #EAF6FA;
+      outline: 2px solid #118AB2;
+    }
+
+    /* Audio pulse animation */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .audio-dot-active {
+      animation: pulseDot 0.9s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       STICKY HEADER: Judul, Timer 50:00, Audio & 6 Tab Pill Nav
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-hanzi text-xl font-bold shadow-sm shrink-0">
+            汉
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-ink truncate">
+              Pertemuan 1: Sistem Hanzi &amp; Perkenalan Diri
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sun-soft text-sun-dark border border-sun-border">
+                Level Beginner · Ribka · 50 Menit
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer & Audio Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Timer 50:00 -->
+          <div class="flex items-center gap-1.5 bg-white border border-sun-border rounded-xl px-2.5 py-1.5 shadow-card">
+            <span id="timerDisplay" class="font-mono text-sm font-extrabold text-ink w-12 text-center">50:00</span>
+            <button onclick="startTimer()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-mint text-white hover:bg-mint-dark transition">
+              Mulai
+            </button>
+            <button onclick="pauseTimer()" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Jeda
+            </button>
+            <button onclick="resetTimer()" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Audio Control -->
+          <div class="flex items-center gap-1.5 bg-white border border-sky-border rounded-xl px-2 py-1.5 shadow-card">
+            <span id="audioIndicator" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0" title="Status Audio"></span>
+            <button id="speedNormalBtn" onclick="setSpeechRate(1.0)" class="text-xs font-bold px-2 py-1 rounded-lg bg-sky text-white transition">
+              Normal (1.0x)
+            </button>
+            <button id="speedSlowBtn" onclick="setSpeechRate(0.65)" class="text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+              Pelan (0.65x)
+            </button>
+            <button onclick="speakZh('你好')" class="text-xs font-bold px-2 py-1 rounded-lg bg-violet-soft text-violet border border-violet-border hover:bg-violet hover:text-white transition" title="Tes Suara Mandarin">
+              Tes Audio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Pill Tab Navigation -->
+      <nav id="tabNav" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Navigasi Materi">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Inline Toast Notice (No alert()) -->
+  <div id="toastNotice" class="fixed bottom-4 right-4 z-50 max-w-xs bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Notifikasi
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT (6 TABS)
+       ========================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =======================================================
+         TAB 1: PINYIN, 4 NADA DASAR & TONE SANDHI (10 MENIT)
+         ======================================================= -->
+    <section id="tab-1" class="tab-panel active space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-coral-soft text-coral border border-coral-border">Tab 1 • 10 Menit</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Pinyin, 4 Nada Dasar &amp; Tone Sandhi</h2>
+        </div>
+      </div>
+
+      <!-- Bagian A: Pinyin Kunci Hari Ini -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian A — Pinyin Kunci Hari Ini</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Klik tombol audio pada tiap kartu, lalu ulangi pelafalan.</p>
+        </div>
+
+        <!-- 6 Vokal Dasar -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky">1. Vokal Dasar (6 Bunyi)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="vowelGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 6 Konsonan Kunci -->
+        <div class="space-y-2.5 pt-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-coral">2. Konsonan Kunci (6 Kelompok)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="consonantGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian B: 4 Nada Dasar + Nada Netral -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — 4 Nada Dasar &amp; Nada Netral</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Perhatikan arah kontur nada (level 1–5), lalu latih pelafalan satu per satu atau berurutan.</p>
+        </div>
+
+        <!-- SVG Pitch Diagram -->
+        <div class="p-4 rounded-2xl bg-cream border border-slate-200">
+          <svg viewBox="0 0 600 185" class="w-full h-auto" role="img" aria-label="Diagram 4 Nada Mandarin dan Nada Netral">
+            <!-- Horizontal pitch guide lines -->
+            <line x1="50" y1="25" x2="580" y2="25" stroke="#CBD5E1" stroke-dasharray="4 4" />
+            <line x1="50" y1="57" x2="580" y2="57" stroke="#E2E8F0" stroke-dasharray="3 4" />
+            <line x1="50" y1="90" x2="580" y2="90" stroke="#CBD5E1" stroke-dasharray="4 4" />
+            <line x1="50" y1="122" x2="580" y2="122" stroke="#E2E8F0" stroke-dasharray="3 4" />
+            <line x1="50" y1="155" x2="580" y2="155" stroke="#CBD5E1" stroke-dasharray="4 4" />
+
+            <!-- Pitch Level Labels -->
+            <text x="16" y="29" font-size="11" font-weight="700" fill="#64748B">5 (Tinggi)</text>
+            <text x="16" y="94" font-size="11" font-weight="700" fill="#64748B">3 (Sedang)</text>
+            <text x="16" y="159" font-size="11" font-weight="700" fill="#64748B">1 (Rendah)</text>
+
+            <!-- Nada 1: 5-5 Datar (Coral) -->
+            <path d="M 85 25 L 160 25" stroke="#FF6B6B" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <text x="122" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FF6B6B">Nada 1 (5-5)</text>
+
+            <!-- Nada 2: 3-5 Naik (Sun Yellow) -->
+            <path d="M 190 90 Q 225 65 260 25" stroke="#FFB703" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <text x="225" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#D99B00">Nada 2 (3-5)</text>
+
+            <!-- Nada 3: 2-1-4 Turun-Naik (Mint) -->
+            <path d="M 290 122 Q 325 162 365 57" stroke="#06D6A0" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <text x="328" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#05B386">Nada 3 (2-1-4)</text>
+
+            <!-- Nada 4: 5-1 Turun Tajam (Sky Blue) -->
+            <path d="M 398 25 L 465 155" stroke="#118AB2" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <text x="432" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#118AB2">Nada 4 (5-1)</text>
+
+            <!-- Nada Netral: Ringan/Pendek (Slate) -->
+            <circle cx="535" cy="90" r="8" fill="#64748B" />
+            <text x="535" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#64748B">Netral (Ringan)</text>
+          </svg>
+        </div>
+
+        <!-- Interactive Tone Drills -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Drill 1: ma -->
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ink">Latihan 1: Suku Kata "ma"</span>
+              <button onclick="playSequence(['妈', '麻', '马', '骂', '吗'])" class="px-3 py-1 rounded-lg bg-coral text-white text-xs font-bold hover:bg-coral-dark transition">
+                Putar Berurutan
+              </button>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button onclick="speakZh('妈')" class="p-2 rounded-xl bg-white border border-coral-border hover:bg-coral-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">妈</div>
+                <div class="text-xs font-extrabold text-coral">mā</div>
+                <div class="text-[10px] text-slate-500">ibu</div>
+              </button>
+              <button onclick="speakZh('麻')" class="p-2 rounded-xl bg-white border border-sun-border hover:bg-sun-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">麻</div>
+                <div class="text-xs font-extrabold text-sun-dark">má</div>
+                <div class="text-[10px] text-slate-500">rami</div>
+              </button>
+              <button onclick="speakZh('马')" class="p-2 rounded-xl bg-white border border-mint-border hover:bg-mint-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">马</div>
+                <div class="text-xs font-extrabold text-mint-dark">mǎ</div>
+                <div class="text-[10px] text-slate-500">kuda</div>
+              </button>
+              <button onclick="speakZh('骂')" class="p-2 rounded-xl bg-white border border-sky-border hover:bg-sky-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">骂</div>
+                <div class="text-xs font-extrabold text-sky">mà</div>
+                <div class="text-[10px] text-slate-500">marah</div>
+              </button>
+              <button onclick="speakZh('吗')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">吗</div>
+                <div class="text-xs font-extrabold text-slate-600">ma</div>
+                <div class="text-[10px] text-slate-500">tanya</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Drill 2: ba -->
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ink">Latihan 2: Suku Kata "ba"</span>
+              <button onclick="playSequence(['八', '拔', '把', '爸'])" class="px-3 py-1 rounded-lg bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+                Putar Berurutan
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="speakZh('八')" class="p-2 rounded-xl bg-white border border-coral-border hover:bg-coral-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">八</div>
+                <div class="text-xs font-extrabold text-coral">bā</div>
+                <div class="text-[10px] text-slate-500">delapan</div>
+              </button>
+              <button onclick="speakZh('拔')" class="p-2 rounded-xl bg-white border border-sun-border hover:bg-sun-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">拔</div>
+                <div class="text-xs font-extrabold text-sun-dark">bá</div>
+                <div class="text-[10px] text-slate-500">cabut</div>
+              </button>
+              <button onclick="speakZh('把')" class="p-2 rounded-xl bg-white border border-mint-border hover:bg-mint-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">把</div>
+                <div class="text-xs font-extrabold text-mint-dark">bǎ</div>
+                <div class="text-[10px] text-slate-500">pegang</div>
+              </button>
+              <button onclick="speakZh('爸')" class="p-2 rounded-xl bg-white border border-sky-border hover:bg-sky-soft text-center transition">
+                <div class="font-hanzi text-xl font-bold text-ink">爸</div>
+                <div class="text-xs font-extrabold text-sky">bà</div>
+                <div class="text-[10px] text-slate-500">ayah</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Tone Sandhi (不, 一, Nada 3+3) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian C — Aturan Perubahan Nada (Tone Sandhi)</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Perhatikan perubahan nada pada kata 不, 一, dan gabungan Nada 3 + Nada 3.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rule 1: 不 -->
+          <div class="p-4 rounded-2xl bg-coral-soft border border-coral-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-xl bg-coral text-white font-hanzi text-xl font-bold flex items-center justify-center">不</span>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Perubahan Nada 不 (bù)</div>
+                <div class="text-[11px] font-semibold text-coral-dark">Asal: Nada 4</div>
+              </div>
+            </div>
+            <div class="text-xs text-ink space-y-2">
+              <div class="p-2.5 rounded-xl bg-white border border-coral-border space-y-1.5">
+                <div class="font-bold text-coral-dark">Di depan Nada 4 → Nada 2 (bú)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="speakZh('不是')" class="px-2.5 py-1 rounded-lg bg-coral-soft hover:bg-coral hover:text-white text-xs font-bold transition">
+                    <span class="font-hanzi text-sm">不是</span> <span class="underline">bú</span> shì (bukan)
+                  </button>
+                  <button onclick="speakZh('不对')" class="px-2.5 py-1 rounded-lg bg-coral-soft hover:bg-coral hover:text-white text-xs font-bold transition">
+                    <span class="font-hanzi text-sm">不对</span> <span class="underline">bú</span> duì (salah)
+                  </button>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-bold text-slate-600">Di depan Nada 1/2/3 → Tetap (bù)</div>
+                <button onclick="speakZh('不好')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold transition">
+                  <span class="font-hanzi text-sm">不好</span> bù hǎo (tidak baik)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 2: 一 -->
+          <div class="p-4 rounded-2xl bg-sky-soft border border-sky-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-xl bg-sky text-white font-hanzi text-xl font-bold flex items-center justify-center">一</span>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Perubahan Nada 一 (yī)</div>
+                <div class="text-[11px] font-semibold text-sky-dark">Asal: Nada 1</div>
+              </div>
+            </div>
+            <div class="text-xs text-ink space-y-2">
+              <div class="p-2.5 rounded-xl bg-white border border-sky-border space-y-1.5">
+                <div class="font-bold text-sky-dark">Di depan Nada 4 → Nada 2 (yí)</div>
+                <button onclick="speakZh('一个')" class="px-2.5 py-1 rounded-lg bg-sky-soft hover:bg-sky hover:text-white text-xs font-bold transition">
+                  <span class="font-hanzi text-sm">一个</span> <span class="underline">yí</span> gè (satu buah/orang)
+                </button>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-sky-border space-y-1.5">
+                <div class="font-bold text-sky-dark">Di depan Nada 1/2/3 → Nada 4 (yì)</div>
+                <button onclick="speakZh('一天')" class="px-2.5 py-1 rounded-lg bg-sky-soft hover:bg-sky hover:text-white text-xs font-bold transition">
+                  <span class="font-hanzi text-sm">一天</span> <span class="underline">yì</span> tiān (satu hari)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rule 3: Nada 3 + Nada 3 -->
+          <div class="p-4 rounded-2xl bg-mint-soft border border-mint-border space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-xl bg-mint text-white text-sm font-extrabold flex items-center justify-center">3+3</span>
+              <div>
+                <div class="text-sm font-extrabold text-ink">Nada 3 + Nada 3</div>
+                <div class="text-[11px] font-semibold text-mint-dark">Berubah jadi Nada 2 + Nada 3</div>
+              </div>
+            </div>
+            <div class="text-xs text-ink space-y-2">
+              <div class="p-2.5 rounded-xl bg-white border border-mint-border space-y-2">
+                <p class="leading-relaxed">Apabila dua suku kata Nada 3 bertemu, suku kata pertama dibaca sebagai <strong>Nada 2</strong>.</p>
+                <button onclick="speakZh('你好')" class="w-full px-3 py-2 rounded-lg bg-mint-soft hover:bg-mint hover:text-white text-xs font-bold transition text-left">
+                  <span class="font-hanzi text-base mr-1">你好</span>
+                  <span>nǐ hǎo → <strong class="underline">ní</strong> hǎo (halo)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 2: SISTEM HANZI — RADIKAL DASAR & STROKE ORDER (10 MENIT)
+         ======================================================= -->
+    <section id="tab-2" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sun-soft text-sun-dark border border-sun-border">Tab 2 • 10 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Sistem Hanzi: Radikal Dasar &amp; Urutan Goresan</h2>
+      </div>
+
+      <!-- Bagian A: 3 Radikal Dasar -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian A — 3 Radikal Dasar (亻, 女, 口)</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Perhatikan komponen radikal di sisi kiri untuk mengenali kelompok makna kata. Klik contoh untuk memutar audio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Radikal 1: 亻 -->
+          <div class="p-5 rounded-2xl bg-sky-soft border border-sky-border space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-sky text-white font-hanzi text-3xl font-bold flex items-center justify-center shadow-sm">亻</div>
+              <div>
+                <div class="text-base font-extrabold text-ink">rén — Orang</div>
+                <div class="text-xs text-slate-600">Makna berkaitan dengan manusia.</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button onclick="speakZh('你')" class="w-full p-2.5 rounded-xl bg-white border border-sky-border hover:border-sky flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">你</span><span class="text-xs font-bold text-sky">nǐ</span></div>
+                <span class="text-xs text-slate-600">kamu</span>
+              </button>
+              <button onclick="speakZh('他')" class="w-full p-2.5 rounded-xl bg-white border border-sky-border hover:border-sky flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">他</span><span class="text-xs font-bold text-sky">tā</span></div>
+                <span class="text-xs text-slate-600">dia (laki-laki)</span>
+              </button>
+              <button onclick="speakZh('们')" class="w-full p-2.5 rounded-xl bg-white border border-sky-border hover:border-sky flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">们</span><span class="text-xs font-bold text-sky">men</span></div>
+                <span class="text-xs text-slate-600">penanda jamak</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Radikal 2: 女 -->
+          <div class="p-5 rounded-2xl bg-coral-soft border border-coral-border space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-coral text-white font-hanzi text-3xl font-bold flex items-center justify-center shadow-sm">女</div>
+              <div>
+                <div class="text-base font-extrabold text-ink">nǚ — Perempuan</div>
+                <div class="text-xs text-slate-600">Makna berkaitan dengan perempuan/keluarga.</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button onclick="speakZh('她')" class="w-full p-2.5 rounded-xl bg-white border border-coral-border hover:border-coral flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">她</span><span class="text-xs font-bold text-coral">tā</span></div>
+                <span class="text-xs text-slate-600">dia (perempuan)</span>
+              </button>
+              <button onclick="speakZh('好')" class="w-full p-2.5 rounded-xl bg-white border border-coral-border hover:border-coral flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">好</span><span class="text-xs font-bold text-coral">hǎo</span></div>
+                <span class="text-xs text-slate-600">baik (女 + 子)</span>
+              </button>
+              <button onclick="speakZh('妈')" class="w-full p-2.5 rounded-xl bg-white border border-coral-border hover:border-coral flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">妈</span><span class="text-xs font-bold text-coral">mā</span></div>
+                <span class="text-xs text-slate-600">ibu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Radikal 3: 口 -->
+          <div class="p-5 rounded-2xl bg-sun-soft border border-sun-border space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-sun text-white font-hanzi text-3xl font-bold flex items-center justify-center shadow-sm">口</div>
+              <div>
+                <div class="text-base font-extrabold text-ink">kǒu — Mulut</div>
+                <div class="text-xs text-slate-600">Makna berkaitan dengan mulut, bicara, makan.</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <button onclick="speakZh('叫')" class="w-full p-2.5 rounded-xl bg-white border border-sun-border hover:border-sun flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">叫</span><span class="text-xs font-bold text-sun-dark">jiào</span></div>
+                <span class="text-xs text-slate-600">bernama / memanggil</span>
+              </button>
+              <button onclick="speakZh('吗')" class="w-full p-2.5 rounded-xl bg-white border border-sun-border hover:border-sun flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">吗</span><span class="text-xs font-bold text-sun-dark">ma</span></div>
+                <span class="text-xs text-slate-600">partikel tanya</span>
+              </button>
+              <button onclick="speakZh('吃')" class="w-full p-2.5 rounded-xl bg-white border border-sun-border hover:border-sun flex items-center justify-between text-left transition">
+                <div><span class="font-hanzi text-xl font-bold text-ink mr-2">吃</span><span class="text-xs font-bold text-sun-dark">chī</span></div>
+                <span class="text-xs text-slate-600">makan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian B: 4 Aturan Dasar Stroke Order -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — 4 Aturan Dasar Urutan Goresan (Stroke Order)</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-coral-soft border border-coral-border font-hanzi text-2xl font-bold text-coral flex items-center justify-center shrink-0">三</div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">1. Atas ke Bawah</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Tulis garis atas, tengah, lalu bawah.</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-sky-soft border border-sky-border font-hanzi text-2xl font-bold text-sky flex items-center justify-center shrink-0">你</div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">2. Kiri ke Kanan</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Tulis radikal kiri (亻) dulu, lalu kanan (尔).</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-mint-soft border border-mint-border font-hanzi text-2xl font-bold text-mint-dark flex items-center justify-center shrink-0">十</div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">3. Mendatar lalu Tegak</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Goresan mendatar (一) dulu, baru tegak (丨).</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-violet-soft border border-violet-border font-hanzi text-2xl font-bold text-violet flex items-center justify-center shrink-0">口</div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">4. Luar, Isi, lalu Tutup</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Buat bingkai luar dulu, terakhir garis tutup bawah.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Papan Tulis Hanzi Interaktif (Tianzige) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian C — Papan Tulis Hanzi (Tianzige 田字格)</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Pilih karakter, perhatikan urutan goresan bernomor, lalu tulis di dalam kotak.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Left: Canvas & Controls -->
+          <div class="md:col-span-6 space-y-3">
+            <!-- Character Selector -->
+            <div class="flex flex-wrap items-center gap-2" id="charPickerBar">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Tianzige Box -->
+            <div class="tianzige-box w-full max-w-[290px] aspect-square shadow-card">
+              <svg id="tianzigeSvg" class="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 290 290">
+                <line x1="145" y1="0" x2="145" y2="290" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5" />
+                <line x1="0" y1="145" x2="290" y2="145" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5" />
+                <line x1="0" y1="0" x2="290" y2="290" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 5" />
+                <line x1="290" y1="0" x2="0" y2="290" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 5" />
+                <text id="watermarkChar" x="145" y="214" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="195" fill="#E2E8F0" font-weight="500">人</text>
+              </svg>
+              <canvas id="hanziCanvas" class="relative z-10 w-full h-full cursor-crosshair block"></canvas>
+            </div>
+
+            <!-- Pen Colors & Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-cream border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-slate-500 mr-1">Pena:</span>
+                <button onclick="setPenColor('#1E293B', this)" class="pen-btn w-5 h-5 rounded-full bg-[#1E293B] ring-2 ring-offset-2 ring-sky"></button>
+                <button onclick="setPenColor('#FF6B6B', this)" class="pen-btn w-5 h-5 rounded-full bg-[#FF6B6B]"></button>
+                <button onclick="setPenColor('#118AB2', this)" class="pen-btn w-5 h-5 rounded-full bg-[#118AB2]"></button>
+                <button onclick="setPenColor('#8338EC', this)" class="pen-btn w-5 h-5 rounded-full bg-[#8338EC]"></button>
+              </div>
+              <button onclick="undoStroke()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">Undo</button>
+              <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-coral-soft text-xs font-bold text-coral-dark border border-coral-border hover:bg-coral hover:text-white transition">Hapus</button>
+              <button id="watermarkBtn" onclick="toggleWatermark()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-ink hover:bg-slate-50 transition">Bayangan: ON</button>
+            </div>
+          </div>
+
+          <!-- Right: Stroke Guide Info -->
+          <div class="md:col-span-6 p-5 rounded-2xl bg-cream border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="guideCharBig" class="font-hanzi text-3xl font-bold text-ink">人</span>
+                  <span id="guidePinyin" class="text-sm font-extrabold text-coral">rén</span>
+                  <span id="guideMeaning" class="text-sm text-slate-600">— orang</span>
+                </div>
+                <div id="guideStrokeCount" class="text-xs font-semibold text-slate-500 mt-0.5">Total: 2 goresan</div>
+              </div>
+              <button onclick="speakZh(activeWriteItem.char)" class="px-3.5 py-2 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+                Putar Audio
+              </button>
+            </div>
+
+            <!-- Numbered Stroke Steps -->
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Panduan Urutan Goresan</div>
+              <ol id="guideStepList" class="space-y-1.5 text-xs sm:text-sm text-ink">
+                <!-- Populated by JS -->
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: KOSAKATA INTI & POLA PERKENALAN DIRI (10 MENIT)
+         ======================================================= -->
+    <section id="tab-3" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-border">Tab 3 • 10 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Kosakata Inti &amp; Pola Perkenalan Diri</h2>
+      </div>
+
+      <!-- Bagian A: 12 Kosakata Inti -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Bagian A — 12 Kosakata Inti</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Instruksi: Klik kartu untuk memutar audio. Gunakan tombol di kanan untuk menyembunyikan Pinyin.</p>
+          </div>
+          <button id="globalVocabPinyinBtn" onclick="toggleVocabPinyin()" class="px-3.5 py-2 rounded-xl bg-violet text-white text-xs font-bold hover:bg-violet-dark transition">
+            Sembunyikan Pinyin
+          </button>
+        </div>
+
+        <div id="vocabGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bagian B: Pembuat Profil Diri Interaktif -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Pola Kalimat &amp; Pembuat Profil Diri</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Pilih data di bawah ini untuk menyusun 4 kalimat perkenalan diri.</p>
+        </div>
+
+        <!-- 4 Sentence Patterns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-sky-soft border border-sky-border">
+            <div class="font-bold text-sky-dark">1. Nama</div>
+            <div class="font-hanzi text-base font-bold text-ink mt-0.5">我叫 [Nama]。</div>
+          </div>
+          <div class="p-3 rounded-xl bg-coral-soft border border-coral-border">
+            <div class="font-bold text-coral-dark">2. Asal</div>
+            <div class="font-hanzi text-base font-bold text-ink mt-0.5">我是 [Negara] 人。</div>
+          </div>
+          <div class="p-3 rounded-xl bg-sun-soft border border-sun-border">
+            <div class="font-bold text-sun-dark">3. Pekerjaan</div>
+            <div class="font-hanzi text-base font-bold text-ink mt-0.5">我是 [Pekerjaan]。</div>
+          </div>
+          <div class="p-3 rounded-xl bg-mint-soft border border-mint-border">
+            <div class="font-bold text-mint-dark">4. Hobi</div>
+            <div class="font-hanzi text-base font-bold text-ink mt-0.5">我喜欢 [Hobi]。</div>
+          </div>
+        </div>
+
+        <!-- Interactive Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="profName" class="block text-xs font-bold text-slate-600 mb-1">Nama</label>
+            <input id="profName" type="text" value="Ribka" oninput="updateProfilePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink focus:outline-none focus:border-sky" />
+          </div>
+          <div>
+            <label for="profCountry" class="block text-xs font-bold text-slate-600 mb-1">Asal Negara</label>
+            <select id="profCountry" onchange="updateProfilePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink focus:outline-none focus:border-sky">
+              <option value="印尼|Yìnní|Indonesia">印尼 (Indonesia)</option>
+              <option value="马来西亚|Mǎláixīyà|Malaysia">马来西亚 (Malaysia)</option>
+              <option value="新加坡|Xīnjiāpō|Singapura">新加坡 (Singapura)</option>
+            </select>
+          </div>
+          <div>
+            <label for="profJob" class="block text-xs font-bold text-slate-600 mb-1">Status / Pekerjaan</label>
+            <select id="profJob" onchange="updateProfilePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink focus:outline-none focus:border-sky">
+              <option value="上班族|shàngbānzú|pekerja kantoran">上班族 (pekerja kantoran)</option>
+              <option value="学生|xuésheng|pelajar">学生 (pelajar)</option>
+              <option value="老师|lǎoshī|guru">老师 (guru)</option>
+              <option value="设计师|shèjìshī|desainer">设计师 (desainer)</option>
+            </select>
+          </div>
+          <div>
+            <label for="profHobby" class="block text-xs font-bold text-slate-600 mb-1">Hobi</label>
+            <select id="profHobby" onchange="updateProfilePreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink focus:outline-none focus:border-sky">
+              <option value="旅游|lǚyóu|travel">旅游 (travel)</option>
+              <option value="学中文|xué Zhōngwén|belajar Mandarin">学中文 (belajar Mandarin)</option>
+              <option value="听音乐|tīng yīnyuè|dengar musik">听音乐 (dengar musik)</option>
+              <option value="看电影|kàn diànyǐng|nonton film">看电影 (nonton film)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Card -->
+        <div class="p-5 rounded-2xl bg-cream border-2 border-sky-border space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky">Hasil Profil Diri</span>
+            <div class="flex items-center gap-2">
+              <button id="profilePinyinToggleBtn" onclick="toggleProfilePinyin()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50 transition">
+                Sembunyikan Pinyin
+              </button>
+              <button onclick="speakProfile()" class="px-3.5 py-1.5 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+                Putar Audio Profil
+              </button>
+            </div>
+          </div>
+          <div id="profileHanziOut" class="font-hanzi text-xl sm:text-2xl font-bold text-ink leading-relaxed"></div>
+          <div id="profilePinyinOut" class="text-sm font-bold text-coral leading-relaxed"></div>
+          <div id="profileMeaningOut" class="text-xs sm:text-sm text-slate-600 border-t border-slate-200 pt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 4: LATIHAN BACA LEPAS PINYIN — 3 KALIMAT PROFIL DIRI (10 MENIT)
+         ======================================================= -->
+    <section id="tab-4" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-soft text-sky border border-sky-border">Tab 4 • 10 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Latihan Baca Lepas Pinyin (3 Kalimat Profil Diri)</h2>
+      </div>
+
+      <!-- Bagian A: Metode Pinyin Fading (3 Tahap) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Bagian A — Metode Pinyin Fading (3 Tahap)</h3>
+            <p id="fadingInstruction" class="text-xs text-slate-500 mt-1">Instruksi: Baca 3 kalimat berikut dengan Pinyin penuh. Perhatikan kata bertanda warna (perubahan nada).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="speakAllFading()" class="px-3.5 py-2 rounded-xl bg-mint text-white text-xs font-bold hover:bg-mint-dark transition">
+              Putar Semua (3 Kalimat)
+            </button>
+            <button id="toggleFadingTransBtn" onclick="toggleFadingTrans()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50 transition">
+              Tampilkan Terjemahan
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Stage Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="stageBtn1" onclick="setFadingStage(1)" class="py-2.5 px-4 rounded-xl text-xs font-extrabold bg-coral text-white border border-coral transition">
+            Tahap 1: Pinyin Penuh
+          </button>
+          <button id="stageBtn2" onclick="setFadingStage(2)" class="py-2.5 px-4 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+            Tahap 2: Pinyin Sebagian
+          </button>
+          <button id="stageBtn3" onclick="setFadingStage(3)" class="py-2.5 px-4 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+            Tahap 3: Murni Hanzi
+          </button>
+        </div>
+
+        <!-- 3 Target Sentences -->
+        <div id="fadingSentencesContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Word Inspector Tooltip (Especially for Stage 3) -->
+        <div id="wordInspectorBar" class="hidden p-3.5 rounded-2xl bg-sky-soft border border-sky-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-sm">
+            <span id="wiHanzi" class="font-hanzi text-2xl font-bold text-ink"></span>
+            <span id="wiPinyin" class="font-extrabold text-coral"></span>
+            <span class="text-slate-400">•</span>
+            <span id="wiMeaning" class="text-slate-700 font-medium"></span>
+          </div>
+          <button onclick="speakZh(document.getElementById('wiHanzi').textContent)" class="px-3 py-1.5 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+            Putar Audio Kata
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian B: Latihan Tanya-Jawab Lisan -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Latihan Tanya-Jawab Lisan (Listening &amp; Speaking)</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Putar audio tanpa melihat teks, lalu jawab secara lisan.</p>
+        </div>
+
+        <div id="qaCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 5: GAME REVIEW & TUGAS RUMAH (10 SOAL INTERAKTIF)
+         ======================================================= -->
+    <section id="tab-5" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-soft text-violet border border-violet-border">Tab 5 • 10 Menit / PR</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Latihan Review &amp; Tugas Rumah (10 Soal)</h2>
+      </div>
+
+      <!-- Quiz Status Header -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-soft space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="quizProgressBadge" class="px-3 py-1 rounded-full bg-sky-soft text-sky text-xs font-extrabold border border-sky-border">Soal 1 / 10</span>
+            <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-mint-soft text-mint-dark text-xs font-extrabold border border-mint-border">Skor: 0 / 10</span>
+            <span id="quizStreakBadge" class="px-3 py-1 rounded-full bg-sun-soft text-sun-dark text-xs font-extrabold border border-sun-border">Streak: 0</span>
+          </div>
+          <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+            Ulangi Kuis
+          </button>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-mint transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="quizCardContainer" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Result Card (Shown after Q10) -->
+      <div id="quizResultContainer" class="hidden bg-white rounded-2xl border-2 border-mint p-6 shadow-soft space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-mint-dark">Hasil Latihan Review</span>
+            <h3 id="finalScoreTitle" class="text-2xl font-extrabold text-ink mt-1">Skor Akhir: 0 / 10</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyQuizResult()" class="px-4 py-2 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+              Salin Hasil untuk Tutor
+            </button>
+            <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+              Ulangi Kuis
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-mint-soft border border-mint-border space-y-1.5">
+            <div class="text-xs font-extrabold uppercase text-mint-dark">Area Dikuasai</div>
+            <div id="masteredAreasText" class="text-ink font-medium text-xs sm:text-sm">-</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-coral-soft border border-coral-border space-y-1.5">
+            <div class="text-xs font-extrabold uppercase text-coral-dark">Area Perlu Diulang</div>
+            <div id="reviewAreasText" class="text-ink font-medium text-xs sm:text-sm">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 6: RANGKUMAN & PR PERTEMUAN 1
+         ======================================================= -->
+    <section id="tab-6" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-coral-soft text-coral border border-coral-border">Tab 6 • Lembar Rangkuman</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Rangkuman &amp; PR Pertemuan 1</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Ringkasan 4 Nada & Tone Sandhi -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-soft space-y-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky">1. Ringkasan 4 Nada &amp; Tone Sandhi</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 text-slate-600 font-bold">
+                <tr>
+                  <th class="py-2 px-3">Aturan</th>
+                  <th class="py-2 px-3">Contoh</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="py-2 px-3 font-bold">Nada 1–4</td><td class="py-2 px-3">mā (datar), má (naik), mǎ (turun-naik), mà (turun tajam)</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-coral-dark">不 + Nada 4</td><td class="py-2 px-3 font-hanzi">不是 (<strong>bú</strong> shì), 不对 (<strong>bú</strong> duì)</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-sky-dark">一 + Nada 4</td><td class="py-2 px-3 font-hanzi">一个 (<strong>yí</strong> gè)</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-sky-dark">一 + Nada 1/2/3</td><td class="py-2 px-3 font-hanzi">一天 (<strong>yì</strong> tiān)</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-mint-dark">Nada 3 + Nada 3</td><td class="py-2 px-3 font-hanzi">你好 (nǐ hǎo → <strong>ní</strong> hǎo)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ringkasan 3 Radikal & 4 Stroke Order -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-soft space-y-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-coral">2. Radikal Dasar &amp; Urutan Goresan</h3>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-xl bg-sky-soft border border-sky-border">
+              <div class="font-hanzi text-2xl font-bold text-sky">亻</div>
+              <div class="font-bold text-ink mt-0.5">Orang</div>
+              <div class="font-hanzi text-slate-600">你, 他, 们</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-coral-soft border border-coral-border">
+              <div class="font-hanzi text-2xl font-bold text-coral">女</div>
+              <div class="font-bold text-ink mt-0.5">Perempuan</div>
+              <div class="font-hanzi text-slate-600">她, 好, 妈</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sun-soft border border-sun-border">
+              <div class="font-hanzi text-2xl font-bold text-sun-dark">口</div>
+              <div class="font-bold text-ink mt-0.5">Mulut</div>
+              <div class="font-hanzi text-slate-600">叫, 吗, 吃</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-700 bg-cream border border-slate-200 rounded-xl p-3 space-y-1">
+            <div><strong>Aturan Goresan:</strong> (1) Atas → Bawah (<span class="font-hanzi">三</span>), (2) Kiri → Kanan (<span class="font-hanzi">你</span>), (3) Mendatar → Tegak (<span class="font-hanzi">十</span>), (4) Luar → Isi → Tutup (<span class="font-hanzi">口</span>).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Kalimat Profil Diri Lengkap -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-soft space-y-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-mint-dark">3. Teks Lengkap 3 Kalimat Profil Diri</h3>
+        <div class="space-y-2.5 text-sm">
+          <div class="p-3.5 rounded-xl bg-cream border border-slate-200">
+            <div class="font-hanzi text-lg font-bold text-ink">1. 你好！我叫 Ribka，我是印尼人。</div>
+            <div class="text-xs font-bold text-coral mt-0.5">Nǐ hǎo (Ní hǎo)! Wǒ jiào Ribka, wǒ shì Yìnní rén.</div>
+            <div class="text-xs text-slate-600 mt-0.5">Halo! Nama saya Ribka, saya orang Indonesia.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cream border border-slate-200">
+            <div class="font-hanzi text-lg font-bold text-ink">2. 我是一个上班族，不是学生。</div>
+            <div class="text-xs font-bold text-coral mt-0.5">Wǒ shì yí gè shàngbānzú, bú shì xuésheng.</div>
+            <div class="text-xs text-slate-600 mt-0.5">Saya seorang pekerja kantoran, bukan pelajar.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cream border border-slate-200">
+            <div class="font-hanzi text-lg font-bold text-ink">3. 我喜欢旅游，也喜欢学中文。</div>
+            <div class="text-xs font-bold text-coral mt-0.5">Wǒ xǐhuan lǚyóu, yě xǐhuan xué Zhōngwén.</div>
+            <div class="text-xs text-slate-600 mt-0.5">Saya suka travel, juga suka belajar bahasa Mandarin.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist Tugas Rumah (localStorage) -->
+      <div class="bg-white rounded-2xl border border-violet-border p-5 shadow-soft space-y-3">
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-violet">4. Checklist Tugas Rumah (Sebelum Pertemuan 2)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Instruksi: Centang tugas yang telah diselesaikan (tersimpan otomatis di browser).</p>
+        </div>
+        <div class="space-y-2">
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="hwCheck1" onchange="saveHomeworkChecks()" class="mt-0.5 w-4 h-4 accent-[#8338EC] rounded cursor-pointer" />
+            <span class="text-sm font-medium text-ink">1. Kerjakan 10 soal di tab Latihan &amp; PR lalu salin hasilnya.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="hwCheck2" onchange="saveHomeworkChecks()" class="mt-0.5 w-4 h-4 accent-[#8338EC] rounded cursor-pointer" />
+            <span class="text-sm font-medium text-ink">2. Baca ulang 3 kalimat profil diri pada mode Murni Hanzi (minimal 3 kali).</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="hwCheck3" onchange="saveHomeworkChecks()" class="mt-0.5 w-4 h-4 accent-[#8338EC] rounded cursor-pointer" />
+            <span class="text-sm font-medium text-ink">3. Ketik 3 kalimat perkenalan diri menggunakan keyboard Pinyin di HP/laptop dan kirim di chat sebelum Pertemuan 2.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Prev / Next Bar -->
+    <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+      <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-ink hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        ← Tab Sebelumnya
+      </button>
+      <span id="tabStepLabel" class="text-xs font-bold text-slate-500">Tab 1 / 6</span>
+      <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2 rounded-xl bg-sky text-white text-xs sm:text-sm font-bold hover:bg-sky-dark disabled:opacity-40 disabled:cursor-not-allowed transition">
+        Tab Berikutnya →
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. TOAST & TAB NAVIGATION
+       --------------------------------------------------------- */
+    const TABS = [
+      { id: 1, label: '1. Pinyin & Nada (10 mnt)', activeCls: 'bg-coral text-white border-coral' },
+      { id: 2, label: '2. Radikal & Tulis (10 mnt)', activeCls: 'bg-sun text-white border-sun' },
+      { id: 3, label: '3. Kosakata & Pola (10 mnt)', activeCls: 'bg-mint text-white border-mint' },
+      { id: 4, label: '4. Baca Lepas Pinyin (10 mnt)', activeCls: 'bg-sky text-white border-sky' },
+      { id: 5, label: '5. Latihan & PR (10 mnt)', activeCls: 'bg-violet text-white border-violet' },
+      { id: 6, label: '6. Rangkuman', activeCls: 'bg-ink text-white border-ink' }
+    ];
+
+    let currentTab = 1;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastNotice');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function renderTabNav() {
+      const nav = document.getElementById('tabNav');
+      nav.innerHTML = TABS.map(t => {
+        const isCurrent = t.id === currentTab;
+        return `
+          <button onclick="openTab(${t.id})" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+            isCurrent ? t.activeCls + ' shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openTab(id) {
+      if (id < 1 || id > 6) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setAudioIndicator(false);
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${id}`).classList.add('active');
+      currentTab = id;
+      renderTabNav();
+      document.getElementById('tabStepLabel').textContent = `Tab ${currentTab} / 6`;
+      document.getElementById('prevTabBtn').disabled = currentTab === 1;
+      document.getElementById('nextTabBtn').disabled = currentTab === 6;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (currentTab === 2) {
+        setTimeout(resizeCanvas, 50);
+      }
+    }
+
+    function stepTab(delta) {
+      openTab(currentTab + delta);
+    }
+
+    /* ---------------------------------------------------------
+       2. TIMER (50:00)
+       --------------------------------------------------------- */
+    let remainingSec = 50 * 60;
+    let timerId = null;
+
+    function updateTimerUI() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      el.classList.toggle('text-coral', remainingSec <= 300);
+      el.classList.toggle('text-ink', remainingSec > 300);
+    }
+
+    function startTimer() {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec--;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          showToast('Waktu 50 menit telah selesai.');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSec = 50 * 60;
+      updateTimerUI();
+    }
+
+    /* ---------------------------------------------------------
+       3. WEB SPEECH API (zh-CN)
+       --------------------------------------------------------- */
+    let speechRate = 1.0;
+    let zhVoice = null;
+
+    function loadZhVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      zhVoice =
+        voices.find(v => v.lang.toLowerCase() === 'zh-cn') ||
+        voices.find(v => v.lang.toLowerCase().startsWith('zh')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadZhVoice();
+      window.speechSynthesis.onvoiceschanged = loadZhVoice;
+    }
+
+    function setAudioIndicator(active) {
+      const dot = document.getElementById('audioIndicator');
+      if (active) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-mint audio-dot-active shrink-0';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0';
+      }
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const nBtn = document.getElementById('speedNormalBtn');
+      const sBtn = document.getElementById('speedSlowBtn');
+      if (rate === 1.0) {
+        nBtn.className = 'text-xs font-bold px-2 py-1 rounded-lg bg-sky text-white transition';
+        sBtn.className = 'text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        sBtn.className = 'text-xs font-bold px-2 py-1 rounded-lg bg-coral text-white transition';
+        nBtn.className = 'text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      }
+    }
+
+    function speakZh(text, onEndCb) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Browser tidak mendukung audio Mandarin otomatis.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = speechRate;
+        if (!zhVoice) loadZhVoice();
+        if (zhVoice) u.voice = zhVoice;
+        u.onstart = () => setAudioIndicator(true);
+        u.onend = () => {
+          setAudioIndicator(false);
+          if (typeof onEndCb === 'function') onEndCb();
+        };
+        u.onerror = () => {
+          setAudioIndicator(false);
+          showToast('Suara Mandarin (zh-CN) tidak tersedia di perangkat ini.');
+        };
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        setAudioIndicator(false);
+        showToast('Gagal memutar audio.');
+      }
+    }
+
+    function playSequence(items, index = 0) {
+      if (index >= items.length) return;
+      speakZh(items[index], () => {
+        setTimeout(() => playSequence(items, index + 1), 350);
+      });
+    }
+
+    /* ---------------------------------------------------------
+       4. TAB 1: PINYIN VOWELS & CONSONANTS
+       --------------------------------------------------------- */
+    const VOWELS = [
+      { sym: 'a', note: 'Seperti "a" pada "apa"', ex: 'ā', zh: '啊' },
+      { sym: 'o', note: 'Bibir bulat, "o" pada "bola"', ex: 'ō', zh: '喔' },
+      { sym: 'e', note: 'Seperti "e" pada "emas"', ex: 'ē', zh: '鹅' },
+      { sym: 'i', note: 'Seperti "i" pada "ini"', ex: 'ī', zh: '一' },
+      { sym: 'u', note: 'Seperti "u" pada "ibu"', ex: 'ū', zh: '乌' },
+      { sym: 'ü', note: 'Bibir bulat "u", bunyi "i"', ex: 'ǖ', zh: '鱼' }
+    ];
+
+    const CONSONANTS = [
+      { title: 'b vs p', note: 'b tanpa hembusan, p dengan hembusan kuat', btns: [{ l: 'bā', z: '八' }, { l: 'pā', z: '趴' }] },
+      { title: 'd vs t', note: 'd tanpa hembusan, t dengan hembusan kuat', btns: [{ l: 'dā', z: '搭' }, { l: 'tā', z: '他' }] },
+      { title: 'j', note: 'Seperti "c" tipis, lidah rata di bawah', btns: [{ l: 'jī', z: '鸡' }, { l: 'jiào', z: '叫' }] },
+      { title: 'q vs x', note: 'q hembusan kuat ("ch"), x seperti "sy" tipis', btns: [{ l: 'qī', z: '七' }, { l: 'xī', z: '西' }] },
+      { title: 'zh', note: 'Ujung lidah ditekuk ke atas ("c" tebal)', btns: [{ l: 'zhī', z: '知' }, { l: 'Zhōng', z: '中' }] },
+      { title: 'sh', note: 'Ujung lidah ditekuk ke atas ("sy" tebal)', btns: [{ l: 'shī', z: '师' }, { l: 'shì', z: '是' }] }
+    ];
+
+    function renderPinyinSection() {
+      document.getElementById('vowelGrid').innerHTML = VOWELS.map(v => `
+        <button onclick="speakZh('${v.zh}')" class="p-3.5 rounded-2xl bg-sky-soft/60 border border-sky-border hover:border-sky text-left transition flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-extrabold text-sky">${v.sym}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-sky border border-sky-border">Audio</span>
+          </div>
+          <div class="text-[11px] text-slate-600 leading-snug">${v.note}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('consonantGrid').innerHTML = CONSONANTS.map(c => `
+        <div class="p-3.5 rounded-2xl bg-cream border border-slate-200 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="text-sm font-extrabold text-ink">${c.title}</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${c.note}</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${c.btns.map(b => `
+              <button onclick="speakZh('${b.z}')" class="px-3 py-1.5 rounded-xl bg-white border border-coral-border hover:bg-coral hover:text-white text-xs font-bold text-coral-dark transition">
+                ${b.l}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------------------------------------------------------
+       5. TAB 2: TIANZIGE CANVAS (5 CHARACTERS + UNDO + COLOR)
+       --------------------------------------------------------- */
+    const WRITE_CHARS = [
+      {
+        char: '人', pinyin: 'rén', meaning: 'orang', count: 2,
+        steps: [
+          '1. Goresan miring ke kiri (丿) dari atas ke bawah-kiri.',
+          '2. Goresan miring ke kanan (㇏) mulai dari tengah garis pertama.'
+        ]
+      },
+      {
+        char: '女', pinyin: 'nǚ', meaning: 'perempuan', count: 3,
+        steps: [
+          '1. Goresan miring-kiri lalu patah ke kanan-bawah (𡿨).',
+          '2. Goresan miring ke kiri (丿) menyilang bagian bawah.',
+          '3. Goresan mendatar (一) dari kiri ke kanan di tengah.'
+        ]
+      },
+      {
+        char: '口', pinyin: 'kǒu', meaning: 'mulut', count: 3,
+        steps: [
+          '1. Goresan tegak kiri (丨) dari atas ke bawah.',
+          '2. Goresan mendatar lalu patah turun di kanan (𠃍).',
+          '3. Goresan mendatar penutup di bagian bawah (一).'
+        ]
+      },
+      {
+        char: '好', pinyin: 'hǎo', meaning: 'baik', count: 6,
+        steps: [
+          '1–3. Tulis bagian kiri 女 (nǚ) terlebih dahulu (3 goresan).',
+          '4. Bagian kanan 子: mendatar lalu patah ke kiri-bawah (乛).',
+          '5. Goresan tegak berkait ke kiri di bawah (亅).',
+          '6. Goresan mendatar (一) melintang di tengah 子.'
+        ]
+      },
+      {
+        char: '你', pinyin: 'nǐ', meaning: 'kamu', count: 7,
+        steps: [
+          '1–2. Tulis radikal kiri 亻 (miring kiri, lalu tegak).',
+          '3–4. Bagian atas kanan: miring kiri (丿), lalu mendatar berkait (乛).',
+          '5. Goresan tegak berkait di tengah (亅).',
+          '6–7. Titik miring kiri (丿) lalu titik kanan (丶).'
+        ]
+      }
+    ];
+
+    let activeWriteItem = WRITE_CHARS[0];
+    let showWatermark = true;
+    let penColor = '#1E293B';
+    let canvas, ctx;
+    let isDrawing = false;
+    let strokes = []; // [{color, points: [{x, y}]}]
+    let currentStroke = null;
+
+    function renderCharPicker() {
+      document.getElementById('charPickerBar').innerHTML = WRITE_CHARS.map((item, idx) => {
+        const active = item.char === activeWriteItem.char;
+        return `
+          <button onclick="selectWriteChar(${idx})" class="w-11 h-11 rounded-xl font-hanzi text-xl font-bold border transition ${
+            active ? 'bg-sky text-white border-sky shadow-sm' : 'bg-white text-ink border-slate-200 hover:bg-sky-soft'
+          }">
+            ${item.char}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectWriteChar(idx) {
+      activeWriteItem = WRITE_CHARS[idx];
+      document.getElementById('watermarkChar').textContent = activeWriteItem.char;
+      document.getElementById('guideCharBig').textContent = activeWriteItem.char;
+      document.getElementById('guidePinyin').textContent = activeWriteItem.pinyin;
+      document.getElementById('guideMeaning').textContent = `— ${activeWriteItem.meaning}`;
+      document.getElementById('guideStrokeCount').textContent = `Total: ${activeWriteItem.count} goresan`;
+      document.getElementById('guideStepList').innerHTML = activeWriteItem.steps
+        .map(s => `<li class="p-2 rounded-xl bg-white border border-slate-200">${s}</li>`)
+        .join('');
+      renderCharPicker();
+      clearCanvas();
+    }
+
+    function toggleWatermark() {
+      showWatermark = !showWatermark;
+      document.getElementById('watermarkChar').style.display = showWatermark ? 'block' : 'none';
+      document.getElementById('watermarkBtn').textContent = showWatermark ? 'Bayangan: ON' : 'Bayangan: OFF';
+    }
+
+    function setPenColor(hex, btn) {
+      penColor = hex;
+      document.querySelectorAll('.pen-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-sky'));
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-sky');
+    }
+
+    function initCanvas() {
+      canvas = document.getElementById('hanziCanvas');
+      ctx = canvas.getContext('2d');
+      resizeCanvas();
+
+      canvas.addEventListener('mousedown', onStartDraw);
+      canvas.addEventListener('mousemove', onMoveDraw);
+      window.addEventListener('mouseup', onEndDraw);
+
+      canvas.addEventListener('touchstart', e => {
+        e.preventDefault();
+        onStartDraw(e.touches[0]);
+      }, { passive: false });
+      canvas.addEventListener('touchmove', e => {
+        e.preventDefault();
+        onMoveDraw(e.touches[0]);
+      }, { passive: false });
+      canvas.addEventListener('touchend', onEndDraw);
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+
+    function getPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (evt.clientX - rect.left) / rect.width,
+        y: (evt.clientY - rect.top) / rect.height
+      };
+    }
+
+    function onStartDraw(evt) {
+      isDrawing = true;
+      currentStroke = { color: penColor, points: [getPos(evt)] };
+      strokes.push(currentStroke);
+      redrawCanvas();
+    }
+
+    function onMoveDraw(evt) {
+      if (!isDrawing || !currentStroke) return;
+      currentStroke.points.push(getPos(evt));
+      redrawCanvas();
+    }
+
+    function onEndDraw() {
+      isDrawing = false;
+      currentStroke = null;
+    }
+
+    function redrawCanvas() {
+      if (!ctx || !canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(7, rect.width * 0.032);
+
+      strokes.forEach(st => {
+        if (!st.points.length) return;
+        ctx.strokeStyle = st.color;
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x * rect.width, st.points[0].y * rect.height);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x * rect.width, st.points[i].y * rect.height);
+        }
+        if (st.points.length === 1) {
+          ctx.lineTo(st.points[0].x * rect.width + 0.5, st.points[0].y * rect.height + 0.5);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function undoStroke() {
+      strokes.pop();
+      redrawCanvas();
+    }
+
+    function clearCanvas() {
+      strokes = [];
+      redrawCanvas();
+    }
+
+    /* ---------------------------------------------------------
+       6. TAB 3: 12 KOSAKATA & PEMBUAT PROFIL DIRI
+       --------------------------------------------------------- */
+    const VOCAB_LIST = [
+      { h: '你好', p: 'nǐ hǎo', m: 'halo', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '我', p: 'wǒ', m: 'saya', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '叫', p: 'jiào', m: 'bernama', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '是', p: 'shì', m: 'adalah', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '人', p: 'rén', m: 'orang', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '印尼', p: 'Yìnní', m: 'Indonesia', cat: 'Identitas', bg: 'bg-sky-soft border-sky-border text-sky' },
+      { h: '上班族', p: 'shàngbānzú', m: 'pekerja kantoran', cat: 'Status', bg: 'bg-sun-soft border-sun-border text-sun-dark' },
+      { h: '学生', p: 'xuésheng', m: 'pelajar', cat: 'Status', bg: 'bg-sun-soft border-sun-border text-sun-dark' },
+      { h: '不是', p: 'bú shì', m: 'bukan', cat: 'Status', bg: 'bg-sun-soft border-sun-border text-sun-dark' },
+      { h: '喜欢', p: 'xǐhuan', m: 'suka', cat: 'Hobi', bg: 'bg-mint-soft border-mint-border text-mint-dark' },
+      { h: '旅游', p: 'lǚyóu', m: 'travel / wisata', cat: 'Hobi', bg: 'bg-mint-soft border-mint-border text-mint-dark' },
+      { h: '学中文', p: 'xué Zhōngwén', m: 'belajar Mandarin', cat: 'Hobi', bg: 'bg-mint-soft border-mint-border text-mint-dark' }
+    ];
+
+    let showVocabPinyin = true;
+
+    function renderVocabGrid() {
+      document.getElementById('vocabGrid').innerHTML = VOCAB_LIST.map(v => `
+        <button onclick="speakZh('${v.h}')" class="p-3.5 rounded-2xl border text-left transition hover:shadow-card ${v.bg}">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">${v.cat}</span>
+            <span class="text-[10px] font-bold bg-white/80 px-1.5 py-0.5 rounded-md text-slate-600">Audio</span>
+          </div>
+          <div class="font-hanzi text-2xl font-bold text-ink mt-1">${v.h}</div>
+          <div class="text-xs font-extrabold text-coral mt-0.5 ${showVocabPinyin ? '' : 'invisible'}">${v.p}</div>
+          <div class="text-xs text-slate-700 font-medium mt-0.5">${v.m}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleVocabPinyin() {
+      showVocabPinyin = !showVocabPinyin;
+      document.getElementById('globalVocabPinyinBtn').textContent = showVocabPinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      renderVocabGrid();
+    }
+
+    let showProfilePinyin = true;
+    let currentProfileHanzi = '';
+
+    function updateProfilePreview() {
+      const name = (document.getElementById('profName').value || 'Ribka').trim();
+      const [cH, cP, cM] = document.getElementById('profCountry').value.split('|');
+      const [jH, jP, jM] = document.getElementById('profJob').value.split('|');
+      const [hH, hP, hM] = document.getElementById('profHobby').value.split('|');
+
+      currentProfileHanzi = `我叫${name}。我是${cH}人。我是${jH}。我喜欢${hH}。`;
+      const pinyinText = `Wǒ jiào ${name}. Wǒ shì ${cP} rén. Wǒ shì ${jP}. Wǒ xǐhuan ${hP}.`;
+      const meaningText = `Nama saya ${name}. Saya orang ${cM}. Saya ${jM}. Saya suka ${hM}.`;
+
+      document.getElementById('profileHanziOut').textContent = currentProfileHanzi;
+      document.getElementById('profilePinyinOut').textContent = pinyinText;
+      document.getElementById('profilePinyinOut').classList.toggle('hidden', !showProfilePinyin);
+      document.getElementById('profileMeaningOut').textContent = meaningText;
+    }
+
+    function toggleProfilePinyin() {
+      showProfilePinyin = !showProfilePinyin;
+      document.getElementById('profilePinyinToggleBtn').textContent = showProfilePinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      updateProfilePreview();
+    }
+
+    function speakProfile() {
+      speakZh(currentProfileHanzi);
+    }
+
+    /* ---------------------------------------------------------
+       7. TAB 4: PINYIN FADING (3 KALIMAT) & TANYA-JAWAB LISAN
+       --------------------------------------------------------- */
+    const FADING_SENTENCES = [
+      {
+        full: '你好！我叫Ribka，我是印尼人。',
+        trans: 'Halo! Nama saya Ribka, saya orang Indonesia.',
+        tokens: [
+          { h: '你好', p: 'ní hǎo', m: 'halo (3+3 → 2+3)', hideS2: true, sandhi: true },
+          { h: '！', punct: true },
+          { h: '我', p: 'wǒ', m: 'saya', hideS2: true },
+          { h: '叫', p: 'jiào', m: 'bernama', hideS2: true },
+          { h: 'Ribka', p: 'Ribka', m: 'nama', hideS2: true },
+          { h: '，', punct: true },
+          { h: '我', p: 'wǒ', m: 'saya', hideS2: true },
+          { h: '是', p: 'shì', m: 'adalah', hideS2: true },
+          { h: '印尼', p: 'Yìnní', m: 'Indonesia', hideS2: false },
+          { h: '人', p: 'rén', m: 'orang', hideS2: true },
+          { h: '。', punct: true }
+        ]
+      },
+      {
+        full: '我是一个上班族，不是学生。',
+        trans: 'Saya seorang pekerja kantoran, bukan pelajar.',
+        tokens: [
+          { h: '我', p: 'wǒ', m: 'saya', hideS2: true },
+          { h: '是', p: 'shì', m: 'adalah', hideS2: true },
+          { h: '一个', p: 'yí gè', m: 'seorang (一 → yí)', hideS2: true, sandhi: true },
+          { h: '上班族', p: 'shàngbānzú', m: 'pekerja kantoran', hideS2: false },
+          { h: '，', punct: true },
+          { h: '不是', p: 'bú shì', m: 'bukan (不 → bú)', hideS2: true, sandhi: true },
+          { h: '学生', p: 'xuésheng', m: 'pelajar', hideS2: false },
+          { h: '。', punct: true }
+        ]
+      },
+      {
+        full: '我喜欢旅游，也喜欢学中文。',
+        trans: 'Saya suka travel, juga suka belajar bahasa Mandarin.',
+        tokens: [
+          { h: '我', p: 'wǒ', m: 'saya', hideS2: true },
+          { h: '喜欢', p: 'xǐhuan', m: 'suka', hideS2: false },
+          { h: '旅游', p: 'lǚyóu', m: 'travel / wisata', hideS2: false },
+          { h: '，', punct: true },
+          { h: '也', p: 'yě', m: 'juga', hideS2: false },
+          { h: '喜欢', p: 'xǐhuan', m: 'suka', hideS2: false },
+          { h: '学中文', p: 'xué Zhōngwén', m: 'belajar Mandarin', hideS2: false },
+          { h: '。', punct: true }
+        ]
+      }
+    ];
+
+    let fadingStage = 1;
+    let showFadingTrans = false;
+
+    function setFadingStage(stage) {
+      fadingStage = stage;
+      [1, 2, 3].forEach(s => {
+        const btn = document.getElementById(`stageBtn${s}`);
+        if (s === stage) {
+          const activeColor = s === 1 ? 'bg-coral border-coral' : s === 2 ? 'bg-sun border-sun' : 'bg-mint border-mint';
+          btn.className = `py-2.5 px-4 rounded-xl text-xs font-extrabold text-white border transition ${activeColor}`;
+        } else {
+          btn.className = 'py-2.5 px-4 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+
+      const inst = document.getElementById('fadingInstruction');
+      if (stage === 1) {
+        inst.textContent = 'Instruksi: Baca 3 kalimat berikut dengan Pinyin penuh. Perhatikan kata bertanda warna (perubahan nada).';
+      } else if (stage === 2) {
+        inst.textContent = 'Instruksi: Pinyin kata dasar (你好, 我, 叫, 是, 人, 一个, 不是) disembunyikan. Baca langsung.';
+      } else {
+        inst.textContent = 'Instruksi: Baca tanpa Pinyin. Klik kata tertentu jika lupa Pinyin atau ingin memutar audio.';
+      }
+
+      document.getElementById('wordInspectorBar').classList.add('hidden');
+      renderFadingSentences();
+    }
+
+    function toggleFadingTrans() {
+      showFadingTrans = !showFadingTrans;
+      document.getElementById('toggleFadingTransBtn').textContent = showFadingTrans ? 'Sembunyikan Terjemahan' : 'Tampilkan Terjemahan';
+      renderFadingSentences();
+    }
+
+    function renderFadingSentences() {
+      document.getElementById('fadingSentencesContainer').innerHTML = FADING_SENTENCES.map((s, sIdx) => {
+        const tokensHtml = s.tokens.map((tok, tIdx) => {
+          if (tok.punct) {
+            return `<span class="font-hanzi text-2xl font-bold text-ink self-end pb-0.5">${tok.h}</span>`;
+          }
+          const showP = fadingStage === 1 || (fadingStage === 2 && !tok.hideS2);
+          const sandhiBadge = (fadingStage === 1 && tok.sandhi) ? 'bg-coral-soft px-1.5 rounded-md text-coral-dark' : 'text-sky';
+          return `
+            <span onclick="inspectFadingWord(${sIdx}, ${tIdx}, this)" class="fade-word">
+              <span class="text-xs font-bold leading-tight mb-0.5 ${showP ? sandhiBadge : 'text-transparent select-none'}">${tok.p}</span>
+              <span class="font-hanzi text-2xl font-bold text-ink leading-snug">${tok.h}</span>
+            </span>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-500">Kalimat ${sIdx + 1}</span>
+              <button onclick="speakZh('${s.full}')" class="px-3 py-1 rounded-lg bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+                Putar Kalimat
+              </button>
+            </div>
+            <div class="flex flex-wrap items-end gap-x-0.5 gap-y-1">
+              ${tokensHtml}
+            </div>
+            <p class="${showFadingTrans ? '' : 'hidden'} text-xs text-slate-600 pt-2 border-t border-slate-200">${s.trans}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectFadingWord(sIdx, tIdx, el) {
+      const tok = FADING_SENTENCES[sIdx].tokens[tIdx];
+      if (tok.punct) return;
+      document.querySelectorAll('.fade-word').forEach(w => w.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('wiHanzi').textContent = tok.h;
+      document.getElementById('wiPinyin').textContent = tok.p;
+      document.getElementById('wiMeaning').textContent = tok.m;
+      document.getElementById('wordInspectorBar').classList.remove('hidden');
+      speakZh(tok.h);
+    }
+
+    function speakAllFading() {
+      playSequence(FADING_SENTENCES.map(s => s.full));
+    }
+
+    /* Bagian B: 4 Kartu Tanya-Jawab Lisan */
+    const QA_CARDS = [
+      { q: '你叫什么名字？', p: 'Nǐ jiào shénme míngzi?', guide: '我叫...' },
+      { q: '你是哪国人？', p: 'Nǐ shì nǎ guó rén?', guide: '我是...人。' },
+      { q: '你是学生吗？', p: 'Nǐ shì xuésheng ma?', guide: '是 / 不是，我是...' },
+      { q: '你喜欢做什么？', p: 'Nǐ xǐhuan zuò shénme?', guide: '我喜欢...' }
+    ];
+
+    function renderQaCards() {
+      document.getElementById('qaCardsContainer').innerHTML = QA_CARDS.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-violet">Pertanyaan ${idx + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="speakZh('${item.q}')" class="px-3 py-1.5 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+                Putar Audio
+              </button>
+              <button onclick="toggleQaText(${idx}, this)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50 transition">
+                Lihat Teks &amp; Panduan Jawab
+              </button>
+            </div>
+          </div>
+          <div id="qaReveal-${idx}" class="hidden pt-2.5 border-t border-slate-200 space-y-1">
+            <div class="font-hanzi text-lg font-bold text-ink">${item.q}</div>
+            <div class="text-xs font-bold text-coral">${item.p}</div>
+            <div class="text-xs text-slate-700 pt-1"><strong>Panduan jawab:</strong> <span class="font-hanzi font-bold text-sky">${item.guide}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleQaText(idx, btn) {
+      const box = document.getElementById(`qaReveal-${idx}`);
+      const hidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Sembunyikan Teks' : 'Lihat Teks & Panduan Jawab';
+    }
+
+    /* ---------------------------------------------------------
+       8. TAB 5: KUIS 10 SOAL INTERAKTIF (TERMASUK SUSUN KALIMAT)
+       --------------------------------------------------------- */
+    const QUIZ_QUESTIONS = [
+      {
+        num: 1,
+        area: 'Listening Nada',
+        type: 'mc',
+        audio: '马',
+        prompt: 'Putar audio berikut. Pilih tanda nada yang tepat.',
+        options: ['mā', 'má', 'mǎ', 'mà'],
+        correct: 2,
+        explanation: 'Audio melafalkan mǎ (Nada 3: turun-naik).'
+      },
+      {
+        num: 2,
+        area: 'Tone Sandhi 不',
+        type: 'mc',
+        prompt: 'Bagaimana pelafalan yang tepat untuk "不是"?',
+        options: ['bú shì', 'bù shì', 'bū shì', 'bǔ shì'],
+        correct: 0,
+        explanation: '不 (bù) di depan Nada 4 (shì) berubah menjadi Nada 2 (bú) → bú shì.'
+      },
+      {
+        num: 3,
+        area: 'Tone Sandhi 一',
+        type: 'mc',
+        prompt: 'Bagaimana pelafalan yang tepat untuk "一个"?',
+        options: ['yí gè', 'yī gè', 'yì gè', 'yǐ gè'],
+        correct: 0,
+        explanation: '一 (yī) di depan Nada 4 (gè) berubah menjadi Nada 2 (yí) → yí gè.'
+      },
+      {
+        num: 4,
+        area: 'Radikal 亻',
+        type: 'mc',
+        prompt: 'Karakter mana yang menggunakan radikal orang (亻)?',
+        options: ['你', '口', '女', '一'],
+        correct: 0,
+        explanation: 'Karakter 你 memiliki radikal 亻 di sisi kiri.'
+      },
+      {
+        num: 5,
+        area: 'Radikal 女',
+        type: 'mc',
+        prompt: 'Karakter 好 (baik) tersusun dari radikal 女 (perempuan) dan 子 (anak). Apa arti "你好"?',
+        options: ['Terima kasih', 'Halo', 'Sampai jumpa', 'Maaf'],
+        correct: 1,
+        explanation: '你好 (nǐ hǎo / ní hǎo) berarti Halo.'
+      },
+      {
+        num: 6,
+        area: 'Radikal 口',
+        type: 'mc',
+        prompt: 'Karakter mana yang memiliki radikal mulut (口) dan berarti "bernama/memanggil"?',
+        options: ['叫', '他', '人', '她'],
+        correct: 0,
+        explanation: '叫 (jiào) memiliki radikal 口 di sisi kiri dan berarti bernama/memanggil.'
+      },
+      {
+        num: 7,
+        area: 'Aturan Stroke Order',
+        type: 'mc',
+        prompt: 'Saat menulis karakter 十, goresan mana yang ditulis lebih dahulu?',
+        options: ['Mendatar (一) lalu tegak (丨)', 'Tegak (丨) lalu mendatar (一)'],
+        correct: 0,
+        explanation: 'Aturan urutan goresan: mendatar (一) ditulis lebih dahulu sebelum tegak (丨).'
+      },
+      {
+        num: 8,
+        area: 'Baca Tanpa Pinyin',
+        type: 'mc',
+        prompt: 'Apa arti kalimat "我是印尼人。"?',
+        options: ['Saya orang Indonesia.', 'Saya suka Indonesia.', 'Nama saya Indonesia.', 'Saya bukan orang Indonesia.'],
+        correct: 0,
+        explanation: '我 (saya) + 是 (adalah) + 印尼 (Indonesia) + 人 (orang).'
+      },
+      {
+        num: 9,
+        area: 'Susun Kalimat',
+        type: 'order',
+        prompt: 'Klik blok kata secara berurutan untuk membentuk kalimat "Saya suka travel".',
+        blocks: ['旅游', '我', '喜欢'],
+        answer: ['我', '喜欢', '旅游'],
+        explanation: 'Susunan yang tepat: 我喜欢旅游 (Wǒ xǐhuan lǚyóu).'
+      },
+      {
+        num: 10,
+        area: 'Listening & Respon',
+        type: 'mc',
+        audio: '你喜欢学中文吗？',
+        prompt: 'Putar audio berikut. Pilih jawaban yang sesuai.',
+        options: ['喜欢，我喜欢学中文。', '我叫 Ribka。', '我是印尼人。', '不对。'],
+        correct: 0,
+        explanation: 'Pertanyaan: 你喜欢学中文吗？ (Apakah kamu suka belajar Mandarin?) → Jawaban: 喜欢，我喜欢学中文。'
+      }
+    ];
+
+    let qIndex = 0;
+    let qScore = 0;
+    let qStreak = 0;
+    let qAnswered = false;
+    let qResults = []; // {num, area, correct}
+    let orderSelected = [];
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[qIndex];
+      document.getElementById('quizProgressBadge').textContent = `Soal ${qIndex + 1} / 10`;
+      document.getElementById('quizScoreBadge').textContent = `Skor: ${qScore} / 10`;
+      document.getElementById('quizStreakBadge').textContent = `Streak: ${qStreak}`;
+      document.getElementById('quizProgressBar').style.width = `${((qIndex + 1) / 10) * 100}%`;
+
+      const container = document.getElementById('quizCardContainer');
+      qAnswered = false;
+      orderSelected = [];
+
+      let bodyHtml = '';
+      if (q.type === 'mc') {
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="mcOptionsBox">
+            ${q.options.map((opt, idx) => `
+              <button onclick="submitMcAnswer(${idx})" class="mc-opt-btn p-3.5 rounded-xl bg-cream border border-slate-200 hover:border-sky text-left font-hanzi text-base font-bold text-ink transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-sans font-extrabold text-slate-600 flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        // Order sentence builder
+        bodyHtml = `
+          <div class="space-y-3">
+            <div id="orderDropZone" class="min-h-[56px] p-3 rounded-xl bg-cream border-2 border-dashed border-sky-border flex flex-wrap items-center gap-2">
+              <span class="text-xs text-slate-400">Klik blok di bawah untuk menyusun kalimat...</span>
+            </div>
+            <div id="orderBlockBank" class="flex flex-wrap gap-2">
+              ${q.blocks.map((blk, idx) => `
+                <button id="ordBlk-${idx}" onclick="pickOrderBlock(${idx}, '${blk}')" class="px-4 py-2.5 rounded-xl bg-white border-2 border-violet-border hover:bg-violet-soft font-hanzi text-xl font-bold text-ink transition">
+                  ${blk}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="checkOrderBtn" onclick="submitOrderAnswer()" class="px-4 py-2 rounded-xl bg-violet text-white text-xs font-bold hover:bg-violet-dark transition">
+                Periksa Susunan
+              </button>
+              <button id="resetOrderBtn" onclick="resetOrderBlocks()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                Reset Susunan
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-violet">Soal ${q.num} • ${q.area}</span>
+          ${q.audio ? `
+            <button onclick="speakZh('${q.audio}')" class="px-3.5 py-1.5 rounded-xl bg-sky text-white text-xs font-bold hover:bg-sky-dark transition">
+              Putar Audio Soal
+            </button>
+          ` : ''}
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold text-ink font-hanzi">${q.prompt}</h3>
+        ${bodyHtml}
+        <div id="quizFeedbackBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium border"></div>
+        <div class="flex justify-end pt-1">
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-sky text-white text-xs sm:text-sm font-bold hover:bg-sky-dark transition">
+            ${qIndex === 9 ? 'Lihat Hasil Akhir' : 'Soal Berikutnya →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitMcAnswer(selectedIdx) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const q = QUIZ_QUESTIONS[qIndex];
+      const isCorrect = selectedIdx === q.correct;
+
+      const btns = document.querySelectorAll('.mc-opt-btn');
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.className = 'mc-opt-btn p-3.5 rounded-xl bg-mint-soft border-2 border-mint text-left font-hanzi text-base font-bold text-mint-dark flex items-center gap-2.5';
+        } else if (idx === selectedIdx) {
+          btn.className = 'mc-opt-btn p-3.5 rounded-xl bg-coral-soft border-2 border-coral text-left font-hanzi text-base font-bold text-coral-dark flex items-center gap-2.5';
+        } else {
+          btn.className = 'mc-opt-btn p-3.5 rounded-xl bg-white border border-slate-200 text-left font-hanzi text-base font-bold text-slate-400 flex items-center gap-2.5';
+        }
+      });
+
+      recordQuizResult(isCorrect, q);
+    }
+
+    function pickOrderBlock(idx, word) {
+      if (qAnswered) return;
+      const btn = document.getElementById(`ordBlk-${idx}`);
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.add('opacity-40');
+      orderSelected.push({ idx, word });
+      renderOrderDropZone();
+    }
+
+    function renderOrderDropZone() {
+      const zone = document.getElementById('orderDropZone');
+      if (!orderSelected.length) {
+        zone.innerHTML = '<span class="text-xs text-slate-400">Klik blok di bawah untuk menyusun kalimat...</span>';
+        return;
+      }
+      zone.innerHTML = orderSelected.map(item => `
+        <span class="px-3.5 py-1.5 rounded-xl bg-sky text-white font-hanzi text-xl font-bold">${item.word}</span>
+      `).join('');
+    }
+
+    function resetOrderBlocks() {
+      if (qAnswered) return;
+      orderSelected = [];
+      QUIZ_QUESTIONS[qIndex].blocks.forEach((_, idx) => {
+        const btn = document.getElementById(`ordBlk-${idx}`);
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-40');
+        }
+      });
+      renderOrderDropZone();
+    }
+
+    function submitOrderAnswer() {
+      if (qAnswered) return;
+      const q = QUIZ_QUESTIONS[qIndex];
+      if (orderSelected.length < q.answer.length) {
+        showToast('Pilih seluruh blok kata terlebih dahulu.');
+        return;
+      }
+      qAnswered = true;
+      document.getElementById('checkOrderBtn').disabled = true;
+      document.getElementById('resetOrderBtn').disabled = true;
+      const userArr = orderSelected.map(i => i.word);
+      const isCorrect = userArr.join('') === q.answer.join('');
+      if (isCorrect) speakZh(q.answer.join(''));
+      recordQuizResult(isCorrect, q);
+    }
+
+    function recordQuizResult(isCorrect, q) {
+      if (isCorrect) {
+        qScore++;
+        qStreak++;
+      } else {
+        qStreak = 0;
+      }
+      qResults.push({ num: q.num, area: q.area, correct: isCorrect });
+      document.getElementById('quizScoreBadge').textContent = `Skor: ${qScore} / 10`;
+      document.getElementById('quizStreakBadge').textContent = `Streak: ${qStreak}`;
+
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-medium border bg-mint-soft border-mint-border text-ink';
+        fb.innerHTML = `<strong>Jawaban benar.</strong> ${q.explanation}`;
+      } else {
+        fb.className = 'p-3.5 rounded-xl text-xs sm:text-sm font-medium border bg-coral-soft border-coral-border text-ink';
+        fb.innerHTML = `<strong>Belum tepat.</strong> ${q.explanation}`;
+      }
+
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIndex < QUIZ_QUESTIONS.length - 1) {
+        qIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quizCardContainer').classList.add('hidden');
+      document.getElementById('quizResultContainer').classList.remove('hidden');
+      document.getElementById('finalScoreTitle').textContent = `Skor Akhir: ${qScore} / 10`;
+
+      const mastered = qResults.filter(r => r.correct).map(r => r.area);
+      const review = qResults.filter(r => !r.correct).map(r => `Soal ${r.num} (${r.area})`);
+
+      document.getElementById('masteredAreasText').textContent = mastered.length ? mastered.join(', ') : 'Belum ada.';
+      document.getElementById('reviewAreasText').textContent = review.length ? review.join(', ') : 'Tidak ada.';
+    }
+
+    function resetQuiz() {
+      qIndex = 0;
+      qScore = 0;
+      qStreak = 0;
+      qResults = [];
+      document.getElementById('quizResultContainer').classList.add('hidden');
+      document.getElementById('quizCardContainer').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function copyQuizResult() {
+      const mastered = qResults.filter(r => r.correct).map(r => r.area);
+      const review = qResults.filter(r => !r.correct).map(r => `Soal ${r.num} (${r.area})`);
+      const summary =
+`Hasil Latihan Review Pertemuan 1 — Ribka
+Skor Akhir: ${qScore} / 10
+Area Dikuasai: ${mastered.length ? mastered.join(', ') : '-'}
+Area Perlu Diulang: ${review.length ? review.join(', ') : 'Tidak ada'}`;
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Hasil kuis berhasil disalin.');
+      } catch (e) {
+        showToast('Gagal menyalin hasil.');
+      }
+    }
+
+    /* ---------------------------------------------------------
+       9. TAB 6: HOMEWORK CHECKLIST (localStorage)
+       --------------------------------------------------------- */
+    const HW_STORAGE_KEY = 'ribka_p1_hw_checks';
+
+    function saveHomeworkChecks() {
+      try {
+        const state = {
+          c1: document.getElementById('hwCheck1').checked,
+          c2: document.getElementById('hwCheck2').checked,
+          c3: document.getElementById('hwCheck3').checked
+        };
+        localStorage.setItem(HW_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadHomeworkChecks() {
+      try {
+        const raw = localStorage.getItem(HW_STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        document.getElementById('hwCheck1').checked = !!state.c1;
+        document.getElementById('hwCheck2').checked = !!state.c2;
+        document.getElementById('hwCheck3').checked = !!state.c3;
+      } catch (e) {}
+    }
+
+    /* ---------------------------------------------------------
+       10. INITIALIZE APP
+       --------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabNav();
+      updateTimerUI();
+      renderPinyinSection();
+      selectWriteChar(0);
+      initCanvas();
+      renderVocabGrid();
+      updateProfilePreview();
+      renderFadingSentences();
+      renderQaCards();
+      renderQuizQuestion();
+      loadHomeworkChecks();
+      openTab(1);
+    });
+  </script>
+</body>
+</html>
