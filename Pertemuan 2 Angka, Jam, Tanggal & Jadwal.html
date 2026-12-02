@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pertemuan 2: Angka, Jam, Tanggal &amp; Jadwal Harian — Ribka</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & Noto Sans SC (Hanzi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7',
+            ink: '#1E293B',
+            coral: {
+              DEFAULT: '#FF6B6B',
+              soft: '#FFF0F0',
+              border: '#FFD1D1',
+              dark: '#DC4C4C'
+            },
+            sun: {
+              DEFAULT: '#FFD166',
+              soft: '#FFF9E6',
+              border: '#FFE8A8',
+              dark: '#B88200'
+            },
+            mint: {
+              DEFAULT: '#06D6A0',
+              soft: '#E8FBF5',
+              border: '#B5F1DF',
+              dark: '#049E76'
+            },
+            sky: {
+              DEFAULT: '#4CC9F0',
+              soft: '#ECFAFE',
+              border: '#BDEBFB',
+              dark: '#0E8BB3'
+            },
+            violet: {
+              DEFAULT: '#9B5DE5',
+              soft: '#F5EEFD',
+              border: '#DFC7FA',
+              dark: '#7A3BC4'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hanzi: ['"Noto Sans SC"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 4px 18px -4px rgba(30, 41, 59, 0.06)',
+            card: '0 2px 8px -2px rgba(30, 41, 59, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-hanzi {
+      font-family: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tianzige Canvas Frame */
+    .tianzige-box {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 2.5px solid #4CC9F0;
+      border-radius: 16px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Interactive word token in Pinyin Fading */
+    .fade-word {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .fade-word:hover {
+      background-color: #FFF9E6;
+    }
+    .fade-word.selected {
+      background-color: #ECFAFE;
+      outline: 2px solid #0E8BB3;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .audio-dot-active {
+      animation: pulseDot 0.9s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       STICKY HEADER: Judul, Timer 50:00, Audio & 6 Tab Nav
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title & Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-hanzi text-xl font-bold shadow-sm shrink-0">
+            时
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-ink truncate">
+              Pertemuan 2 · Angka, Jam, Tanggal &amp; Jadwal
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sun-soft text-sun-dark border border-sun-border">
+                50 Menit · Beginner · Ribka
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer & Audio Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Countdown Timer 50:00 -->
+          <div class="flex items-center gap-1.5 bg-white border border-sun-border rounded-xl px-2.5 py-1.5 shadow-card">
+            <span id="timerDisplay" class="font-mono text-sm font-extrabold text-ink w-12 text-center">50:00</span>
+            <button onclick="startTimer()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-mint text-white hover:bg-mint-dark transition">
+              Mulai
+            </button>
+            <button onclick="pauseTimer()" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Jeda
+            </button>
+            <button onclick="resetTimer()" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Audio Control (zh-CN) -->
+          <div class="flex items-center gap-1.5 bg-white border border-sky-border rounded-xl px-2 py-1.5 shadow-card">
+            <span id="audioDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0" title="Status Audio"></span>
+            <button id="speedNormalBtn" onclick="setSpeechRate(1.0)" class="text-xs font-bold px-2 py-1 rounded-lg bg-sky-dark text-white transition">
+              Normal (1.0x)
+            </button>
+            <button id="speedSlowBtn" onclick="setSpeechRate(0.65)" class="text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+              Pelan (0.65x)
+            </button>
+            <button onclick="speakZh('现在两点半')" class="text-xs font-bold px-2 py-1 rounded-lg bg-violet-soft text-violet-dark border border-violet-border hover:bg-violet hover:text-white transition">
+              Tes Audio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Numbered Tab Pills -->
+      <nav id="tabNav" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Navigasi Pertemuan 2">
+        <!-- Populated by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Inline Toast Notification (No alert()) -->
+  <div id="toastNotice" class="fixed bottom-4 right-4 z-50 max-w-xs bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Notifikasi
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT (6 TABS)
+       ========================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- =======================================================
+         TAB 1: REVIEW & PINYIN KUNCI (6 MENIT)
+         ======================================================= -->
+    <section id="tab-1" class="tab-panel active space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-coral-soft text-coral-dark border border-coral-border">Tab 1 · 6 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Review &amp; Pinyin Kunci</h2>
+      </div>
+
+      <!-- Bagian A: Review Kilat Pertemuan 1 (4 Kartu Flip) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian A — Review Kilat Pertemuan 1</h3>
+          <p class="text-xs text-slate-500 mt-1">1. Klik kartu untuk membuka Pinyin dan arti. 2. Putar audio lalu ulangi pelafalan.</p>
+        </div>
+
+        <div id="reviewFlipGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bagian B: Fokus Pelafalan Pinyin untuk Angka & Waktu -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Fokus Pelafalan Pinyin (Angka &amp; Waktu)</h3>
+          <p class="text-xs text-slate-500 mt-1">1. Dengarkan audio pada tiap pasangan bunyi. 2. Ulangi dengan memperhatikan posisi lidah.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Contrast 1: s vs sh -->
+          <div class="p-4 rounded-2xl bg-coral-soft/60 border border-coral-border space-y-3">
+            <div class="text-sm font-extrabold text-coral-dark">1. Bunyi "s" vs "sh"</div>
+            <div class="space-y-2">
+              <div class="p-3 rounded-xl bg-white border border-coral-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">四 <span class="font-sans text-xs font-extrabold text-coral-dark ml-1">sì (4)</span></div>
+                  <div class="text-[11px] text-slate-600">Lidah datar di belakang gigi depan.</div>
+                </div>
+                <button onclick="speakZh('四')" class="px-2.5 py-1.5 rounded-lg bg-coral text-white text-xs font-bold hover:bg-coral-dark transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-coral-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">十 <span class="font-sans text-xs font-extrabold text-coral-dark ml-1">shí (10)</span></div>
+                  <div class="text-[11px] text-slate-600">Ujung lidah ditekuk ke atas ("sy" tebal).</div>
+                </div>
+                <button onclick="speakZh('十')" class="px-2.5 py-1.5 rounded-lg bg-coral text-white text-xs font-bold hover:bg-coral-dark transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-coral-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">三 <span class="font-sans text-xs font-extrabold text-coral-dark ml-1">sān (3)</span></div>
+                  <div class="text-[11px] text-slate-600">Bunyi "s" datar seperti bahasa Indonesia.</div>
+                </div>
+                <button onclick="speakZh('三')" class="px-2.5 py-1.5 rounded-lg bg-coral text-white text-xs font-bold hover:bg-coral-dark transition shrink-0">Audio</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrast 2: q vs j vs x -->
+          <div class="p-4 rounded-2xl bg-sky-soft/70 border border-sky-border space-y-3">
+            <div class="text-sm font-extrabold text-sky-dark">2. Bunyi "q" vs "j" vs "x"</div>
+            <div class="space-y-2">
+              <div class="p-3 rounded-xl bg-white border border-sky-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">七 <span class="font-sans text-xs font-extrabold text-sky-dark ml-1">qī (7)</span></div>
+                  <div class="text-[11px] text-slate-600">Seperti "ch" tipis dengan hembusan udara kuat.</div>
+                </div>
+                <button onclick="speakZh('七')" class="px-2.5 py-1.5 rounded-lg bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-sky-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">九 <span class="font-sans text-xs font-extrabold text-sky-dark ml-1">jiǔ (9)</span></div>
+                  <div class="text-[11px] text-slate-600">Seperti "c" tipis tanpa hembusan udara.</div>
+                </div>
+                <button onclick="speakZh('九')" class="px-2.5 py-1.5 rounded-lg bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-sky-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">星 <span class="font-sans text-xs font-extrabold text-sky-dark ml-1">xīng (bintang/pekan)</span></div>
+                  <div class="text-[11px] text-slate-600">Seperti "sy" tipis, sudut bibir agak ditarik.</div>
+                </div>
+                <button onclick="speakZh('星')" class="px-2.5 py-1.5 rounded-lg bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition shrink-0">Audio</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrast 3: z vs zh -->
+          <div class="p-4 rounded-2xl bg-mint-soft/70 border border-mint-border space-y-3">
+            <div class="text-sm font-extrabold text-mint-dark">3. Bunyi "z" vs "zh"</div>
+            <div class="space-y-2">
+              <div class="p-3 rounded-xl bg-white border border-mint-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">早 <span class="font-sans text-xs font-extrabold text-mint-dark ml-1">zǎo (pagi)</span></div>
+                  <div class="text-[11px] text-slate-600">Seperti "ts" lembut, lidah datar di depan.</div>
+                </div>
+                <button onclick="speakZh('早')" class="px-2.5 py-1.5 rounded-lg bg-mint text-white text-xs font-bold hover:bg-mint-dark transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-mint-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">在 <span class="font-sans text-xs font-extrabold text-mint-dark ml-1">zài (di / sedang)</span></div>
+                  <div class="text-[11px] text-slate-600">Sama dengan "z" datar, diikuti bunyi "ai".</div>
+                </div>
+                <button onclick="speakZh('在')" class="px-2.5 py-1.5 rounded-lg bg-mint text-white text-xs font-bold hover:bg-mint-dark transition shrink-0">Audio</button>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-mint-border flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-hanzi text-lg font-bold text-ink">中 <span class="font-sans text-xs font-extrabold text-mint-dark ml-1">zhōng (tengah)</span></div>
+                  <div class="text-[11px] text-slate-600">Ujung lidah ditekuk ke atas ("c" tebal).</div>
+                </div>
+                <button onclick="speakZh('中')" class="px-2.5 py-1.5 rounded-lg bg-mint text-white text-xs font-bold hover:bg-mint-dark transition shrink-0">Audio</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 2: ANGKA, HARI & KALENDER (11 MENIT)
+         ======================================================= -->
+    <section id="tab-2" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sun-soft text-sun-dark border border-sun-border">Tab 2 · 11 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Angka, Hari &amp; Kalender</h2>
+      </div>
+
+      <!-- Bagian A: Angka 0–10 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Bagian A — Angka 0–10</h3>
+            <p class="text-xs text-slate-500 mt-0.5">1. Klik kartu untuk memutar audio. 2. Sembunyikan Pinyin untuk latihan membaca Hanzi murni.</p>
+          </div>
+          <button id="toggleNumPinyinBtn" onclick="toggleNumberPinyin()" class="px-3.5 py-2 rounded-xl bg-violet text-white text-xs font-bold hover:bg-violet-dark transition">
+            Sembunyikan Pinyin
+          </button>
+        </div>
+
+        <div id="numberGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bagian B: Rumus Angka 11–99 (Konverter Mini) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Rumus Angka 11–99</h3>
+          <p class="text-xs text-slate-500 mt-1">Pola: <strong>11 = 十一</strong> (10 + 1), <strong>20 = 二十</strong> (2 × 10), <strong>25 = 二十五</strong> (2 × 10 + 5).</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-sun-border space-y-4">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex-1 min-w-[200px] space-y-1.5">
+              <label for="numSlider" class="text-xs font-bold text-slate-600">Geser atau ketik angka (1–99):</label>
+              <input id="numSlider" type="range" min="1" max="99" value="25" oninput="syncNumberConverter(this.value)" class="w-full accent-[#FF6B6B] cursor-pointer" />
+            </div>
+            <input id="numInput" type="number" min="1" max="99" value="25" oninput="syncNumberConverter(this.value)" class="w-20 px-3 py-2 rounded-xl border border-slate-300 bg-white text-center text-lg font-extrabold text-ink focus:outline-none focus:border-coral" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div id="convHanzi" class="font-hanzi text-3xl font-bold text-ink">二十五</div>
+              <div id="convPinyin" class="text-sm font-extrabold text-coral-dark mt-0.5">èrshíwǔ</div>
+            </div>
+            <button onclick="speakZh(document.getElementById('convHanzi').textContent)" class="px-4 py-2 rounded-xl bg-coral text-white text-xs font-bold hover:bg-coral-dark transition">
+              Dengarkan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Kalender (Urutan Besar -> Kecil, 7 Hari, Pembuat Tanggal) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian C — Kalender &amp; Hari dalam Seminggu</h3>
+          <p class="text-xs text-slate-500 mt-1">Urutan tanggal Mandarin dimulai dari satuan terbesar ke terkecil: <strong>Tahun → Bulan → Tanggal</strong>.</p>
+        </div>
+
+        <!-- Visual Blocks: 年 -> 月 -> 日/号 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="speakZh('年')" class="p-4 rounded-2xl bg-coral-soft border border-coral-border text-left hover:border-coral transition">
+            <div class="text-xs font-extrabold text-coral-dark uppercase">1. Tahun</div>
+            <div class="font-hanzi text-2xl font-bold text-ink mt-1">年 <span class="font-sans text-sm font-bold text-coral-dark">nián</span></div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Contoh: 2026年</div>
+          </button>
+          <button onclick="speakZh('月')" class="p-4 rounded-2xl bg-sun-soft border border-sun-border text-left hover:border-sun transition">
+            <div class="text-xs font-extrabold text-sun-dark uppercase">2. Bulan</div>
+            <div class="font-hanzi text-2xl font-bold text-ink mt-1">月 <span class="font-sans text-sm font-bold text-sun-dark">yuè</span></div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Angka 1–12 + 月 (contoh: 十二月)</div>
+          </button>
+          <button onclick="speakZh('日，号')" class="p-4 rounded-2xl bg-mint-soft border border-mint-border text-left hover:border-mint transition">
+            <div class="text-xs font-extrabold text-mint-dark uppercase">3. Tanggal</div>
+            <div class="font-hanzi text-2xl font-bold text-ink mt-1">日 <span class="font-sans text-xs font-bold text-mint-dark">rì</span> / 号 <span class="font-sans text-xs font-bold text-mint-dark">hào</span></div>
+            <div class="text-[11px] text-slate-600 mt-0.5"><strong>日</strong> untuk tulisan/kalender, <strong>号</strong> untuk percakapan.</div>
+          </button>
+        </div>
+
+        <!-- 7 Days Interactive Table -->
+        <div class="space-y-2.5 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-dark">7 Hari dalam Seminggu (星期 xīngqī)</div>
+            <button id="toggleDaysPinyinBtn" onclick="toggleDaysPinyin()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50 transition">
+              Sembunyikan Pinyin
+            </button>
+          </div>
+          <div id="daysGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Date Builder -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-sky-border space-y-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-dark">Latihan: Pembuat Tanggal</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="dateMonth" class="block text-xs font-bold text-slate-600 mb-1">Bulan</label>
+              <select id="dateMonth" onchange="updateDateBuilder()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink"></select>
+            </div>
+            <div>
+              <label for="dateDayNum" class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+              <select id="dateDayNum" onchange="updateDateBuilder()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink"></select>
+            </div>
+            <div>
+              <label for="dateWeekday" class="block text-xs font-bold text-slate-600 mb-1">Hari</label>
+              <select id="dateWeekday" onchange="updateDateBuilder()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink"></select>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div id="dateBuilderHanzi" class="font-hanzi text-xl sm:text-2xl font-bold text-ink"></div>
+              <div id="dateBuilderPinyin" class="text-xs sm:text-sm font-bold text-coral-dark mt-1"></div>
+              <div id="dateBuilderMeaning" class="text-xs text-slate-600 mt-0.5"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggleDateBuilderPinyinBtn" onclick="toggleDateBuilderPinyin()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+                Sembunyikan Pinyin
+              </button>
+              <button onclick="speakZh(document.getElementById('dateBuilderHanzi').textContent)" class="px-3.5 py-1.5 rounded-xl bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+                Putar Audio
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: MEMBACA JAM & BAGIAN HARI (11 MENIT)
+         ======================================================= -->
+    <section id="tab-3" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-mint-soft text-mint-dark border border-mint-border">Tab 3 · 11 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Membaca Jam &amp; Bagian Hari</h2>
+      </div>
+
+      <!-- Bagian A: Kosakata Waktu Inti -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian A — Kosakata Waktu Inti</h3>
+          <p class="text-xs text-slate-500 mt-1">1. Klik kartu untuk memutar audio. 2. Ulangi pengucapan dengan nada yang tepat.</p>
+        </div>
+        <div id="timeVocabGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bagian B: Kotak Perhatian (二 vs 两) -->
+      <div class="p-5 rounded-2xl bg-coral-soft border-2 border-coral-border space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-coral text-white text-xs font-extrabold uppercase">Perhatian</span>
+          <h3 class="text-base font-extrabold text-ink">Aturan Penggunaan 二 (èr) vs 两 (liǎng)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-white border border-coral-border space-y-1.5">
+            <div class="font-extrabold text-coral-dark">Gunakan 两 (liǎng) untuk Jam:</div>
+            <div class="flex items-center justify-between gap-2">
+              <span>Jam 2 = <strong class="font-hanzi text-base">两点 (liǎng diǎn)</strong> — <span class="line-through text-slate-400 font-hanzi">二点</span></span>
+              <button onclick="speakZh('两点')" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-bold">Audio</button>
+            </div>
+            <div class="text-xs text-slate-600">Untuk 2 menit: <strong class="font-hanzi">两分</strong> (liǎng fēn) atau <strong class="font-hanzi">零二分</strong> (líng èr fēn).</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-sky-dark">Tetap Gunakan 二 (èr) untuk Tanggal &amp; Hari:</div>
+            <div class="flex items-center justify-between gap-2">
+              <span>Tanggal 2 = <strong class="font-hanzi text-base">二号 (èr hào)</strong> · Selasa = <strong class="font-hanzi text-base">星期二 (xīngqī'èr)</strong></span>
+              <button onclick="speakZh('二号，星期二')" class="px-2.5 py-1 rounded-lg bg-sky-dark text-white text-xs font-bold">Audio</button>
+            </div>
+            <div class="text-xs text-slate-600">Bulan Februari juga tetap <strong class="font-hanzi">二月 (èryuè)</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Jam Interaktif (Visual Analog SVG + Digital) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian C — Jam Interaktif</h3>
+          <p class="text-xs text-slate-500 mt-1">1. Atur waktu hari, jam, dan menit. 2. Baca teks Hanzi lalu cek dengan audio.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Analog SVG Clock -->
+          <div class="md:col-span-5 flex flex-col items-center gap-3">
+            <div class="w-52 h-52 p-2 rounded-full bg-cream border-4 border-sky-border shadow-card flex items-center justify-center">
+              <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Jam Analog Interaktif">
+                <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#4CC9F0" stroke-width="4" />
+                <!-- Hour numbers -->
+                <text x="100" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">12</text>
+                <text x="174" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">3</text>
+                <text x="100" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">6</text>
+                <text x="26" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">9</text>
+                <!-- Minor ticks -->
+                <circle cx="141" cy="30" r="2.5" fill="#CBD5E1" />
+                <circle cx="170" cy="59" r="2.5" fill="#CBD5E1" />
+                <circle cx="170" cy="141" r="2.5" fill="#CBD5E1" />
+                <circle cx="141" cy="170" r="2.5" fill="#CBD5E1" />
+                <circle cx="59" cy="170" r="2.5" fill="#CBD5E1" />
+                <circle cx="30" cy="141" r="2.5" fill="#CBD5E1" />
+                <circle cx="30" cy="59" r="2.5" fill="#CBD5E1" />
+                <circle cx="59" cy="30" r="2.5" fill="#CBD5E1" />
+                <!-- Hour Hand -->
+                <line id="clockHourHand" x1="100" y1="100" x2="100" y2="52" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+                <!-- Minute Hand -->
+                <line id="clockMinHand" x1="100" y1="100" x2="100" y2="30" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round" />
+                <!-- Center Pin -->
+                <circle cx="100" cy="100" r="6" fill="#0E8BB3" />
+              </svg>
+            </div>
+            <div id="digitalClockText" class="font-mono text-lg font-extrabold px-4 py-1 rounded-xl bg-ink text-white">
+              02:30 PM
+            </div>
+          </div>
+
+          <!-- Controls & Output -->
+          <div class="md:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="clockPeriod" class="block text-xs font-bold text-slate-600 mb-1">Bagian Hari</label>
+                <select id="clockPeriod" onchange="updateClock()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink">
+                  <option value="早上|zǎoshang|pagi">早上 (pagi)</option>
+                  <option value="下午|xiàwǔ|siang/sore" selected>下午 (siang/sore)</option>
+                  <option value="晚上|wǎnshang|malam">晚上 (malam)</option>
+                </select>
+              </div>
+              <div>
+                <label for="clockHour" class="block text-xs font-bold text-slate-600 mb-1">Jam (1–12)</label>
+                <select id="clockHour" onchange="updateClock()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink"></select>
+              </div>
+              <div>
+                <label for="clockMinute" class="block text-xs font-bold text-slate-600 mb-1">Menit</label>
+                <select id="clockMinute" onchange="updateClock()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-cream text-sm font-semibold text-ink">
+                  <option value="0">00 (tepat)</option>
+                  <option value="5">05 (零五分)</option>
+                  <option value="10">10 (十分)</option>
+                  <option value="15">15 (十五分)</option>
+                  <option value="30" selected>30 (半)</option>
+                  <option value="45">45 (四十五分)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-soft border border-sky-border space-y-2.5">
+              <div id="clockHanziOut" class="font-hanzi text-2xl sm:text-3xl font-bold text-ink">下午两点半</div>
+              <div id="clockPinyinOut" class="text-sm font-extrabold text-coral-dark">xiàwǔ liǎng diǎn bàn</div>
+              <div id="clockMeaningOut" class="text-xs text-slate-700">Jam 2:30 siang/sore</div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="speakZh(document.getElementById('clockHanziOut').textContent)" class="px-3.5 py-1.5 rounded-xl bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+                  Putar Audio
+                </button>
+                <button id="toggleClockPinyinBtn" onclick="toggleClockPinyin()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-ink hover:bg-slate-50 transition">
+                  Sembunyikan Pinyin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian D: 2 Pola Kalimat Tanya Jawab -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <h3 class="text-base font-extrabold text-ink">Bagian D — Pola Kalimat Tanya Jawab</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-coral-dark">1. Menanyakan Jam</span>
+              <button onclick="speakZh('现在几点？现在下午两点半。')" class="px-2.5 py-1 rounded-lg bg-coral text-white text-xs font-bold">Audio</button>
+            </div>
+            <div class="font-hanzi text-lg font-bold text-ink">Q: 现在几点？</div>
+            <div class="text-xs font-bold text-coral-dark">Xiànzài jǐ diǎn? (Sekarang jam berapa?)</div>
+            <div class="font-hanzi text-base font-bold text-ink pt-1 border-t border-slate-200">A: 现在 [jam] 点 [menit] 分。</div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-sky-dark">2. Menanyakan Tanggal &amp; Hari</span>
+              <button onclick="speakZh('今天几月几号？星期几？今天十二月二号，星期三。')" class="px-2.5 py-1 rounded-lg bg-sky-dark text-white text-xs font-bold">Audio</button>
+            </div>
+            <div class="font-hanzi text-lg font-bold text-ink">Q: 今天几月几号？星期几？</div>
+            <div class="text-xs font-bold text-sky-dark">Jīntiān jǐ yuè jǐ hào? Xīngqī jǐ?</div>
+            <div class="font-hanzi text-base font-bold text-ink pt-1 border-t border-slate-200">A: 今天 [bulan] 月 [tanggal] 号，星期 [hari]。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 4: PENGENALAN & LATIHAN TULIS HANZI (7 MENIT)
+         ======================================================= -->
+    <section id="tab-4" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-soft text-sky-dark border border-sky-border">Tab 4 · 7 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Pengenalan &amp; Latihan Tulis Hanzi</h2>
+      </div>
+
+      <!-- 6 Target Character Cards -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian A — 6 Karakter Target (年, 月, 日, 点, 分, 星)</h3>
+          <p class="text-xs text-slate-500 mt-1">1. Perhatikan bentuk visual dan jumlah goresan. 2. Klik kartu untuk memilih di papan tulis.</p>
+        </div>
+
+        <div id="hanziTargetCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Tianzige Canvas -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Papan Tulis Tianzige (田字格)</h3>
+          <p class="text-xs text-slate-500 mt-1">Instruksi: Tulis karakter di dalam kotak mengikuti bayangan panduan (mendukung mouse dan layar sentuh).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-6 space-y-3">
+            <!-- Selector -->
+            <div id="canvasCharPicker" class="flex flex-wrap gap-2"></div>
+
+            <!-- Canvas Frame -->
+            <div class="tianzige-box w-full max-w-[280px] aspect-square shadow-card">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none select-none" viewBox="0 0 280 280">
+                <line x1="140" y1="0" x2="140" y2="280" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5" />
+                <line x1="0" y1="140" x2="280" y2="140" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5" />
+                <line x1="0" y1="0" x2="280" y2="280" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 5" />
+                <line x1="280" y1="0" x2="0" y2="280" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 5" />
+                <text id="ghostChar" x="140" y="206" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="188" fill="#E2E8F0" font-weight="500">年</text>
+              </svg>
+              <canvas id="tianzigeCanvas" class="relative z-10 w-full h-full cursor-crosshair block"></canvas>
+            </div>
+
+            <!-- Tools -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-cream border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-slate-500 mr-1">Tinta:</span>
+                <button onclick="setInkColor('#1E293B', this)" class="ink-btn w-5 h-5 rounded-full bg-[#1E293B] ring-2 ring-offset-2 ring-sky-dark"></button>
+                <button onclick="setInkColor('#FF6B6B', this)" class="ink-btn w-5 h-5 rounded-full bg-[#FF6B6B]"></button>
+                <button onclick="setInkColor('#0E8BB3', this)" class="ink-btn w-5 h-5 rounded-full bg-[#0E8BB3]"></button>
+                <button onclick="setInkColor('#9B5DE5', this)" class="ink-btn w-5 h-5 rounded-full bg-[#9B5DE5]"></button>
+              </div>
+              <button onclick="undoCanvas()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">Undo</button>
+              <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-coral-soft text-xs font-bold text-coral-dark border border-coral-border hover:bg-coral hover:text-white transition">Hapus</button>
+              <button id="ghostToggleBtn" onclick="toggleGhost()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-ink hover:bg-slate-50 transition">Bayangan: ON</button>
+            </div>
+          </div>
+
+          <!-- Selected Character Detail -->
+          <div class="md:col-span-6 p-5 rounded-2xl bg-cream border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="detailChar" class="font-hanzi text-3xl font-bold text-ink">年</span>
+                  <span id="detailPinyin" class="text-sm font-extrabold text-coral-dark">nián</span>
+                  <span id="detailMeaning" class="text-sm text-slate-600">— tahun</span>
+                </div>
+                <div id="detailStrokes" class="text-xs font-bold text-slate-500 mt-0.5">6 goresan</div>
+              </div>
+              <button onclick="speakZh(activeTargetChar.char)" class="px-3.5 py-2 rounded-xl bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+                Putar Audio
+              </button>
+            </div>
+            <div class="text-xs sm:text-sm text-ink space-y-1.5">
+              <div class="font-extrabold text-slate-500 uppercase text-[11px]">Petunjuk Visual / Memori</div>
+              <p id="detailTip" class="p-3 rounded-xl bg-white border border-slate-200 leading-relaxed"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-violet-soft border border-violet-border text-xs text-ink">
+              <strong>Catatan Gabungan:</strong> <span class="font-hanzi font-bold">星</span> (xīng) + <span class="font-hanzi font-bold">期</span> (qī) = <strong class="font-hanzi">星期 (xīngqī)</strong> yang berarti minggu / hari dalam seminggu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 5: DIALOG JANJI TEMU & JADWAL HARIAN (10 MENIT)
+         ======================================================= -->
+    <section id="tab-5" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-soft text-violet-dark border border-violet-border">Tab 5 · 10 Menit</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Dialog Janji Temu &amp; Jadwal Harian</h2>
+      </div>
+
+      <!-- Bagian A: Dialog Singkat "Membuat Janji Temu" (5 Baris) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Bagian A — Dialog: Membuat Janji Temu</h3>
+            <p id="dialogInstruction" class="text-xs text-slate-500 mt-0.5">1. Baca dialog dengan Pinyin penuh. 2. Lanjutkan ke Tahap 2 dan Tahap 3 tanpa Pinyin.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playAllDialog()" class="px-3.5 py-2 rounded-xl bg-mint text-white text-xs font-bold hover:bg-mint-dark transition">
+              Putar Semua Dialog
+            </button>
+            <button id="roleplayBtn" onclick="cycleRoleplay()" class="px-3.5 py-2 rounded-xl bg-sun-soft text-sun-dark border border-sun-border text-xs font-bold hover:bg-sun hover:text-ink transition">
+              Mode Roleplay: Off
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Stage Fading Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="fadeBtn1" onclick="setFadeStage(1)" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-coral text-white border border-coral transition">
+            Tahap 1: Pinyin Penuh
+          </button>
+          <button id="fadeBtn2" onclick="setFadeStage(2)" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+            Tahap 2: Pinyin Sebagian
+          </button>
+          <button id="fadeBtn3" onclick="setFadeStage(3)" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+            Tahap 3: Murni Hanzi
+          </button>
+        </div>
+
+        <!-- 5 Dialogue Lines -->
+        <div id="dialogLinesBox" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Word Inspector Bar -->
+        <div id="dialogInspector" class="hidden p-3.5 rounded-2xl bg-sky-soft border border-sky-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-sm">
+            <span id="diHanzi" class="font-hanzi text-2xl font-bold text-ink"></span>
+            <span id="diPinyin" class="font-extrabold text-coral-dark"></span>
+            <span class="text-slate-400">·</span>
+            <span id="diMeaning" class="text-slate-700 font-medium"></span>
+          </div>
+          <button onclick="speakZh(document.getElementById('diHanzi').textContent)" class="px-3 py-1.5 rounded-xl bg-sky-dark text-white text-xs font-bold">
+            Putar Kata
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian B: Latihan Menulis/Mengetik Jadwal Harian Singkat -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian B — Latihan Jadwal Harian Singkat</h3>
+          <p class="text-xs text-slate-500 mt-1">Pola: <strong>[Waktu Hari] + [Jam] + [Aktivitas]</strong>. Susun 3–4 baris jadwal harian dengan tombol atau ketik langsung.</p>
+        </div>
+
+        <!-- Quick Builder Row -->
+        <div class="p-4 rounded-2xl bg-cream border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="schedPeriod" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink">
+              <option value="早上">早上 (pagi)</option>
+              <option value="中午">中午 (siang)</option>
+              <option value="下午">下午 (sore)</option>
+              <option value="晚上">晚上 (malam)</option>
+            </select>
+            <select id="schedTime" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink">
+              <option value="七点">七点 (07:00)</option>
+              <option value="八点半">八点半 (08:30)</option>
+              <option value="十二点">十二点 (12:00)</option>
+              <option value="两点">两点 (02:00)</option>
+              <option value="四点">四点 (04:00)</option>
+              <option value="九点">九点 (09:00)</option>
+            </select>
+            <select id="schedAct" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-ink">
+              <option value="起床">起床 (bangun)</option>
+              <option value="工作">工作 (kerja)</option>
+              <option value="吃午饭">吃午饭 (makan siang)</option>
+              <option value="上中文课">上中文课 (kelas Mandarin)</option>
+              <option value="休息">休息 (istirahat)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="addPresetSchedule()" class="px-4 py-2 rounded-xl bg-violet text-white text-xs font-bold hover:bg-violet-dark transition">
+              + Tambahkan ke Jadwal
+            </button>
+            <div class="flex-1 min-w-[200px] flex gap-2">
+              <input id="customSchedInput" type="text" placeholder="Atau ketik Hanzi sendiri (mis. 我早上七点起床。)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-hanzi focus:outline-none focus:border-violet" />
+              <button onclick="addCustomSchedule()" class="px-3 py-2 rounded-xl bg-white border border-violet-border text-violet-dark text-xs font-bold hover:bg-violet-soft transition shrink-0">
+                Tambah Ketikan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schedule Output Card -->
+        <div class="p-5 rounded-2xl bg-mint-soft/50 border border-mint-border space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-mint-dark">Kartu Jadwal Harian Ribka</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="speakSchedule()" class="px-3.5 py-1.5 rounded-xl bg-mint text-white text-xs font-bold hover:bg-mint-dark transition">
+                Dengarkan Jadwal Saya
+              </button>
+              <button onclick="copySchedule()" class="px-3.5 py-1.5 rounded-xl bg-white border border-mint-border text-mint-dark text-xs font-bold hover:bg-mint-soft transition">
+                Salin Jadwal
+              </button>
+              <button onclick="resetSchedule()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+                Reset
+              </button>
+            </div>
+          </div>
+          <ul id="scheduleList" class="space-y-2">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 6: KUIS REVIEW / PR (10 SOAL) & RANGKUMAN (5 MNT + PR)
+         ======================================================= -->
+    <section id="tab-6" class="tab-panel space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-coral-soft text-coral-dark border border-coral-border">Tab 6 · 5 Menit + PR</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Kuis Review (PR) &amp; Rangkuman Pertemuan 2</h2>
+      </div>
+
+      <!-- Bagian A: Kuis Interaktif 10 Soal -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Bagian A — Kuis Review / PR (10 Soal)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">1. Kerjakan seluruh 10 soal di bawah ini. 2. Salin ringkasan hasil untuk dikirim ke tutor.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizScorePill" class="px-3.5 py-1.5 rounded-full bg-mint-soft text-mint-dark border border-mint-border text-xs font-extrabold">
+              Skor: 0 / 10
+            </span>
+            <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 hover:bg-slate-200 transition">
+              Ulangi Kuis
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Summary & Copy Box -->
+        <div class="p-4 rounded-2xl bg-sky-soft border border-sky-border flex flex-wrap items-center justify-between gap-3">
+          <div id="quizSummaryLine" class="text-xs sm:text-sm font-bold text-ink">
+            Terjawab: 0 / 10 · Skor: 0 / 10
+          </div>
+          <button onclick="copyQuizSummary()" class="px-4 py-2 rounded-xl bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+            Salin Ringkasan Hasil untuk Tutor
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian B: Lembar Rangkuman Cepat Pertemuan 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-soft space-y-4">
+        <h3 class="text-base font-extrabold text-ink">Bagian B — Lembar Rangkuman Cepat Pertemuan 2</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-coral-soft/60 border border-coral-border space-y-1">
+            <div class="font-extrabold text-coral-dark uppercase">1. Urutan Tanggal</div>
+            <div class="font-hanzi text-sm font-bold text-ink">年 (Tahun) → 月 (Bulan) → 日/号 (Tanggal)</div>
+            <div class="text-slate-600">Contoh: 2026年12月2日</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sun-soft/70 border border-sun-border space-y-1">
+            <div class="font-extrabold text-sun-dark uppercase">2. Rumus Jam</div>
+            <div class="font-hanzi text-sm font-bold text-ink">[Waktu] + [Jam] 点 + [Menit] 分 / 半</div>
+            <div class="text-slate-600">Contoh: 下午两点半 (14:30)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-mint-soft/70 border border-mint-border space-y-1">
+            <div class="font-extrabold text-mint-dark uppercase">3. 二 vs 两</div>
+            <div class="font-hanzi text-sm font-bold text-ink">Jam 2 = 两点 · Tanggal 2 = 二号</div>
+            <div class="text-slate-600">Selasa = 星期二 · Februari = 二月</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-violet-soft/70 border border-violet-border space-y-1">
+            <div class="font-extrabold text-violet-dark uppercase">4. 6 Hanzi Target</div>
+            <div class="font-hanzi text-base font-bold text-ink tracking-wider">年 月 日 点 分 星期</div>
+            <div class="text-slate-600">nián, yuè, rì, diǎn, fēn, xīngqī</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Checklist PR Mandiri (localStorage) -->
+      <div class="bg-white rounded-2xl border border-violet-border p-5 sm:p-6 shadow-soft space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Bagian C — Checklist PR Mandiri</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Centang tugas yang sudah diselesaikan (tersimpan otomatis di browser).</p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="p2Hw1" onchange="saveHwChecks()" class="mt-0.5 w-4 h-4 accent-[#9B5DE5] rounded cursor-pointer" />
+            <span class="font-medium text-ink">1. Selesaikan 10 soal Kuis Review di atas dan kirim skor ke tutor.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="p2Hw2" onchange="saveHwChecks()" class="mt-0.5 w-4 h-4 accent-[#9B5DE5] rounded cursor-pointer" />
+            <span class="font-medium text-ink">2. Tulis tangan masing-masing 5x karakter: <strong class="font-hanzi">年, 月, 日, 点, 分, 星</strong>.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="p2Hw3" onchange="saveHwChecks()" class="mt-0.5 w-4 h-4 accent-[#9B5DE5] rounded cursor-pointer" />
+            <span class="font-medium text-ink">3. Ketik 3 kalimat jadwal harianmu dalam Hanzi (kirim lewat chat sebelum Pertemuan 3).</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-200 cursor-pointer hover:bg-violet-soft/40 transition">
+            <input type="checkbox" id="p2Hw4" onchange="saveHwChecks()" class="mt-0.5 w-4 h-4 accent-[#9B5DE5] rounded cursor-pointer" />
+            <span class="font-medium text-ink">4. Baca ulang dialog Tab 5 pada Tahap 3 (Murni Hanzi) minimal 2 kali dengan suara lantang.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Prev / Next Navigation -->
+    <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+      <button id="prevTabBtn" onclick="stepTab(-1)" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-ink hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        ← Tab Sebelumnya
+      </button>
+      <span id="tabCounterLabel" class="text-xs font-bold text-slate-500">Tab 1 / 6</span>
+      <button id="nextTabBtn" onclick="stepTab(1)" class="px-4 py-2 rounded-xl bg-sky-dark text-white text-xs sm:text-sm font-bold hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        Tab Berikutnya →
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC (CLIENT-SIDE)
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. NAVIGATION & TOAST
+       --------------------------------------------------------- */
+    const TAB_META = [
+      { id: 1, label: '1. Review & Pinyin (6 mnt)', cls: 'bg-coral text-white border-coral' },
+      { id: 2, label: '2. Angka & Tanggal (11 mnt)', cls: 'bg-sun text-ink border-sun' },
+      { id: 3, label: '3. Jam & Waktu (11 mnt)', cls: 'bg-mint text-white border-mint' },
+      { id: 4, label: '4. Tulis Hanzi (7 mnt)', cls: 'bg-sky-dark text-white border-sky-dark' },
+      { id: 5, label: '5. Dialog & Jadwal (10 mnt)', cls: 'bg-violet text-white border-violet' },
+      { id: 6, label: '6. Kuis PR & Rangkuman (5 mnt)', cls: 'bg-ink text-white border-ink' }
+    ];
+
+    let activeTab = 1;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastNotice');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2400);
+    }
+
+    function renderTabNav() {
+      document.getElementById('tabNav').innerHTML = TAB_META.map(t => {
+        const isAct = t.id === activeTab;
+        return `
+          <button onclick="openTab(${t.id})" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+            isAct ? t.cls + ' shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }">
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openTab(id) {
+      if (id < 1 || id > 6) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setAudioDot(false);
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${id}`).classList.add('active');
+      activeTab = id;
+      renderTabNav();
+      document.getElementById('tabCounterLabel').textContent = `Tab ${activeTab} / 6`;
+      document.getElementById('prevTabBtn').disabled = activeTab === 1;
+      document.getElementById('nextTabBtn').disabled = activeTab === 6;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (activeTab === 4) setTimeout(resizeCanvas, 50);
+    }
+
+    function stepTab(d) { openTab(activeTab + d); }
+
+    /* ---------------------------------------------------------
+       2. TIMER (50:00)
+       --------------------------------------------------------- */
+    let secLeft = 50 * 60;
+    let timerRef = null;
+
+    function renderTimer() {
+      const m = Math.floor(secLeft / 60);
+      const s = secLeft % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      el.classList.toggle('text-coral-dark', secLeft <= 300);
+      el.classList.toggle('text-ink', secLeft > 300);
+    }
+
+    function startTimer() {
+      if (timerRef) return;
+      timerRef = setInterval(() => {
+        if (secLeft > 0) {
+          secLeft--;
+          renderTimer();
+        } else {
+          pauseTimer();
+          showToast('Waktu 50 menit telah selesai.');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerRef) { clearInterval(timerRef); timerRef = null; }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      secLeft = 50 * 60;
+      renderTimer();
+    }
+
+    /* ---------------------------------------------------------
+       3. WEB SPEECH API (zh-CN)
+       --------------------------------------------------------- */
+    let speechRate = 1.0;
+    let zhVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const list = window.speechSynthesis.getVoices();
+      zhVoice = list.find(v => v.lang.toLowerCase() === 'zh-cn') || list.find(v => v.lang.toLowerCase().startsWith('zh')) || null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setAudioDot(on) {
+      document.getElementById('audioDot').className = on
+        ? 'w-2.5 h-2.5 rounded-full bg-mint audio-dot-active shrink-0'
+        : 'w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0';
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const nBtn = document.getElementById('speedNormalBtn');
+      const sBtn = document.getElementById('speedSlowBtn');
+      if (rate === 1.0) {
+        nBtn.className = 'text-xs font-bold px-2 py-1 rounded-lg bg-sky-dark text-white transition';
+        sBtn.className = 'text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        sBtn.className = 'text-xs font-bold px-2 py-1 rounded-lg bg-coral text-white transition';
+        nBtn.className = 'text-xs font-semibold px-2 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition';
+      }
+    }
+
+    function speakZh(text, onEnd) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Audio Mandarin tidak didukung browser ini.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN';
+        u.rate = speechRate;
+        if (!zhVoice) loadVoices();
+        if (zhVoice) u.voice = zhVoice;
+        u.onstart = () => setAudioDot(true);
+        u.onend = () => {
+          setAudioDot(false);
+          if (typeof onEnd === 'function') onEnd();
+        };
+        u.onerror = () => {
+          setAudioDot(false);
+          showToast('Suara zh-CN tidak tersedia di perangkat ini.');
+        };
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        setAudioDot(false);
+        showToast('Gagal memutar audio.');
+      }
+    }
+
+    function playSeq(arr, i = 0) {
+      if (i >= arr.length) return;
+      speakZh(arr[i], () => setTimeout(() => playSeq(arr, i + 1), 350));
+    }
+
+    /* ---------------------------------------------------------
+       4. TAB 1: 4 FLIP CARDS REVIEW P1
+       --------------------------------------------------------- */
+    const REVIEW_CARDS = [
+      { hanzi: '你好', audio: '你好', pinyin: 'nǐ hǎo (ní hǎo)', meaning: 'Halo (Nada 3+3 → 2+3)' },
+      { hanzi: '我叫...', audio: '我叫Ribka', pinyin: 'wǒ jiào...', meaning: 'Nama saya...' },
+      { hanzi: '人 / 亻', audio: '人', pinyin: 'rén', meaning: 'Orang (radikal manusia)' },
+      { hanzi: '口', audio: '口', pinyin: 'kǒu', meaning: 'Mulut (radikal bicara/makan)' }
+    ];
+    let flippedSet = new Set();
+
+    function renderReviewFlips() {
+      document.getElementById('reviewFlipGrid').innerHTML = REVIEW_CARDS.map((c, idx) => {
+        const open = flippedSet.has(idx);
+        return `
+          <div class="p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-3 ${
+            open ? 'bg-sun-soft border-sun' : 'bg-cream border-slate-200 hover:border-sky'
+          }">
+            <button onclick="toggleFlip(${idx})" class="text-left space-y-1.5 w-full">
+              <div class="font-hanzi text-2xl sm:text-3xl font-bold text-ink">${c.hanzi}</div>
+              ${open ? `
+                <div class="text-xs font-extrabold text-coral-dark">${c.pinyin}</div>
+                <div class="text-xs text-slate-700">${c.meaning}</div>
+              ` : `
+                <div class="text-[11px] font-bold text-slate-400">Klik untuk lihat Pinyin &amp; arti</div>
+              `}
+            </button>
+            <button onclick="speakZh('${c.audio}')" class="w-fit px-3 py-1 rounded-lg bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+              Audio
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFlip(idx) {
+      if (flippedSet.has(idx)) flippedSet.delete(idx);
+      else flippedSet.add(idx);
+      renderReviewFlips();
+    }
+
+    /* ---------------------------------------------------------
+       5. TAB 2: ANGKA 0-10, KONVERTER 1-99, KALENDER & 7 HARI
+       --------------------------------------------------------- */
+    const NUM_0_10 = [
+      { n: 0, h: '零', p: 'líng' },
+      { n: 1, h: '一', p: 'yī' },
+      { n: 2, h: '二', p: 'èr' },
+      { n: 3, h: '三', p: 'sān' },
+      { n: 4, h: '四', p: 'sì' },
+      { n: 5, h: '五', p: 'wǔ' },
+      { n: 6, h: '六', p: 'liù' },
+      { n: 7, h: '七', p: 'qī' },
+      { n: 8, h: '八', p: 'bā' },
+      { n: 9, h: '九', p: 'jiǔ' },
+      { n: 10, h: '十', p: 'shí' }
+    ];
+    let showNumPinyin = true;
+
+    function renderNumbers() {
+      document.getElementById('numberGrid').innerHTML = NUM_0_10.map(item => `
+        <button onclick="speakZh('${item.h}')" class="p-3.5 rounded-2xl bg-cream border border-slate-200 hover:border-coral hover:bg-coral-soft/50 text-center transition shadow-card">
+          <div class="text-xs font-extrabold text-slate-400">${item.n}</div>
+          <div class="font-hanzi text-3xl font-bold text-ink my-0.5">${item.h}</div>
+          <div class="text-xs font-extrabold text-coral-dark ${showNumPinyin ? '' : 'invisible'}">${item.p}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleNumberPinyin() {
+      showNumPinyin = !showNumPinyin;
+      document.getElementById('toggleNumPinyinBtn').textContent = showNumPinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      renderNumbers();
+    }
+
+    function numToZh(n) {
+      const h = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+      const p = ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
+      n = Math.max(1, Math.min(99, parseInt(n, 10) || 1));
+      if (n < 10) return { hanzi: h[n], pinyin: p[n] };
+      if (n === 10) return { hanzi: '十', pinyin: 'shí' };
+      const tens = Math.floor(n / 10);
+      const ones = n % 10;
+      if (tens === 1) return { hanzi: '十' + h[ones], pinyin: 'shí' + p[ones] };
+      if (ones === 0) return { hanzi: h[tens] + '十', pinyin: p[tens] + 'shí' };
+      return { hanzi: h[tens] + '十' + h[ones], pinyin: p[tens] + 'shí' + p[ones] };
+    }
+
+    function syncNumberConverter(val) {
+      let n = parseInt(val, 10);
+      if (isNaN(n)) n = 1;
+      n = Math.max(1, Math.min(99, n));
+      document.getElementById('numSlider').value = n;
+      document.getElementById('numInput').value = n;
+      const res = numToZh(n);
+      document.getElementById('convHanzi').textContent = res.hanzi;
+      document.getElementById('convPinyin').textContent = res.pinyin;
+    }
+
+    const WEEKDAYS = [
+      { id: 'Senin', h: '星期一', p: 'xīngqīyī' },
+      { id: 'Selasa', h: '星期二', p: 'xīngqī’èr' },
+      { id: 'Rabu', h: '星期三', p: 'xīngqīsān' },
+      { id: 'Kamis', h: '星期四', p: 'xīngqīsì' },
+      { id: 'Jumat', h: '星期五', p: 'xīngqīwǔ' },
+      { id: 'Sabtu', h: '星期六', p: 'xīngqīliù' },
+      { id: 'Minggu', h: '星期日 / 星期天', audio: '星期天', p: 'xīngqīrì / xīngqītiān' }
+    ];
+    let showDaysPinyin = true;
+
+    function renderWeekdays() {
+      document.getElementById('daysGrid').innerHTML = WEEKDAYS.map(d => `
+        <button onclick="speakZh('${d.audio || d.h}')" class="p-3 rounded-xl bg-sky-soft/60 border border-sky-border hover:border-sky-dark text-left transition">
+          <div class="text-[11px] font-extrabold text-sky-dark">${d.id}</div>
+          <div class="font-hanzi text-base font-bold text-ink mt-0.5">${d.h}</div>
+          <div class="text-[11px] font-bold text-coral-dark mt-0.5 ${showDaysPinyin ? '' : 'invisible'}">${d.p}</div>
+        </button>
+      `).join('');
+    }
+
+    function toggleDaysPinyin() {
+      showDaysPinyin = !showDaysPinyin;
+      document.getElementById('toggleDaysPinyinBtn').textContent = showDaysPinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      renderWeekdays();
+    }
+
+    let showDateBuilderPinyin = true;
+    function initDateBuilderSelects() {
+      const mSel = document.getElementById('dateMonth');
+      const dSel = document.getElementById('dateDayNum');
+      const wSel = document.getElementById('dateWeekday');
+      for (let m = 1; m <= 12; m++) {
+        mSel.innerHTML += `<option value="${m}" ${m === 12 ? 'selected' : ''}>Bulan ${m}</option>`;
+      }
+      for (let d = 1; d <= 31; d++) {
+        dSel.innerHTML += `<option value="${d}" ${d === 2 ? 'selected' : ''}>Tanggal ${d}</option>`;
+      }
+      WEEKDAYS.forEach((w, i) => {
+        wSel.innerHTML += `<option value="${i}" ${i === 2 ? 'selected' : ''}>${w.id}</option>`;
+      });
+      updateDateBuilder();
+    }
+
+    function updateDateBuilder() {
+      const m = parseInt(document.getElementById('dateMonth').value, 10);
+      const d = parseInt(document.getElementById('dateDayNum').value, 10);
+      const w = WEEKDAYS[parseInt(document.getElementById('dateWeekday').value, 10)];
+      const mZh = numToZh(m);
+      const dZh = numToZh(d);
+      const wHanzi = w.audio || w.h;
+      const wPinyin = w.id === 'Minggu' ? 'xīngqītiān' : w.p;
+
+      document.getElementById('dateBuilderHanzi').textContent = `今天是${mZh.hanzi}月${dZh.hanzi}号，${wHanzi}。`;
+      document.getElementById('dateBuilderPinyin').textContent = `Jīntiān shì ${mZh.pinyin} yuè ${dZh.pinyin} hào, ${wPinyin}.`;
+      document.getElementById('dateBuilderPinyin').classList.toggle('hidden', !showDateBuilderPinyin);
+      document.getElementById('dateBuilderMeaning').textContent = `Hari ini tanggal ${d} bulan ${m}, hari ${w.id}.`;
+    }
+
+    function toggleDateBuilderPinyin() {
+      showDateBuilderPinyin = !showDateBuilderPinyin;
+      document.getElementById('toggleDateBuilderPinyinBtn').textContent = showDateBuilderPinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      updateDateBuilder();
+    }
+
+    /* ---------------------------------------------------------
+       6. TAB 3: KOSAKATA WAKTU & JAM INTERAKTIF SVG
+       --------------------------------------------------------- */
+    const TIME_VOCAB = [
+      { h: '现在', p: 'xiànzài', m: 'sekarang' },
+      { h: '点', p: 'diǎn', m: 'jam / pukul' },
+      { h: '分', p: 'fēn', m: 'menit' },
+      { h: '半', p: 'bàn', m: 'setengah (30 mnt)' },
+      { h: '早上', p: 'zǎoshang', m: 'pagi' },
+      { h: '下午', p: 'xiàwǔ', m: 'siang / sore' },
+      { h: '晚上', p: 'wǎnshang', m: 'malam' }
+    ];
+
+    function renderTimeVocab() {
+      document.getElementById('timeVocabGrid').innerHTML = TIME_VOCAB.map(v => `
+        <button onclick="speakZh('${v.h}')" class="p-3 rounded-2xl bg-mint-soft/60 border border-mint-border hover:border-mint text-left transition">
+          <div class="font-hanzi text-xl font-bold text-ink">${v.h}</div>
+          <div class="text-xs font-extrabold text-coral-dark mt-0.5">${v.p}</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">${v.m}</div>
+        </button>
+      `).join('');
+    }
+
+    let showClockPinyin = true;
+    function initClockSelects() {
+      const hSel = document.getElementById('clockHour');
+      for (let h = 1; h <= 12; h++) {
+        hSel.innerHTML += `<option value="${h}" ${h === 2 ? 'selected' : ''}>Jam ${h}</option>`;
+      }
+      updateClock();
+    }
+
+    function updateClock() {
+      const [pH, pP, pM] = document.getElementById('clockPeriod').value.split('|');
+      const hr = parseInt(document.getElementById('clockHour').value, 10);
+      const mn = parseInt(document.getElementById('clockMinute').value, 10);
+
+      // Rotate SVG hands
+      const hourAngle = ((hr % 12) + mn / 60) * 30;
+      const minAngle = mn * 6;
+      document.getElementById('clockHourHand').setAttribute('transform', `rotate(${hourAngle} 100 100)`);
+      document.getElementById('clockMinHand').setAttribute('transform', `rotate(${minAngle} 100 100)`);
+
+      const ampm = pH === '早上' ? 'AM' : 'PM';
+      document.getElementById('digitalClockText').textContent = `${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')} ${ampm}`;
+
+      // Build Chinese time string (2 = 两)
+      const hrObj = hr === 2 ? { hanzi: '两', pinyin: 'liǎng' } : numToZh(hr);
+      let minH = '', minP = '';
+      if (mn === 0) {
+        minH = '';
+        minP = '';
+      } else if (mn === 5) {
+        minH = '零五分';
+        minP = 'líng wǔ fēn';
+      } else if (mn === 30) {
+        minH = '半';
+        minP = 'bàn';
+      } else {
+        const mObj = numToZh(mn);
+        minH = mObj.hanzi + '分';
+        minP = mObj.pinyin + ' fēn';
+      }
+
+      document.getElementById('clockHanziOut').textContent = `${pH}${hrObj.hanzi}点${minH}`;
+      document.getElementById('clockPinyinOut').textContent = `${pP} ${hrObj.pinyin} diǎn${minP ? ' ' + minP : ''}`;
+      document.getElementById('clockPinyinOut').classList.toggle('hidden', !showClockPinyin);
+      document.getElementById('clockMeaningOut').textContent = `Jam ${hr}:${String(mn).padStart(2, '0')} ${pM}`;
+    }
+
+    function toggleClockPinyin() {
+      showClockPinyin = !showClockPinyin;
+      document.getElementById('toggleClockPinyinBtn').textContent = showClockPinyin ? 'Sembunyikan Pinyin' : 'Tampilkan Pinyin';
+      updateClock();
+    }
+
+    /* ---------------------------------------------------------
+       7. TAB 4: 6 KARAKTER TARGET & PAPAN TULIS TIANZIGE
+       --------------------------------------------------------- */
+    const TARGET_HANZI = [
+      { char: '年', p: 'nián', m: 'tahun', s: 6, tip: 'Terlihat seperti orang membawa hasil panen tahunan. Garis tegak panjang di tengah ditulis terakhir.' },
+      { char: '月', p: 'yuè', m: 'bulan', s: 4, tip: 'Menyerupai bentuk bulan sabit dengan 2 garis mendatar di dalam.' },
+      { char: '日', p: 'rì', m: 'hari / tanggal', s: 4, tip: 'Berbentuk kotak seperti matahari atau jendela dengan 1 garis mendatar di tengah.' },
+      { char: '点', p: 'diǎn', m: 'jam / titik', s: 9, tip: 'Bagian bawah memiliki 4 titik api (灬) yang menandai titik waktu.' },
+      { char: '分', p: 'fēn', m: 'menit / membagi', s: 4, tip: 'Gabungan 八 (delapan/membagi) di atas dan 刀 (pisau) di bawah.' },
+      { char: '星', p: 'xīng', m: 'bintang / pekan', s: 9, tip: 'Gabungan 日 (matahari) di atas dan 生 (lahir) di bawah. Dipakai pada kata 星期 (xīngqī).' }
+    ];
+
+    let activeTargetChar = TARGET_HANZI[0];
+    let ghostOn = true;
+    let inkColor = '#1E293B';
+    let tCanvas, tCtx;
+    let drawing = false;
+    let strokeList = [];
+    let activeStroke = null;
+
+    function renderTargetCards() {
+      document.getElementById('hanziTargetCards').innerHTML = TARGET_HANZI.map((item, idx) => {
+        const isSel = item.char === activeTargetChar.char;
+        return `
+          <div onclick="selectTargetChar(${idx})" class="p-4 rounded-2xl border-2 cursor-pointer transition flex flex-col justify-between gap-2 ${
+            isSel ? 'bg-sky-soft border-sky-dark' : 'bg-cream border-slate-200 hover:border-sky'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-baseline gap-2">
+                <span class="font-hanzi text-3xl font-bold text-ink">${item.char}</span>
+                <div>
+                  <div class="text-xs font-extrabold text-coral-dark">${item.p}</div>
+                  <div class="text-xs text-slate-600">${item.m} · ${item.s} goresan</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); speakZh('${item.char}')" class="px-2.5 py-1 rounded-lg bg-sky-dark text-white text-[11px] font-bold">Audio</button>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-snug">${item.tip}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('canvasCharPicker').innerHTML = TARGET_HANZI.map((item, idx) => {
+        const isSel = item.char === activeTargetChar.char;
+        return `
+          <button onclick="selectTargetChar(${idx})" class="w-10 h-10 rounded-xl font-hanzi text-xl font-bold border transition ${
+            isSel ? 'bg-sky-dark text-white border-sky-dark' : 'bg-white text-ink border-slate-200 hover:bg-sky-soft'
+          }">
+            ${item.char}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTargetChar(idx) {
+      activeTargetChar = TARGET_HANZI[idx];
+      document.getElementById('ghostChar').textContent = activeTargetChar.char;
+      document.getElementById('detailChar').textContent = activeTargetChar.char;
+      document.getElementById('detailPinyin').textContent = activeTargetChar.p;
+      document.getElementById('detailMeaning').textContent = `— ${activeTargetChar.m}`;
+      document.getElementById('detailStrokes').textContent = `${activeTargetChar.s} goresan`;
+      document.getElementById('detailTip').textContent = activeTargetChar.tip;
+      renderTargetCards();
+      clearCanvas();
+    }
+
+    function toggleGhost() {
+      ghostOn = !ghostOn;
+      document.getElementById('ghostChar').style.display = ghostOn ? 'block' : 'none';
+      document.getElementById('ghostToggleBtn').textContent = ghostOn ? 'Bayangan: ON' : 'Bayangan: OFF';
+    }
+
+    function setInkColor(hex, btn) {
+      inkColor = hex;
+      document.querySelectorAll('.ink-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-sky-dark'));
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-sky-dark');
+    }
+
+    function initCanvas() {
+      tCanvas = document.getElementById('tianzigeCanvas');
+      tCtx = tCanvas.getContext('2d');
+      resizeCanvas();
+
+      tCanvas.addEventListener('mousedown', startDraw);
+      tCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      tCanvas.addEventListener('touchstart', e => { e.preventDefault(); startDraw(e.touches[0]); }, { passive: false });
+      tCanvas.addEventListener('touchmove', e => { e.preventDefault(); moveDraw(e.touches[0]); }, { passive: false });
+      tCanvas.addEventListener('touchend', endDraw);
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    function resizeCanvas() {
+      if (!tCanvas) return;
+      const rect = tCanvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      tCanvas.width = rect.width * dpr;
+      tCanvas.height = rect.height * dpr;
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+
+    function getCanvasPt(e) {
+      const r = tCanvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      activeStroke = { color: inkColor, pts: [getCanvasPt(e)] };
+      strokeList.push(activeStroke);
+      redrawCanvas();
+    }
+
+    function moveDraw(e) {
+      if (!drawing || !activeStroke) return;
+      activeStroke.pts.push(getCanvasPt(e));
+      redrawCanvas();
+    }
+
+    function endDraw() { drawing = false; activeStroke = null; }
+
+    function redrawCanvas() {
+      if (!tCtx || !tCanvas) return;
+      const r = tCanvas.getBoundingClientRect();
+      tCtx.clearRect(0, 0, r.width, r.height);
+      tCtx.lineCap = 'round';
+      tCtx.lineJoin = 'round';
+      tCtx.lineWidth = Math.max(7, r.width * 0.032);
+      strokeList.forEach(st => {
+        if (!st.pts.length) return;
+        tCtx.strokeStyle = st.color;
+        tCtx.beginPath();
+        tCtx.moveTo(st.pts[0].x * r.width, st.pts[0].y * r.height);
+        for (let i = 1; i < st.pts.length; i++) {
+          tCtx.lineTo(st.pts[i].x * r.width, st.pts[i].y * r.height);
+        }
+        if (st.pts.length === 1) tCtx.lineTo(st.pts[0].x * r.width + 0.5, st.pts[0].y * r.height + 0.5);
+        tCtx.stroke();
+      });
+    }
+
+    function undoCanvas() { strokeList.pop(); redrawCanvas(); }
+    function clearCanvas() { strokeList = []; redrawCanvas(); }
+
+    /* ---------------------------------------------------------
+       8. TAB 5: DIALOG (PINYIN FADING + ROLEPLAY) & JADWAL HARIAN
+       --------------------------------------------------------- */
+    const DIALOG_DATA = [
+      {
+        role: 'A',
+        full: '你好！你星期三有空吗？',
+        trans: 'Halo! Kamu hari Rabu ada waktu luang?',
+        tokens: [
+          { h: '你好', p: 'Nǐ hǎo', m: 'halo', hideS2: true },
+          { h: '！', punct: true },
+          { h: '你', p: 'Nǐ', m: 'kamu', hideS2: true },
+          { h: '星期三', p: 'xīngqīsān', m: 'hari Rabu', hideS2: true },
+          { h: '有空', p: 'yǒu kòng', m: 'ada waktu luang', hideS2: false },
+          { h: '吗', p: 'ma', m: 'partikel tanya', hideS2: true },
+          { h: '？', punct: true }
+        ]
+      },
+      {
+        role: 'B',
+        full: '有空。我们几点见面？',
+        trans: 'Ada. Kita bertemu jam berapa?',
+        tokens: [
+          { h: '有空', p: 'Yǒu kòng', m: 'ada waktu luang', hideS2: false },
+          { h: '。', punct: true },
+          { h: '我们', p: 'Wǒmen', m: 'kita', hideS2: true },
+          { h: '几点', p: 'jǐ diǎn', m: 'jam berapa', hideS2: true },
+          { h: '见面', p: 'jiànmiàn', m: 'bertemu', hideS2: false },
+          { h: '？', punct: true }
+        ]
+      },
+      {
+        role: 'A',
+        full: '下午两点可以吗？',
+        trans: 'Sore jam 2 boleh?',
+        tokens: [
+          { h: '下午', p: 'Xiàwǔ', m: 'siang/sore', hideS2: true },
+          { h: '两点', p: 'liǎng diǎn', m: 'jam 2', hideS2: true },
+          { h: '可以', p: 'kěyǐ', m: 'boleh / bisa', hideS2: false },
+          { h: '吗', p: 'ma', m: 'partikel tanya', hideS2: true },
+          { h: '？', punct: true }
+        ]
+      },
+      {
+        role: 'B',
+        full: '可以！那星期五呢？',
+        trans: 'Boleh! Kalau hari Jumat?',
+        tokens: [
+          { h: '可以', p: 'Kěyǐ', m: 'boleh', hideS2: false },
+          { h: '！', punct: true },
+          { h: '那', p: 'Nà', m: 'kalau begitu', hideS2: false },
+          { h: '星期五', p: 'xīngqīwǔ', m: 'hari Jumat', hideS2: true },
+          { h: '呢', p: 'ne', m: 'bagaimana dengan...', hideS2: false },
+          { h: '？', punct: true }
+        ]
+      },
+      {
+        role: 'A',
+        full: '星期五下午四点，不见不散！',
+        trans: 'Jumat sore jam 4, sampai jumpa!',
+        tokens: [
+          { h: '星期五', p: 'Xīngqīwǔ', m: 'hari Jumat', hideS2: true },
+          { h: '下午', p: 'xiàwǔ', m: 'siang/sore', hideS2: true },
+          { h: '四点', p: 'sì diǎn', m: 'jam 4', hideS2: true },
+          { h: '，', punct: true },
+          { h: '不见不散', p: 'bù jiàn bù sàn', m: 'sampai jumpa (pasti bertemu)', hideS2: false },
+          { h: '！', punct: true }
+        ]
+      }
+    ];
+
+    let fadeStage = 1;
+    let roleplayMode = 0; // 0: Off, 1: Peran A, 2: Peran B
+
+    function setFadeStage(st) {
+      fadeStage = st;
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`fadeBtn${n}`);
+        if (n === st) {
+          const c = n === 1 ? 'bg-coral text-white border-coral' : n === 2 ? 'bg-sun text-ink border-sun' : 'bg-mint text-white border-mint';
+          b.className = `py-2.5 px-3 rounded-xl text-xs font-extrabold border transition ${c}`;
+        } else {
+          b.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+      document.getElementById('dialogInspector').classList.add('hidden');
+      renderDialog();
+    }
+
+    function cycleRoleplay() {
+      roleplayMode = (roleplayMode + 1) % 3;
+      const labels = ['Mode Roleplay: Off', 'Mode Roleplay: Kamu = A', 'Mode Roleplay: Kamu = B'];
+      document.getElementById('roleplayBtn').textContent = labels[roleplayMode];
+      renderDialog();
+    }
+
+    function renderDialog() {
+      document.getElementById('dialogLinesBox').innerHTML = DIALOG_DATA.map((line, lIdx) => {
+        const isMyTurn = (roleplayMode === 1 && line.role === 'A') || (roleplayMode === 2 && line.role === 'B');
+        const isOther = roleplayMode !== 0 && !isMyTurn;
+        const borderCls = isMyTurn ? 'border-2 border-coral bg-coral-soft/40' : isOther ? 'border border-slate-200 bg-slate-50 opacity-75' : 'border border-slate-200 bg-cream';
+
+        const tokensHtml = line.tokens.map((tok, tIdx) => {
+          if (tok.punct) return `<span class="font-hanzi text-xl font-bold text-ink self-end pb-0.5">${tok.h}</span>`;
+          const showP = fadeStage === 1 || (fadeStage === 2 && !tok.hideS2);
+          return `
+            <span onclick="inspectDialogWord(${lIdx}, ${tIdx}, this)" class="fade-word">
+              <span class="text-[11px] font-bold text-coral-dark leading-tight ${showP ? '' : 'text-transparent select-none'}">${tok.p}</span>
+              <span class="font-hanzi text-xl font-bold text-ink leading-snug">${tok.h}</span>
+            </span>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-2xl transition ${borderCls} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold ${line.role === 'A' ? 'text-coral-dark' : 'text-sky-dark'}">
+                Pembicara ${line.role} ${isMyTurn ? '(Giliran Kamu)' : ''}
+              </span>
+              <button onclick="speakZh('${line.full}')" class="px-3 py-1 rounded-lg bg-sky-dark text-white text-xs font-bold hover:opacity-90 transition">
+                Audio
+              </button>
+            </div>
+            <div class="flex flex-wrap items-end gap-x-0.5 gap-y-1">${tokensHtml}</div>
+            <div class="text-xs text-slate-600 pt-1 border-t border-slate-200/70">${line.trans}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectDialogWord(lIdx, tIdx, el) {
+      const tok = DIALOG_DATA[lIdx].tokens[tIdx];
+      if (tok.punct) return;
+      document.querySelectorAll('.fade-word').forEach(w => w.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('diHanzi').textContent = tok.h;
+      document.getElementById('diPinyin').textContent = tok.p;
+      document.getElementById('diMeaning').textContent = tok.m;
+      document.getElementById('dialogInspector').classList.remove('hidden');
+      speakZh(tok.h);
+    }
+
+    function playAllDialog() {
+      playSeq(DIALOG_DATA.map(d => d.full));
+    }
+
+    /* Schedule Builder */
+    let scheduleItems = [
+      '我早上七点起床。',
+      '我下午两点上中文课。',
+      '我晚上九点休息。'
+    ];
+
+    function renderSchedule() {
+      const ul = document.getElementById('scheduleList');
+      if (!scheduleItems.length) {
+        ul.innerHTML = '<li class="text-xs text-slate-500">Belum ada jadwal. Tambahkan menggunakan tombol di atas.</li>';
+        return;
+      }
+      ul.innerHTML = scheduleItems.map((line, idx) => `
+        <li class="p-3 rounded-xl bg-white border border-mint-border flex items-center justify-between gap-2">
+          <span class="font-hanzi text-base sm:text-lg font-bold text-ink">${idx + 1}. ${line}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="speakZh('${line}')" class="px-2.5 py-1 rounded-lg bg-mint text-white text-xs font-bold">Audio</button>
+            <button onclick="removeSchedule(${idx})" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 text-xs font-bold hover:text-coral-dark">✕</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function addPresetSchedule() {
+      const p = document.getElementById('schedPeriod').value;
+      const t = document.getElementById('schedTime').value;
+      const a = document.getElementById('schedAct').value;
+      scheduleItems.push(`我${p}${t}${a}。`);
+      renderSchedule();
+    }
+
+    function addCustomSchedule() {
+      const inp = document.getElementById('customSchedInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      scheduleItems.push(val);
+      inp.value = '';
+      renderSchedule();
+    }
+
+    function removeSchedule(idx) {
+      scheduleItems.splice(idx, 1);
+      renderSchedule();
+    }
+
+    function resetSchedule() {
+      scheduleItems = ['我早上七点起床。', '我下午两点上中文课。', '我晚上九点休息。'];
+      renderSchedule();
+    }
+
+    function speakSchedule() {
+      if (!scheduleItems.length) return;
+      playSeq(scheduleItems);
+    }
+
+    function copySchedule() {
+      const txt = 'Jadwal Harian Ribka (Pertemuan 2):\n' + scheduleItems.map((s, i) => `${i + 1}. ${s}`).join('\n');
+      copyToClipboard(txt, 'Jadwal harian berhasil disalin.');
+    }
+
+    /* ---------------------------------------------------------
+       9. TAB 6: KUIS 10 SOAL (TERMASUK SUSUN KALIMAT) & CHECKLIST
+       --------------------------------------------------------- */
+    const QUIZ_DATA = [
+      {
+        num: 1, area: 'Listening (四 vs 十)', type: 'mc', audio: '十四',
+        prompt: 'Putar audio berikut. Angka berapakah yang diucapkan?',
+        options: ['4', '14', '40', '44'], correct: 1,
+        fb: 'Audio melafalkan 十四 (shísì) = 14.'
+      },
+      {
+        num: 2, area: 'Reading Tanpa Pinyin', type: 'mc',
+        prompt: 'Apa arti dari "三月八日"?',
+        options: ['3 Agustus', '8 Maret', '3 April', '8 Mei'], correct: 1,
+        fb: '三月 (Bulan 3 / Maret) + 八日 (Tanggal 8) = 8 Maret.'
+      },
+      {
+        num: 3, area: 'Aturan 二 vs 两', type: 'mc',
+        prompt: 'Bagaimana penulisan yang tepat untuk "Jam 2 siang"?',
+        options: ['下午二点', '下午两点', '早上两点', '晚上二点'], correct: 1,
+        fb: 'Untuk jam 2 selalu gunakan 两 → 下午两点 (xiàwǔ liǎng diǎn).'
+      },
+      {
+        num: 4, area: 'Membaca Jam Hanzi', type: 'mc',
+        prompt: 'Jam berapakah "早上七点半"?',
+        options: ['07:00 pagi', '07:15 pagi', '07:30 pagi', '07:30 malam'], correct: 2,
+        fb: '早上 (pagi) + 七点 (jam 7) + 半 (30 menit) = 07:30 pagi.'
+      },
+      {
+        num: 5, area: 'Hari dalam Seminggu', type: 'mc',
+        prompt: 'Bagaimana menyebut "Hari Minggu" dalam bahasa Mandarin?',
+        options: ['星期七', '星期六', '星期天 / 星期日', '星期一'], correct: 2,
+        fb: 'Hari Minggu disebut 星期天 (xīngqītiān) atau 星期日 (xīngqīrì), bukan 星期七.'
+      },
+      {
+        num: 6, area: 'Listening Jam & Hari', type: 'mc', audio: '星期五下午四点',
+        prompt: 'Putar audio berikut. Pilih jadwal yang tepat.',
+        options: ['Rabu sore jam 2', 'Jumat sore jam 4', 'Jumat pagi jam 4', 'Kamis sore jam 4'], correct: 1,
+        fb: 'Audio: 星期五下午四点 = Jumat sore jam 4.'
+      },
+      {
+        num: 7, area: 'Pinyin → Hanzi', type: 'mc',
+        prompt: 'Pilih Hanzi yang tepat untuk Pinyin "xīngqī":',
+        options: ['现在', '星期', '下午', '今天'], correct: 1,
+        fb: 'xīngqī ditulis 星期.'
+      },
+      {
+        num: 8, area: 'Urutan Tanggal', type: 'mc',
+        prompt: 'Pilih urutan penulisan tanggal yang benar dalam bahasa Mandarin:',
+        options: ['2日12月2026年', '12月2日2026年', '2026年12月2日', '2026年2日12月'], correct: 2,
+        fb: 'Urutan Mandarin selalu Besar → Kecil: Tahun (年) → Bulan (月) → Tanggal (日).'
+      },
+      {
+        num: 9, area: 'Susun Kalimat', type: 'order',
+        prompt: 'Klik blok kata secara berurutan untuk membentuk: "Kita bertemu hari Rabu jam 2."',
+        blocks: ['两点', '我们', '见面', '星期三'],
+        answer: ['我们', '星期三', '两点', '见面'],
+        fb: 'Susunan tepat: 我们星期三两点见面 (Wǒmen xīngqīsān liǎng diǎn jiànmiàn).'
+      },
+      {
+        num: 10, area: 'Pemahaman Dialog', type: 'mc',
+        prompt: 'Baca dialog tanpa Pinyin berikut:\nA: 你星期三有空吗？\nB: 有空。下午三点半见面。\nJam berapakah mereka akan bertemu?',
+        options: ['14:00', '15:00', '15:30', '16:30'], correct: 2,
+        fb: '下午三点半 = jam 15:30 (3:30 sore).'
+      }
+    ];
+
+    let quizState = {}; // num -> { correct: bool, selected: any }
+    let q9Order = [];
+
+    function renderQuiz() {
+      document.getElementById('quizContainer').innerHTML = QUIZ_DATA.map(q => {
+        const st = quizState[q.num];
+        const answered = !!st;
+
+        let innerHtml = '';
+        if (q.type === 'mc') {
+          innerHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-cream border-slate-200 text-ink hover:border-sky-dark';
+                if (answered) {
+                  if (idx === q.correct) cls = 'bg-mint-soft border-2 border-mint text-mint-dark font-bold';
+                  else if (idx === st.selected) cls = 'bg-coral-soft border-2 border-coral text-coral-dark font-bold';
+                  else cls = 'bg-white border-slate-200 text-slate-400';
+                }
+                return `
+                  <button onclick="answerMc(${q.num}, ${idx})" class="px-3.5 py-2.5 rounded-xl border text-left text-sm font-hanzi transition flex items-center gap-2 ${cls}">
+                    <span class="text-xs font-sans font-extrabold opacity-70">${String.fromCharCode(65 + idx)}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          // Order question (Q9)
+          innerHtml = `
+            <div class="space-y-2.5">
+              <div class="min-h-[48px] p-2.5 rounded-xl bg-cream border-2 border-dashed border-sky-border flex flex-wrap items-center gap-2">
+                ${q9Order.length ? q9Order.map(w => `<span class="px-3 py-1 rounded-lg bg-sky-dark text-white font-hanzi text-base font-bold">${w}</span>`).join('') : '<span class="text-xs text-slate-400">Klik blok di bawah untuk menyusun kalimat...</span>'}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${q.blocks.map(blk => {
+                  const used = q9Order.includes(blk);
+                  return `
+                    <button onclick="pickQ9('${blk}')" ${used || answered ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl border-2 border-violet-border font-hanzi text-base font-bold transition ${used ? 'opacity-40 bg-slate-100' : 'bg-white hover:bg-violet-soft text-ink'}">
+                      ${blk}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${!answered ? `
+                <div class="flex gap-2">
+                  <button onclick="submitQ9()" class="px-4 py-1.5 rounded-xl bg-violet text-white text-xs font-bold hover:bg-violet-dark transition">Periksa Susunan</button>
+                  <button onclick="resetQ9()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">Reset</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-violet-dark">Soal ${q.num} · ${q.area}</span>
+              ${q.audio ? `<button onclick="speakZh('${q.audio}')" class="px-3 py-1 rounded-lg bg-sky-dark text-white text-xs font-bold">Putar Audio</button>` : ''}
+            </div>
+            <p class="text-sm sm:text-base font-bold text-ink font-hanzi whitespace-pre-line">${q.prompt}</p>
+            ${innerHtml}
+            ${answered ? `
+              <div class="p-3 rounded-xl text-xs border ${st.correct ? 'bg-mint-soft border-mint-border text-ink' : 'bg-coral-soft border-coral-border text-ink'}">
+                <strong>${st.correct ? 'Benar.' : 'Kurang tepat.'}</strong> ${q.fb}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      updateQuizScoreUI();
+    }
+
+    function answerMc(qNum, idx) {
+      const q = QUIZ_DATA.find(x => x.num === qNum);
+      quizState[qNum] = { correct: idx === q.correct, selected: idx };
+      renderQuiz();
+    }
+
+    function pickQ9(word) {
+      if (quizState[9] || q9Order.includes(word)) return;
+      q9Order.push(word);
+      renderQuiz();
+    }
+
+    function resetQ9() { q9Order = []; renderQuiz(); }
+
+    function submitQ9() {
+      const q = QUIZ_DATA.find(x => x.num === 9);
+      if (q9Order.length < q.answer.length) {
+        showToast('Pilih seluruh blok kata terlebih dahulu.');
+        return;
+      }
+      const ok = q9Order.join('') === q.answer.join('');
+      quizState[9] = { correct: ok, selected: q9Order.join('') };
+      if (ok) speakZh(q.answer.join(''));
+      renderQuiz();
+    }
+
+    function updateQuizScoreUI() {
+      const keys = Object.keys(quizState);
+      const score = keys.filter(k => quizState[k].correct).length;
+      document.getElementById('quizScorePill').textContent = `Skor: ${score} / 10`;
+      document.getElementById('quizSummaryLine').textContent = `Terjawab: ${keys.length} / 10 · Skor: ${score} / 10`;
+    }
+
+    function resetQuiz() {
+      quizState = {};
+      q9Order = [];
+      renderQuiz();
+      showToast('Kuis direset.');
+    }
+
+    function copyQuizSummary() {
+      let score = 0;
+      const wrong = [];
+      QUIZ_DATA.forEach(q => {
+        if (quizState[q.num]?.correct) score++;
+        else if (quizState[q.num]) wrong.push(`No.${q.num} (${q.area})`);
+        else wrong.push(`No.${q.num} (belum dijawab)`);
+      });
+      const txt =
+`Hasil Kuis Review Pertemuan 2 — Ribka
+Skor: ${score} / 10
+Perlu Diulas: ${wrong.length ? wrong.join(', ') : 'Tidak ada'}`;
+      copyToClipboard(txt, 'Ringkasan hasil kuis berhasil disalin.');
+    }
+
+    function copyToClipboard(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis.');
+      }
+    }
+
+    /* Homework Checklist (localStorage) */
+    const HW_KEY = 'ribka_p2_hw_checks';
+    function saveHwChecks() {
+      try {
+        localStorage.setItem(HW_KEY, JSON.stringify({
+          c1: document.getElementById('p2Hw1').checked,
+          c2: document.getElementById('p2Hw2').checked,
+          c3: document.getElementById('p2Hw3').checked,
+          c4: document.getElementById('p2Hw4').checked
+        }));
+      } catch (e) {}
+    }
+
+    function loadHwChecks() {
+      try {
+        const raw = localStorage.getItem(HW_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        document.getElementById('p2Hw1').checked = !!d.c1;
+        document.getElementById('p2Hw2').checked = !!d.c2;
+        document.getElementById('p2Hw3').checked = !!d.c3;
+        document.getElementById('p2Hw4').checked = !!d.c4;
+      } catch (e) {}
+    }
+
+    /* ---------------------------------------------------------
+       10. INITIALIZATION
+       --------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabNav();
+      renderTimer();
+      renderReviewFlips();
+      renderNumbers();
+      syncNumberConverter(25);
+      renderWeekdays();
+      initDateBuilderSelects();
+      renderTimeVocab();
+      initClockSelects();
+      selectTargetChar(0);
+      initCanvas();
+      renderDialog();
+      renderSchedule();
+      renderQuiz();
+      loadHwChecks();
+      openTab(1);
+    });
+  </script>
+</body>
+</html>
